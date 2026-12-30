@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 392" width="1280" height="392" role="img" aria-label="libdse. Headphone processing and parametric EQ in portable C. Measured impulse responses of Studio and Spatial at 48 kHz.">
-<title>libdse. Headphone processing and parametric EQ in portable C. Measured impulse responses of Studio and Spatial at 48 kHz.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 392" width="1280" height="392" role="img" aria-label="libdse. DSE in portable C. Measured impulse responses of Studio and Spatial at 48 kHz.">
+<title>libdse. DSE in portable C. Measured impulse responses of Studio and Spatial at 48 kHz.</title>
 <rect width="1280" height="392" rx="22" fill="#101216"/>
 <g font-family="DejaVu Sans, Arial, sans-serif">
-<text x="64" y="176" font-size="92" font-weight="700" letter-spacing="-4" fill="#f7f8fc">libdse</text>
-<text x="69" y="237" font-size="30" letter-spacing="-.9" fill="#c0c5cd">Headphone processing and<tspan x="69" dy="40">parametric EQ in portable C.</tspan></text>
+<text x="64" y="196" font-size="92" font-weight="700" letter-spacing="-4" fill="#f7f8fc">libdse</text>
+<text x="69" y="254" font-size="32" letter-spacing="-.9" fill="#c0c5cd">DSE in portable C</text>
 </g>
 <g transform="translate(520 58) scale(.82)">
 <title id="title">Centred impulse at 48 kHz</title><desc id="desc">Spatial and Studio have the same direct arrival at 29.75 ms. Spatial has a stronger, longer reflection.</desc>

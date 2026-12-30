@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://diamondbond.github.io/libdse/"><img src="assets/readme-banner.svg" width="100%" alt="libdse. Headphone processing and parametric EQ in portable C. Measured impulse responses of Studio and Spatial at 48 kHz."></a>
+  <a href="https://diamondbond.github.io/libdse/"><img src="assets/readme-banner.svg" width="100%" alt="libdse. DSE in portable C. Measured impulse responses of Studio and Spatial at 48 kHz."></a>
 </p>
 
 <p align="center">
