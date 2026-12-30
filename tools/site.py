@@ -48,9 +48,9 @@ def page(section, title, lead, label, actions, body, toc=False):
 <meta name="color-scheme" content="light dark"><meta name="description" content="{lead}">
 <title>{title} · libdse</title>
 <link rel="canonical" href="{here}">
-<link rel="icon" href="{root}assets/mark.svg?v=2" type="image/svg+xml"><link rel="stylesheet" href="{root}assets/site.css">
+<link rel="icon" href="{root}assets/mark.svg?v=2" type="image/svg+xml"><link rel="stylesheet" href="{root}assets/site.css?v=2">
 </head><body><div class="wrapper">
-<header class="mast"><a class="brand" href="{root}"><img src="{root}assets/mark.svg?v=2" alt="">libdse</a>
+<header class="mast"><a class="brand" href="{root}"><img src="{root}assets/diamond.svg" alt="">libdse</a>
 <nav class="links" aria-label="Main">{links}<a class="primary" href="{PLAYER}">Try DSE</a></nav></header>
 <main><div class="banner"><p class="kicker">{label}</p><h1>{title}</h1>
 <p class="lead">{lead}</p><div class="actions">{actions}</div></div>
@@ -83,30 +83,31 @@ def chart():
     svg = [
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 334" role="img" aria-labelledby="title desc">',
         '<title id="title">Centred impulse at 48 kHz</title><desc id="desc">Spatial and Studio have the same direct arrival at 29.75 ms. Spatial has a stronger, longer reflection.</desc>',
-        '<rect width="880" height="334" rx="12" fill="#101216"/>',
-        '<g fill="#d3d9e0" font-family="system-ui,sans-serif" font-size="16"><text x="27" y="35" font-weight="600">Left peak · dBFS</text>',
+        '<rect width="880" height="334" rx="12" fill="#101113"/>',
+        '<g fill="#d9dadc" font-family="system-ui,sans-serif" font-size="16"><text x="27" y="35" font-weight="600">Left peak · dBFS</text>',
     ]
     for db in range(0, -101, -20):
         y = 64 - 2 * db
         svg.append(
-            f'<path d="M82 {y}H842" stroke="#353941"/><text x="69" y="{y+5}" text-anchor="end">{db}</text>'
+            f'<path d="M82 {y}H842" stroke="#383a3e"/><text x="69" y="{y+5}" text-anchor="end">{db}</text>'
         )
     for ms in range(0, 201, 25):
         x = 82 + 3.8 * ms
         svg.append(
-            f'<path d="M{x} 64V264" stroke="#30353d"/><text x="{x}" y="288" text-anchor="middle">{ms}</text>'
+            f'<path d="M{x} 64V264" stroke="#333438"/><text x="{x}" y="288" text-anchor="middle">{ms}</text>'
         )
     svg.append('<text x="462" y="318" text-anchor="middle">Time from input · ms</text>')
     for mode, colour, offset in [
-        ("spatial", "#f7fbff", 555),
-        ("studio", "#ebad65", 700),
+        ("spatial", "#f7f7f6", 555),
+        ("studio", "#a2a4a8", 700),
     ]:
+        dash = ' stroke-dasharray="5 3"' if mode == "studio" else ""
         path = " ".join(
             f"{82+i*.95:.2f},{64-40*math.log10(max(1e-5,v)):.2f}"
             for i, v in enumerate(data(mode))
         )
         svg.append(
-            f'<path d="M{offset} 30h29" stroke="{colour}" stroke-width="3"/><text x="{offset+39}" y="35" fill="{colour}">{mode.title()}</text><polyline points="{path}" fill="none" stroke="{colour}" stroke-width="1.45" stroke-linejoin="round"/>'
+            f'<path d="M{offset} 30h29" stroke="{colour}" stroke-width="3"{dash}/><text x="{offset+39}" y="35" fill="{colour}">{mode.title()}</text><polyline points="{path}" fill="none" stroke="{colour}" stroke-width="1.45" stroke-linejoin="round"{dash}/>'
         )
     svg.append("</g></svg>")
     (DOCS / "assets/impulse.svg").write_text("\n".join(svg) + "\n")
