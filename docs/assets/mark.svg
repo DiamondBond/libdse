@@ -1,6 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="DSE">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 6 84 84" role="img" aria-label="DSE">
   <title>DSE</title>
-  <rect x=".9" y=".9" width="94.2" height="94.2" rx="25" fill="#101113" stroke="#343639" stroke-width="1.5"/>
   <path fill="#303236" d="M41 11 Q48 4 55 11 L85 41 Q92 48 85 55 L55 85 Q48 92 41 85 L11 55 Q4 48 11 41 Z"/>
   <path fill="#f7f7f6" stroke="#f7f7f6" stroke-width="1.15" stroke-linejoin="round" d="M20.7 53.01
       C26.16 53.01 29.53 51.59 32.98 51.59 C38.54 51.59 37.85 24.93 42.36 24.93
