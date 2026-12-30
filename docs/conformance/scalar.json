@@ -2,7 +2,7 @@
   "suite": "host-1",
   "suite_sha256": "e87ff9ed48ce8b727116fb8ba51b428c201b087abd266408ccf7cbf526c738bd",
   "specification": "0.1 draft",
-  "implementation": "libdse Wasm scalar",
+  "implementation": "libdse 0.1.0-dev.1 Wasm scalar",
   "artifact_sha256": "e3321e5151ce353928bb493736ff7461c120a6afe22822d828173c8052f5e7e9",
   "platform": "Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44",
   "profile": null,

@@ -2,7 +2,7 @@
   "suite": "host-1",
   "suite_sha256": "e87ff9ed48ce8b727116fb8ba51b428c201b087abd266408ccf7cbf526c738bd",
   "specification": "0.1 draft",
-  "implementation": "libdse native",
+  "implementation": "libdse 0.1.0-dev.1 native (clang)",
   "artifact_sha256": "01a8dacb0e6ff146976320ad29b14fc4fc65f124245c21bcd702b71c13c3dc90",
   "platform": "Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44",
   "profile": null,

@@ -168,9 +168,9 @@ Use linked gain, 8× peak estimation and a −1 dBTP target (0.89125094) after t
 
 Submit complete, validated settings. Frame F takes effect before processing pair F. Split a read at every accepted boundary. Reject past events and events earlier than the latest queued frame. At equal frames the last accepted event wins. A failed request leaves the previous program intact.
 
-Start in the selected mode. A live change at F sets a target. Poll for handover at a render boundary after at least floor(R/50) frames with the old room fully engaged. Reselecting it before handover cancels the change. Another room request during handover waits.
+At startup apply the selected mode immediately. A change between DSE modes at F sets a target. At stream rate R, start the dip at the first render boundary with at least floor(R/50) pending frames and a fully wet outgoing room. Reselecting that room before handover cancels the change. Later requests wait during handover.
 
-Fade down over 10 ms. The hold counter starts at floor(R/50) − 1 + direct latency including lookahead + floor(R/200) for the 5 ms input ramp. Return over 80 ms. The dip gain is x³(4 − 3x) for normalized level x. Report the active room and target separately.
+Switch renderers floor(R/50) − 1 frames into the dip. The hold includes this 10 ms fade down, the direct latency with lookahead and a floor(R/200) input ramp. Return over 80 ms. Dip gain is x³(4 − 3x) for normalized level x. Report active room and target separately. The player’s DSE switch uses a separate 10 ms aligned blend.
 
 ### 7.2 Optional equalizer
 

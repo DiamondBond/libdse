@@ -1,0 +1,55 @@
+{
+  "version": "0.1.0-dev.1",
+  "upstream": "aa97968306dfa5ca2a1fab121d37c92fd1f53f57",
+  "suite": "host-1",
+  "specification": "0.1 draft",
+  "platform": "Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44",
+  "reference_tools": {
+    "gcc": "16.2.1",
+    "clang": "23.1.5",
+    "node": "22.23.5",
+    "python": "3.14.10"
+  },
+  "wasm_libc_sha256": "1de0721c31519541bea0edf45294cb66aedcb9687e10e2a7e7aa5aef04e19792",
+  "float_flags": [
+    "-ffp-contract=off",
+    "-fno-fast-math",
+    "-fno-math-errno",
+    "-fno-strict-aliasing"
+  ],
+  "binaries": {
+    "native": "563dfb087500e513d825fd98eb614a9cc183505765e4b58f7c39da45e44fc714",
+    "clang-native": "01a8dacb0e6ff146976320ad29b14fc4fc65f124245c21bcd702b71c13c3dc90",
+    "wasm": "43a54747dc28a61f270ad31c1ab7a52d2c2773fd02fa348f790a884a50640a5b",
+    "scalar": "e3321e5151ce353928bb493736ff7461c120a6afe22822d828173c8052f5e7e9"
+  },
+  "rooms": {
+    "spatial-48000.wav": "1fbebe519304652dc45b32410f0745605055ce90b058d4f58e976403474863bc",
+    "spatial-room-48000.wav": "ff06ff96151480c2121cf73f2791ae835b6da6ea4917861d319fd83523e76fc1",
+    "studio-48000.wav": "7c7d16ac69ed9071b945c5baa8b735b61f35b9db3ad31009c9fe27b9aabad5dc",
+    "studio-room-48000.wav": "44de768ad23db1fd34a9f89e0b8b7bd85f6cfe5e1d6efa6b89d96e371f37d360"
+  },
+  "sources": {
+    "Makefile": "e3dd14b814d203e09bbfe4d766f1b5f1c221d17d37709e5fe848a330fdec662c",
+    "examples/comparison.c": "f6a33ab71bf7c289f0bef8eb0e247cbd468fd076420e037913ec04c439ff841a",
+    "examples/comparison.h": "dccf25dce6ba159975df001eca974944122de543a4491f8663415bad7a064778",
+    "examples/render.c": "00aa65e9d7dc64dcbdfd019590a53f02d7250bf5795f419c486653b885f721ed",
+    "examples/rooms.h": "343ac2e3614ae57a4d08926752d68a99ad2a29afde6f29c156b1ed9adf15f2d1",
+    "include/dse.h": "108e9270e80b19e2e192e63cd872a04b1d31e23c7f9fe5cf9c1c2bb75cbd056d",
+    "src/assets.c": "58debfca465b41a8685c04b3a60828f27f915d376806b17a7cec06c78506f9aa",
+    "src/contrast.inc": "6aaeb752b073a924eb7525267fe426936767ecfc9383044f4aa555994bc2e069",
+    "src/crossfeed.c": "89be7cd48766215f1b57942507b844e1ff88e9171e8ba10447ac885756ad4e83",
+    "src/dse.c": "cab6e6e30f41604c2eecb23feb1488aca2cf872b5a85b2e2046982a50a05e0d0",
+    "src/peq.c": "7ddd713b1496afdf74260e3c3358b46140f050be8f3d93b820c0ca2a0e91031e",
+    "src/peq.h": "aabe7de6a1d7362bdb7d1cd3f23ce0ba98b18c9536959507679d0a48485ace0c",
+    "src/spatial.inc": "462aaf17d8a2ebf819ae818355f4f6a9902ef39bba46db5325d5ec5d4d6a63f1",
+    "src/stereo.c": "f16b6d9456a57e89045b380af3af23552aa39bed42d28e9f37440ae34c3abf9d",
+    "src/studio.inc": "1c40027a785c621168dca2033ba69afec555c5c0d2ed4b3c15ec4919069195f8",
+    "src/surround.c": "d46c9b7ce0603e4abcb8c25a4ae59b39e9b1a438042004ff09c17d56d268acc0",
+    "src/width.h": "a5bdd51dc84251ef5feaf0ef08a650b599a27a2e2eba11e289b94d0e3e2fa632",
+    "wasm/bridge.c": "30387280d7b2a268e0f128cb61633ea082302901a81d60a4034fc31aa690f2f5",
+    "wasm/dse.mjs": "32b17a33839d386009a421f47ead4f107aceeb34196a9a2b0a022bbbeea587ef"
+  },
+  "spec_pdf": "fba4d8df76e4aec6bb76782789594b6ebccfc22745a2d7212bb6f7162ca796cb",
+  "suite_sha256": "e87ff9ed48ce8b727116fb8ba51b428c201b087abd266408ccf7cbf526c738bd"
+}

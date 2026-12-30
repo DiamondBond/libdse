@@ -4,6 +4,7 @@
 Usage: python3 tools/freeze.py path/to/q2-pod unused-output-directory
 Never writes to an existing suite. The library is neither built nor loaded.
 """
+
 from pathlib import Path
 import ctypes as C
 import hashlib
@@ -21,14 +22,23 @@ REV = "aa97968306dfa5ca2a1fab121d37c92fd1f53f57"
 RATES = (44100, 48000, 88200, 96000, 176400, 192000, 352800, 384000)
 READS = (1, 511, 17, 1024, 4037, 4096, 177, 2048, 3)
 FLAGS = {0: 0, 1: 1, 2: 2, 3: 18424, 4: 504, 5: 18424}
-NAMES = {0: 'bypass', 1: 'feed-low', 2: 'feed-medium', 3: 'spatial', 4: 'studio', 5: 'direct'}
-EQ = ('Preamp: -7.5 dB\nFilter 1: ON LS Fc 98 Hz Gain 4.5 dB Q 0.71\n'
-      'Channel: R\nFilter: ON PK Fc 2200 Hz Gain -3.25 dB Q 2.3\n'
-      'Channel: L\nFilter: ON HSC Fc 9000 Hz Gain 1.5 dB Q 0.6\n')
+NAMES = {
+    0: "bypass",
+    1: "feed-low",
+    2: "feed-medium",
+    3: "spatial",
+    4: "studio",
+    5: "direct",
+}
+EQ = (
+    "Preamp: -7.5 dB\nFilter 1: ON LS Fc 98 Hz Gain 4.5 dB Q 0.71\n"
+    "Channel: R\nFilter: ON PK Fc 2200 Hz Gain -3.25 dB Q 2.3\n"
+    "Channel: L\nFilter: ON HSC Fc 9000 Hz Gain 1.5 dB Q 0.6\n"
+)
 
 # The original driver's initialization and stereo loop, plus the original
 # filter, post-EQ tap and end-of-stream trimming. No host volume or packing.
-DRIVER = r'''
+DRIVER = r"""
 #include "peq.h"
 FINISH_REFLECTIONS
 int trace(float *a, float *tap, int n, int rate, int id, int setting, unsigned block,
@@ -70,7 +80,7 @@ int trace(float *a, float *tap, int n, int rate, int id, int setting, unsigned b
     free(d.room);
     return frames;
 }
-'''
+"""
 
 
 def digest(data):
@@ -78,97 +88,185 @@ def digest(data):
 
 
 def freeze(q2, out):
-    if sys.byteorder != 'little':
-        raise SystemExit('Capture on a little-endian host')
+    if sys.byteorder != "little":
+        raise SystemExit("Capture on a little-endian host")
     out.mkdir()
-    patch = q2/'patch'
-    spec = importlib.util.spec_from_file_location('rooms', q2/'test/rooms.py')
+    patch = q2 / "patch"
+    spec = importlib.util.spec_from_file_location("rooms", q2 / "test/rooms.py")
     rooms = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(rooms)
-    (q2/'etc').symlink_to(rooms.ASSETS)
+    (q2 / "etc").symlink_to(rooms.ASSETS)
     original = rooms.compile_filter(q2)
-    finish = (patch/'peq_player.c').read_text().split('static void finish_reflections(', 1)[1]
-    driver = DRIVER.replace('FINISH_REFLECTIONS', 'static void finish_reflections(' + finish.split('\n}', 1)[0] + '\n}')
-    files = ('room_loader.c', 'stereo.c', 'surround.c', 'crossfeed.c', 'peq.c')
-    flags = ['-O2', '-shared', '-fPIC', '-ffp-contract=off', '-DPEQ_HOST']
-    sp.run(['cc', *flags, f'-DPEQ_ROOT="{q2}"', '-I', patch, *(patch/f for f in files),
-            '-xc', '-', '-lm', '-pthread', '-o', q2/'trace.so'], input=driver, text=True, check=True)
-    trace = C.CDLL(str(q2/'trace.so')).trace
-    pcm = np.ctypeslib.ndpointer(np.float32, ndim=2, flags='C_CONTIGUOUS')
-    trace.argtypes = [pcm, pcm, C.c_int, C.c_int, C.c_int, C.c_int, C.c_uint,
-                      C.c_char_p, C.c_float, C.c_int]
-    sources = [patch/f for f in (*files, 'peq.h', 'peq_player.c', 'width.h', 'studio.inc',
-                                 'spatial.inc', 'contrast.inc')] + [q2/'test/rooms.py']
-    sources += sorted(rooms.ASSETS.glob('s*-48000.wav'))
-    sources = [p for p in sources if not p.name.startswith('surround-')]
+    finish = (
+        (patch / "peq_player.c")
+        .read_text()
+        .split("static void finish_reflections(", 1)[1]
+    )
+    driver = DRIVER.replace(
+        "FINISH_REFLECTIONS",
+        "static void finish_reflections(" + finish.split("\n}", 1)[0] + "\n}",
+    )
+    files = ("room_loader.c", "stereo.c", "surround.c", "crossfeed.c", "peq.c")
+    flags = ["-O2", "-shared", "-fPIC", "-ffp-contract=off", "-DPEQ_HOST"]
+    sp.run(
+        [
+            "cc",
+            *flags,
+            f'-DPEQ_ROOT="{q2}"',
+            "-I",
+            patch,
+            *(patch / f for f in files),
+            "-xc",
+            "-",
+            "-lm",
+            "-pthread",
+            "-o",
+            q2 / "trace.so",
+        ],
+        input=driver,
+        text=True,
+        check=True,
+    )
+    trace = C.CDLL(str(q2 / "trace.so")).trace
+    pcm = np.ctypeslib.ndpointer(np.float32, ndim=2, flags="C_CONTIGUOUS")
+    trace.argtypes = [
+        pcm,
+        pcm,
+        C.c_int,
+        C.c_int,
+        C.c_int,
+        C.c_int,
+        C.c_uint,
+        C.c_char_p,
+        C.c_float,
+        C.c_int,
+    ]
+    sources = [
+        patch / f
+        for f in (
+            *files,
+            "peq.h",
+            "peq_player.c",
+            "width.h",
+            "studio.inc",
+            "spatial.inc",
+            "contrast.inc",
+        )
+    ] + [q2 / "test/rooms.py"]
+    sources += sorted(rooms.ASSETS.glob("s*-48000.wav"))
+    sources = [p for p in sources if not p.name.startswith("surround-")]
     cases = []
-    manifest = dict(suite='host-1', origin=REV, scope='Q2 Pod 2.1.6 host C, float32 LE stereo',
-                    machine=platform.machine(), libc=platform.libc_ver(), numpy=np.__version__,
-                    compiler=sp.check_output(['cc', '--version'], text=True).splitlines()[0],
-                    flags=flags, files={str(p.relative_to(q2)): digest(p.read_bytes()) for p in sources},
-                    cases=cases)
+    manifest = dict(
+        suite="host-1",
+        origin=REV,
+        scope="Q2 Pod 2.1.6 host C, float32 LE stereo",
+        machine=platform.machine(),
+        libc=platform.libc_ver(),
+        numpy=np.__version__,
+        compiler=sp.check_output(["cc", "--version"], text=True).splitlines()[0],
+        flags=flags,
+        files={str(p.relative_to(q2)): digest(p.read_bytes()) for p in sources},
+        cases=cases,
+    )
 
     def save(data):
         blob = data.tobytes()
         name = digest(blob)
-        path = out/(name + '.z')
+        path = out / (name + ".z")
         if not path.exists():
             path.write_bytes(zlib.compress(blob, 9))
         return name
 
-    def capture(name, x, rate, mode, block=128, eq='', finish=False, flags=None, gain=1):
+    def capture(
+        name, x, rate, mode, block=128, eq="", finish=False, flags=None, gain=1
+    ):
         flags = FLAGS[mode] if flags is None else flags
-        y = np.pad(x, ((0, rate//3), (0, 0)))
+        y = np.pad(x, ((0, rate // 3), (0, 0)))
         tap = np.empty_like(x)
-        tail = trace(y, tap, len(x), rate, mode, flags, block, eq.encode(), gain, finish)
-        assert 0 <= tail <= rate//3
+        tail = trace(
+            y, tap, len(x), rate, mode, flags, block, eq.encode(), gain, finish
+        )
+        assert 0 <= tail <= rate // 3
         if mode not in (1, 2):
-            ref = original(tap, rate, mode, flags, block, 1-gain)
-            assert ref.tobytes() == y[:len(x)].tobytes(), name
-        y = y[:len(x)+tail]
+            ref = original(tap, rate, mode, flags, block, 1 - gain)
+            assert ref.tobytes() == y[: len(x)].tobytes(), name
+        y = y[: len(x) + tail]
         assert np.isfinite(y).all()
         i = np.argmax(abs(y[:, 0]))
-        cases.append(dict(id=name, rate=rate, mode=NAMES[mode], frames=len(x), reads=[block] if block else READS,
-                          events=[dict(frame=0, renderer=mode, flags=flags, eq=eq, gain=gain)],
-                          drain=finish, tail=int(tail), input=save(x), tap=save(tap), output=save(y),
-                          first_block=digest(y[:128].tobytes()), peak_frame_left=int(i),
-                          peak_bits=[f'{w:08x}' for w in y[i].view('<u4')]))
-        print(name, len(y), cases[-1]['output'][:16], 'peak', i, flush=True)
+        cases.append(
+            dict(
+                id=name,
+                rate=rate,
+                mode=NAMES[mode],
+                frames=len(x),
+                reads=[block] if block else READS,
+                events=[dict(frame=0, renderer=mode, flags=flags, eq=eq, gain=gain)],
+                drain=finish,
+                tail=int(tail),
+                input=save(x),
+                tap=save(tap),
+                output=save(y),
+                first_block=digest(y[:128].tobytes()),
+                peak_frame_left=int(i),
+                peak_bits=[f"{w:08x}" for w in y[i].view("<u4")],
+            )
+        )
+        print(name, len(y), cases[-1]["output"][:16], "peak", i, flush=True)
 
-    noise = np.random.default_rng(129).uniform(-.1, .1, (48000, 2)).astype('<f4')
-    capture('first-second', noise, 48000, 3, 1024)
-    capture('first-second-128', noise, 48000, 3)
-    capture('studio-44100', noise[:44100], 44100, 4, 0)
-    capture('neutral', noise[:16001], 48000, 0, 0)
-    capture('preamp', noise[:16001], 48000, 0, 1, 'Preamp: -12 dB')
-    capture('peq', noise[:16001], 48000, 0, 0, EQ)
-    capture('peq-spatial', noise[:16001], 48000, 3, 128, EQ, True)
-    capture('peq-studio', noise[:16001], 44100, 4, 0, EQ.replace('Preamp: -7.5 dB\n', ''), True)
+    noise = np.random.default_rng(129).uniform(-0.1, 0.1, (48000, 2)).astype("<f4")
+    capture("first-second", noise, 48000, 3, 1024)
+    capture("first-second-128", noise, 48000, 3)
+    capture("studio-44100", noise[:44100], 44100, 4, 0)
+    capture("neutral", noise[:16001], 48000, 0, 0)
+    capture("preamp", noise[:16001], 48000, 0, 1, "Preamp: -12 dB")
+    capture("peq", noise[:16001], 48000, 0, 0, EQ)
+    capture("peq-spatial", noise[:16001], 48000, 3, 128, EQ, True)
+    capture(
+        "peq-studio",
+        noise[:16001],
+        44100,
+        4,
+        0,
+        EQ.replace("Preamp: -7.5 dB\n", ""),
+        True,
+    )
     for feed in (1, 2):
         capture(NAMES[feed], noise[:16001], 48000, feed, 0)
     for rate in RATES:
-        x = np.zeros((max(4097, rate//25) + 23, 2), dtype='<f4')
-        x[0] = .5
+        x = np.zeros((max(4097, rate // 25) + 23, 2), dtype="<f4")
+        x[0] = 0.5
         for mode in (3, 4, 5):
-            capture(f'{NAMES[mode]}-{rate}-pulse', x, rate, mode, 0, finish=True, flags=0)
+            capture(
+                f"{NAMES[mode]}-{rate}-pulse", x, rate, mode, 0, finish=True, flags=0
+            )
         if rate > 48000:
             continue
         x = noise[:8193].copy()
-        x[0] = (.5, 0)
+        x[0] = (0.5, 0)
         x[100:200, 1] *= -1
         x[500:1300, 1] = x[493:1293, 0]
         x[3000:3900] *= 61
-        x[-1] = (0, -.8)
+        x[-1] = (0, -0.8)
         for mode in (3, 4, 5):
-            capture(f'{NAMES[mode]}-{rate}-tail', x, rate, mode, 1, finish=True)
-            capture(f'{NAMES[mode]}-{rate}-gain', x, rate, mode, 4096, gain=.5)
-    (out/'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+            capture(f"{NAMES[mode]}-{rate}-tail", x, rate, mode, 1, finish=True)
+            capture(f"{NAMES[mode]}-{rate}-gain", x, rate, mode, 4096, gain=0.5)
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     repo, target = map(Path, sys.argv[1:])
     with tempfile.TemporaryDirectory() as folder:
-        archive = sp.check_output(['git', '-C', repo, 'archive', REV, 'patch', 'test/rooms.py',
-                                   'assets/surround'])
-        sp.run(['tar', '-C', folder, '-xf', '-'], input=archive, check=True)
+        archive = sp.check_output(
+            [
+                "git",
+                "-C",
+                repo,
+                "archive",
+                REV,
+                "patch",
+                "test/rooms.py",
+                "assets/surround",
+            ]
+        )
+        sp.run(["tar", "-C", folder, "-xf", "-"], input=archive, check=True)
         freeze(Path(folder), target)

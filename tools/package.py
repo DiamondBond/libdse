@@ -1,31 +1,111 @@
 #!/usr/bin/env python3
 """Reproducible source and standalone conformance archives."""
-from pathlib import Path
-import gzip, hashlib, tarfile, re
 
-ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/"docs/downloads"
+from pathlib import Path
+import gzip, hashlib, tarfile, re, json
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "docs/downloads"
 OUT.mkdir(exist_ok=True)
-version=re.search(r'#define DSE_VERSION "([^"]+)"',(ROOT/"include/dse.h").read_text())[1]
+version = re.search(
+    r'#define DSE_VERSION "([^"]+)"', (ROOT / "include/dse.h").read_text()
+)[1]
+
 
 def pack(name, names):
-    paths=[]
+    paths = []
     for part in names:
-        entry=ROOT/part
+        entry = ROOT / part
         paths.extend(entry.rglob("*") if entry.is_dir() else [entry])
-    dest=OUT/(name+".tar.gz")
-    with dest.open("wb") as fd, gzip.GzipFile(fileobj=fd,filename="",mode="wb",mtime=0) as gz, tarfile.open(fileobj=gz,mode="w|") as tar:
+    dest = OUT / (name + ".tar.gz")
+    with dest.open("wb") as fd, gzip.GzipFile(
+        fileobj=fd, filename="", mode="wb", mtime=0
+    ) as gz, tarfile.open(fileobj=gz, mode="w|") as tar:
         for path in sorted(paths):
-            if path.is_dir() or "__pycache__" in path.parts or path.name.endswith(".pyc"):
+            if (
+                path.is_dir()
+                or OUT in path.parents
+                or "__pycache__" in path.parts
+                or path.name.endswith(".pyc")
+            ):
                 continue
-            info=tar.gettarinfo(str(path),name+"/"+path.relative_to(ROOT).as_posix())
-            info.uid=info.gid=info.mtime=0
-            info.uname=info.gname=""
-            info.mode=0o644
+            relative = path.relative_to(ROOT).as_posix()
+            if name == "host-1" and relative == "conformance/README.md":
+                relative = "README.md"
+            info = tar.gettarinfo(str(path), name + "/" + relative)
+            info.uid = info.gid = info.mtime = 0
+            info.uname = info.gname = ""
+            info.mode = 0o644
             with path.open("rb") as data:
-                tar.addfile(info,data)
-    return hashlib.sha256(dest.read_bytes()).hexdigest()+"  "+dest.name+"\n"
+                tar.addfile(info, data)
+    return hashlib.sha256(dest.read_bytes()).hexdigest() + "  " + dest.name + "\n"
 
-full=pack("libdse-"+version,["src","include","wasm","assets","examples","conformance","tests","tools","Makefile","README.md","LICENSE","docs/spec/source.md","docs/api/source.md","docs/conformance/source.md"])
-suite=pack("host-1",["conformance","assets/rooms","LICENSE","docs/conformance/source.md"])
-(OUT/"SHA256SUMS").write_text(full+suite)
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+# A rebuild of source packages never relabels the archived benchmark platform.
+suite_data = json.loads((ROOT / "conformance/host-1/manifest.json").read_bytes())
+reports = {
+    k: json.loads((ROOT / "docs/conformance" / (k + ".json")).read_bytes())
+    for k in ["native", "clang-native", "wasm", "scalar"]
+}
+source_files = [
+    ROOT / "Makefile",
+    *[
+        p
+        for d in ("include", "src", "wasm", "examples")
+        for p in (ROOT / d).rglob("*")
+        if p.is_file()
+    ],
+]
+release = dict(
+    version=version,
+    upstream=suite_data["origin"],
+    suite=suite_data["suite"],
+    specification="0.1 draft",
+    platform=reports["native"]["platform"],
+    reference_tools={
+        "gcc": "16.2.1",
+        "clang": "23.1.5",
+        "node": "22.23.5",
+        "python": "3.14.10",
+    },
+    wasm_libc_sha256="1de0721c31519541bea0edf45294cb66aedcb9687e10e2a7e7aa5aef04e19792",
+    float_flags=[
+        "-ffp-contract=off",
+        "-fno-fast-math",
+        "-fno-math-errno",
+        "-fno-strict-aliasing",
+    ],
+    binaries={k: r["artifact_sha256"] for k, r in reports.items()},
+    rooms={p.name: digest(p) for p in sorted((ROOT / "assets/rooms").glob("*.wav"))},
+    sources={p.relative_to(ROOT).as_posix(): digest(p) for p in sorted(source_files)},
+    spec_pdf=digest(ROOT / "docs/spec/dse-0.1.pdf"),
+    suite_sha256=digest(ROOT / "conformance/host-1/manifest.json"),
+)
+(ROOT / "docs/release.json").write_text(json.dumps(release, indent=2) + "\n")
+
+full = pack(
+    "libdse-" + version,
+    [
+        "src",
+        "include",
+        "wasm",
+        "assets",
+        "examples",
+        "conformance",
+        "tests",
+        "tools",
+        "Makefile",
+        "README.md",
+        "LICENSE",
+        "CONTRIBUTING.md",
+        "SECURITY.md",
+        "CHANGELOG.md",
+        "docs",
+    ],
+)
+suite = pack("host-1", ["conformance", "assets/rooms", "LICENSE"])
+(OUT / "SHA256SUMS").write_text(full + suite)

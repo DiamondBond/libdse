@@ -1,12 +1,17 @@
-# libdse
+<p align="center">
+  <a href="https://diamondbond.github.io/libdse/"><img src="assets/readme-banner.svg" width="100%" alt="libdse. Headphone processing and parametric EQ in portable C. Measured impulse responses of Studio and Spatial at 48 kHz."></a>
+</p>
 
-Headphone processing and parametric EQ in portable C.
+<p align="center">
+  <a href="https://diamondbond.github.io/dse/"><img src="assets/badges/try-dse.svg" alt="Try DSE" height="26"></a>
+  <a href="https://diamondbond.github.io/libdse/#downloads"><img src="assets/badges/release.svg" alt="Release" height="26"></a>
+  <a href="https://diamondbond.github.io/libdse/api/"><img src="assets/badges/api.svg" alt="API" height="26"></a>
+  <a href="https://diamondbond.github.io/libdse/spec/"><img src="assets/badges/specification.svg" alt="Specification" height="26"></a>
+  <a href="https://diamondbond.github.io/libdse/publications/"><img src="assets/badges/publications.svg" alt="Publications" height="26"></a>
+  <a href="CHANGELOG.md"><img src="assets/badges/changelog.svg" alt="Changelog" height="26"></a>
+</p>
 
-[Try DSE](https://diamondbond.github.io/dse/) · [Release](https://diamondbond.github.io/libdse/#downloads) · [API](https://diamondbond.github.io/libdse/api/) · [Specification](https://diamondbond.github.io/libdse/spec/) · [Publications](https://diamondbond.github.io/libdse/publications/) · [Changelog](CHANGELOG.md)
-
-![Measured impulse response of Studio and Spatial at 48 kHz](docs/assets/impulse.svg)
-
-A centred pulse arrives at frame 1,428 in both rooms. The lines show peak left-channel amplitude in 0.25 ms windows. Data come from the frozen Q2 Pod host renders, with width, contrast and dynamics disabled.
+**Measured response at 48 kHz.** A centred pulse arrives at frame 1,428 in both rooms. The lines show peak left-channel amplitude in 0.25 ms windows. Data come from the frozen Q2 Pod host renders, with width, contrast and dynamics disabled.
 
 ## Render your first stream
 
@@ -36,6 +41,16 @@ The [player](https://github.com/DiamondBond/dse) pins the tested SIMD module. Th
 ## Check your build
 
 Run `python3 conformance/run.py --profile spatial` or `--profile studio` after building the adapter. Read the [test protocol](https://diamondbond.github.io/libdse/conformance/) and [benchmark methods](https://diamondbond.github.io/libdse/benchmarks/). This development snapshot tests Q2 Pod host output. Device qualification remains open.
+
+## Help
+
+* **Room preparation fails.** Pass the directory containing the four original WAVs. Run `sha256sum -c SHA256SUMS` from that directory.
+* **Wasm will not link.** Check the target archive and the Clang path. Set `WASI_LIBC` to the target library and rebuild.
+* **A comparison fails.** Check the rate, control word, gain and first differing sample. Keep floating-point contraction disabled.
+
+## Support and contributions
+
+[Report a problem](https://github.com/DiamondBond/libdse/issues) · [Private security reporting](SECURITY.md) · [Contribution guide](CONTRIBUTING.md) · [Changes](CHANGELOG.md)
 
 ## Credits
 

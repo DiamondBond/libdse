@@ -20,6 +20,7 @@ Read the [public API](api/) for control changes, streaming and memory ownership.
 **libdse @VERSION@** is a development build. The current sound specification is draft 0.1. No stable release has been tagged.
 
 * [Download C and Wasm source](downloads/@ARCHIVE@)
+* [Build manifest](release.json) · [Archive checksums](downloads/SHA256SUMS)
 * [Download the offline test suite](downloads/host-1.tar.gz)
 * [Read the specification](spec/) or [download the PDF](spec/dse-0.1.pdf)
 * [Read the publications](publications/) and [review performance measurements](benchmarks/)

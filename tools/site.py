@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build the static library site and measured figures from reviewed local inputs."""
+
 import argparse
 from hashlib import sha256
 import json
@@ -15,7 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 SUITE = ROOT / "conformance/host-1"
 CASES = json.loads((SUITE / "manifest.json").read_bytes())["cases"]
-VERSION = re.search(r'#define DSE_VERSION "([^"]+)"', (ROOT / "include/dse.h").read_text())[1]
+VERSION = re.search(
+    r'#define DSE_VERSION "([^"]+)"', (ROOT / "include/dse.h").read_text()
+)[1]
 ORIGIN = "https://diamondbond.github.io/libdse/"
 PLAYER = "https://diamondbond.github.io/dse/"
 ARCHIVE = "libdse-" + VERSION + ".tar.gz"
@@ -26,12 +29,18 @@ def page(section, title, lead, label, actions, body, toc=False):
     folder = DOCS / section
     here = ORIGIN + (section + "/" if section else "")
     links = ""
-    for key, name in [("spec","Specification"), ("publications","Publications")]:
+    for key, name in [("spec", "Specification"), ("publications", "Publications")]:
         active = ' aria-current="page"' if key == section else ""
         links += f'<a href="{root}{key}/"{active}>{name}</a>'
-    actions = ''.join(f'<a class="button{" primary" if not i else ""}" href="{url}"{" download" if url.endswith((".pdf", ".gz")) else ""}>{name}</a>' for i,(name,url) in enumerate(actions))
+    actions = "".join(
+        f'<a class="button{" primary" if not i else ""}" href="{url}"{" download" if url.endswith((".pdf", ".gz")) else ""}>{name}</a>'
+        for i, (name, url) in enumerate(actions)
+    )
     if toc:
-        entries = ''.join(f'<a href="#{anchor}">{heading}</a>' for anchor, heading in re.findall(r'<h2 id="([^"]+)">([^<]+)</h2>', body))
+        entries = "".join(
+            f'<a href="#{anchor}">{heading}</a>'
+            for anchor, heading in re.findall(r'<h2 id="([^"]+)">([^<]+)</h2>', body)
+        )
         body = f'<div class="layout"><nav class="toc" aria-label="On this page"><strong>On this page</strong>{entries}</nav><article>{body}</article></div>'
     html = f"""<!doctype html>
 <html lang="en"><head>
@@ -55,73 +64,179 @@ def page(section, title, lead, label, actions, body, toc=False):
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(html)
     if section == "spec":
-        (folder / "0.1.html").write_text(html.replace(here+'"', here+'0.1.html"'))
+        (folder / "0.1.html").write_text(html.replace(here + '"', here + '0.1.html"'))
 
 
 def chart():
     """Measure peaks in non-overlapping 0.25 ms windows, preserving time origin."""
+
     def data(mode):
         case = next(c for c in CASES if c["id"] == mode + "-48000-pulse")
-        raw = zlib.decompress((SUITE / (case["output"]+".z")).read_bytes())
+        raw = zlib.decompress((SUITE / (case["output"] + ".z")).read_bytes())
         assert sha256(raw).hexdigest() == case["output"]
         left = [abs(x) for x, _ in struct.iter_unpack("<ff", raw)]
         assert left.index(max(left)) == 1428
-        return [max(left[i:i+12]) for i in range(0, min(len(left), 48*200), 12)]
+        return [max(left[i : i + 12]) for i in range(0, min(len(left), 48 * 200), 12)]
+
     import math
-    svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 334" role="img" aria-labelledby="title desc">',
+
+    svg = [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 334" role="img" aria-labelledby="title desc">',
         '<title id="title">Centred impulse at 48 kHz</title><desc id="desc">Spatial and Studio have the same direct arrival at 29.75 ms. Spatial has a stronger, longer reflection.</desc>',
         '<rect width="880" height="334" rx="12" fill="#101216"/>',
-        '<g fill="#d3d9e0" font-family="system-ui,sans-serif" font-size="16"><text x="27" y="35" font-weight="600">Left peak · dBFS</text>']
+        '<g fill="#d3d9e0" font-family="system-ui,sans-serif" font-size="16"><text x="27" y="35" font-weight="600">Left peak · dBFS</text>',
+    ]
     for db in range(0, -101, -20):
-        y = 64 - 2*db
-        svg.append(f'<path d="M82 {y}H842" stroke="#353941"/><text x="69" y="{y+5}" text-anchor="end">{db}</text>')
-    for ms in range(0,201,25):
-        x = 82 + 3.8*ms
-        svg.append(f'<path d="M{x} 64V264" stroke="#30353d"/><text x="{x}" y="288" text-anchor="middle">{ms}</text>')
+        y = 64 - 2 * db
+        svg.append(
+            f'<path d="M82 {y}H842" stroke="#353941"/><text x="69" y="{y+5}" text-anchor="end">{db}</text>'
+        )
+    for ms in range(0, 201, 25):
+        x = 82 + 3.8 * ms
+        svg.append(
+            f'<path d="M{x} 64V264" stroke="#30353d"/><text x="{x}" y="288" text-anchor="middle">{ms}</text>'
+        )
     svg.append('<text x="462" y="318" text-anchor="middle">Time from input · ms</text>')
-    for mode, colour, offset in [('spatial','#f7fbff',555),('studio','#ebad65',700)]:
-        path = ' '.join(f'{82+i*.95:.2f},{64-40*math.log10(max(1e-5,v)):.2f}' for i,v in enumerate(data(mode)))
-        svg.append(f'<path d="M{offset} 30h29" stroke="{colour}" stroke-width="3"/><text x="{offset+39}" y="35" fill="{colour}">{mode.title()}</text><polyline points="{path}" fill="none" stroke="{colour}" stroke-width="1.45" stroke-linejoin="round"/>')
-    svg.append('</g></svg>')
-    (DOCS / "assets/impulse.svg").write_text('\n'.join(svg)+'\n')
+    for mode, colour, offset in [
+        ("spatial", "#f7fbff", 555),
+        ("studio", "#ebad65", 700),
+    ]:
+        path = " ".join(
+            f"{82+i*.95:.2f},{64-40*math.log10(max(1e-5,v)):.2f}"
+            for i, v in enumerate(data(mode))
+        )
+        svg.append(
+            f'<path d="M{offset} 30h29" stroke="{colour}" stroke-width="3"/><text x="{offset+39}" y="35" fill="{colour}">{mode.title()}</text><polyline points="{path}" fill="none" stroke="{colour}" stroke-width="1.45" stroke-linejoin="round"/>'
+        )
+    svg.append("</g></svg>")
+    (DOCS / "assets/impulse.svg").write_text("\n".join(svg) + "\n")
 
 
 def article(src):
-    content = src.read_text().replace("@ARCHIVE@", ARCHIVE).replace("@VERSION@", VERSION)
-    return markdown.markdown(content, extensions=["tables", "attr_list", "fenced_code", "toc"])
+    content = (
+        src.read_text().replace("@ARCHIVE@", ARCHIVE).replace("@VERSION@", VERSION)
+    )
+    return markdown.markdown(
+        content, extensions=["tables", "attr_list", "fenced_code", "toc"]
+    )
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--partial",action="store_true",help="Allow editing one page at a time")
-    args=parser.parse_args()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--partial", action="store_true", help="Allow editing one page at a time"
+    )
+    args = parser.parse_args()
     chart()
     (DOCS / ".nojekyll").touch()
-    shutil.copytree(ROOT/"assets/rooms", DOCS/"rooms", dirs_exist_ok=True)
-    shutil.copyfile(ROOT/"include/dse.h", DOCS/"api/dse.h")
-    shutil.copyfile(ROOT/"LICENSE", DOCS/"assets/GPL-3.0.txt")
-    shutil.copyfile(SUITE/"manifest.json", DOCS/"conformance/manifest.json")
-    for name in ["native","wasm","scalar","clang/native"]:
-        result=ROOT/"build"/(name+".json")
+    shutil.copytree(ROOT / "assets/rooms", DOCS / "rooms", dirs_exist_ok=True)
+    shutil.copyfile(ROOT / "include/dse.h", DOCS / "api/dse.h")
+    shutil.copyfile(ROOT / "LICENSE", DOCS / "assets/GPL-3.0.txt")
+    shutil.copyfile(SUITE / "manifest.json", DOCS / "conformance/manifest.json")
+    for name in ["native", "wasm", "scalar", "clang/native", "spatial", "studio"]:
+        result = ROOT / "build" / (name + ".json")
         if result.exists():
-            report=json.loads(result.read_bytes())
-            assert report['suite_sha256']==sha256((SUITE/'manifest.json').read_bytes()).hexdigest()
-            assert len(report['cases'])==len(CASES) and all(c['result']=='exact' for c in report['cases'])
-            shutil.copyfile(result, DOCS/"conformance"/(name.replace('/','-')+".json"))
-    page("publications","Publications","Read the research papers, inspect the measurements and download the sound specification.","Diamond Sound Engine", [("Research","#research"), ("Specification","#standard"), ("Validation","#reports")], (DOCS/"publications/list.html").read_text())
-    for section,title,lead,kicker,links in [
-        ("spec","DSE Sound Specification","How to reproduce and test DSE Spatial and DSE Studio from the first stereo frame through the last reflection.","Draft 0.1 · 31 December 2026 · Suite host-1",[("Download PDF","dse-0.1.pdf"),("Run the tests","../conformance/"),("Source","source.md")]),
-        ("api","C API","Prepare a stereo stream, schedule settings at an exact frame, inspect the active processing and drain the last reflection.",f"libdse {VERSION} · ABI 1",[("Public header","dse.h"),("Download source","../downloads/"+ARCHIVE)]),
-        ("conformance","Conformance","Compare an implementation with frozen Q2 Pod host renders. Locate the first changed sample, channel or frame count.","Suite host-1 · Draft 0.1",[("Download test suite","../downloads/host-1.tar.gz"),("Manifest","manifest.json"),("Specification","../spec/")]),
-        ("benchmarks","Benchmarks","Inspect render times, memory and the playback checks completed on this development build.", f"libdse {VERSION} · Local results",[("Test methods","#methods"),("Conformance","../conformance/")]),
-        ("notices","Sources and notices","Download the code, read the licences and see how the room measurements were adapted.","Diamond Sound Engine",[("Source archive","../downloads/"+ARCHIVE),("GPL v3","../assets/GPL-3.0.txt")]),
-        ("","Diamond Sound Engine","Headphone processing and parametric EQ in portable C.",f"libdse {VERSION} · Development build",[("Try DSE",PLAYER),("C API","api/"),("Specification","spec/"),("Publications","publications/")])
+            report = json.loads(result.read_bytes())
+            assert (
+                report["suite_sha256"]
+                == sha256((SUITE / "manifest.json").read_bytes()).hexdigest()
+            )
+            expected = [
+                c
+                for c in CASES
+                if not report["profile"]
+                or (
+                    c["mode"] == report["profile"]
+                    and not c["events"][0]["eq"]
+                    and c["rate"] in (44100, 48000)
+                )
+            ]
+            assert [c["id"] for c in report["cases"]] == [
+                c["id"] for c in expected
+            ] and all(c["result"] == "exact" for c in report["cases"])
+            shutil.copyfile(
+                result, DOCS / "conformance" / (name.replace("/", "-") + ".json")
+            )
+    page(
+        "publications",
+        "Publications",
+        "Read the research papers, inspect the measurements and download the sound specification.",
+        "Diamond Sound Engine",
+        [
+            ("Research", "#research"),
+            ("Specification", "#standard"),
+            ("Validation", "#reports"),
+        ],
+        (DOCS / "publications/list.html").read_text(),
+    )
+    for section, title, lead, kicker, links in [
+        (
+            "spec",
+            "DSE Sound Specification",
+            "How to reproduce and test DSE Spatial and DSE Studio from the first stereo frame through the last reflection.",
+            "Draft 0.1 · 31 December 2026 · Suite host-1",
+            [
+                ("Download PDF", "dse-0.1.pdf"),
+                ("Run the tests", "../conformance/"),
+                ("Source", "source.md"),
+            ],
+        ),
+        (
+            "api",
+            "C API",
+            "Prepare a stereo stream, schedule settings at an exact frame, inspect the active processing and drain the last reflection.",
+            f"libdse {VERSION} · ABI 1",
+            [
+                ("Public header", "dse.h"),
+                ("Download source", "../downloads/" + ARCHIVE),
+            ],
+        ),
+        (
+            "conformance",
+            "Conformance",
+            "Compare an implementation with frozen Q2 Pod host renders. Locate the first changed sample, channel or frame count.",
+            "Suite host-1 · Draft 0.1",
+            [
+                ("Download test suite", "../downloads/host-1.tar.gz"),
+                ("Manifest", "manifest.json"),
+                ("Specification", "../spec/"),
+            ],
+        ),
+        (
+            "benchmarks",
+            "Benchmarks",
+            "Inspect render times, memory and the playback checks completed on this development build.",
+            f"libdse {VERSION} · Local results",
+            [("Test methods", "#methods"), ("Conformance", "../conformance/")],
+        ),
+        (
+            "notices",
+            "Sources and notices",
+            "Download the code, read the licences and see how the room measurements were adapted.",
+            "Diamond Sound Engine",
+            [
+                ("Source archive", "../downloads/" + ARCHIVE),
+                ("GPL v3", "../assets/GPL-3.0.txt"),
+            ],
+        ),
+        (
+            "",
+            "Diamond Sound Engine",
+            "Headphone processing and parametric EQ in portable C.",
+            f"libdse {VERSION} · Development build",
+            [
+                ("Try DSE", PLAYER),
+                ("C API", "api/"),
+                ("Specification", "spec/"),
+                ("Publications", "publications/"),
+            ],
+        ),
     ]:
-        src=DOCS/section/"source.md"
+        src = DOCS / section / "source.md"
         if args.partial and not src.exists():
             continue
-        page(section,title,lead,kicker,links,article(src),True)
+        page(section, title, lead, kicker, links, article(src), True)
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     main()
