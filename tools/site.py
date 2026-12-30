@@ -55,7 +55,7 @@ def page(section, title, lead, label, actions, body, toc=False):
 <main><div class="banner"><p class="kicker">{label}</p><h1>{title}</h1>
 <p class="lead">{lead}</p><div class="actions">{actions}</div></div>
 {body}</main>
-<footer class="foot"><span>Diamond Sound Engine · libdse {VERSION}</span>
+<footer class="foot"><span>DSE · libdse {VERSION}</span>
 <nav aria-label="Project"><a href="{root}api/">API</a><a href="{root}conformance/">Conformance</a>
 <a href="{root}benchmarks/">Benchmarks</a><a href="{root}#downloads">Downloads</a>
 <a href="{root}notices/">Notices</a><a href="https://github.com/DiamondBond/dse">Player source</a></nav></footer>
@@ -161,7 +161,7 @@ def main():
         "publications",
         "Publications",
         "Read the research papers, inspect the measurements and download the sound specification.",
-        "Diamond Sound Engine",
+        "DSE",
         [
             ("Research", "#research"),
             ("Specification", "#standard"),
@@ -213,7 +213,7 @@ def main():
             "notices",
             "Sources and notices",
             "Download the code, read the licences and see how the room measurements were adapted.",
-            "Diamond Sound Engine",
+            "DSE",
             [
                 ("Source archive", "../downloads/" + ARCHIVE),
                 ("GPL v3", "../assets/GPL-3.0.txt"),
@@ -221,7 +221,7 @@ def main():
         ),
         (
             "",
-            "Diamond Sound Engine",
+            "DSE",
             "Headphone processing and parametric EQ in portable C.",
             f"libdse {VERSION} · Development build",
             [

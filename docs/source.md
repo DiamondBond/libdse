@@ -26,4 +26,4 @@ Read the [public API](api/) for control changes, streaming and memory ownership.
 * [Read the publications](publications/) and [review performance measurements](benchmarks/)
 * [Library repository](https://github.com/DiamondBond/libdse) · [Releases](https://github.com/DiamondBond/libdse/releases) · [Player source](https://github.com/DiamondBond/dse)
 
-Contains the Diamond Sound Engine (DSE) by Diamond Bond, <https://github.com/DiamondBond/q2-pod>
+[Licences and credits](notices/)

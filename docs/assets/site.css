@@ -101,7 +101,7 @@ ol,ul {padding-inline-start:23px}
 }
 @page {
   size:A4; margin:20mm 18mm 19mm;
-  @top-left { content:"DSE     /     DIAMOND SOUND ENGINE"; font:600 8pt Lato,sans-serif; color:#3D424B }
+  @top-left { content:"DSE"; font:600 8pt Lato,sans-serif; color:#3D424B }
   @top-right { content:"SOUND SPECIFICATION     ·     0.1 DRAFT"; font:600 8pt Lato,sans-serif; color:#3D424B }
   @bottom-left { content:"31 December 2026     /     Suite host-1"; font: 9pt Lato,sans-serif; color:#505660 }
   @bottom-right { content:counter(page) "    /    " counter(pages); font:9pt Lato,sans-serif; color:#505660 }
