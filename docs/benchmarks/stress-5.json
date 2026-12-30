@@ -1,0 +1,43 @@
+{
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+  "engine": "43a54747dc28a61f270ad31c1ab7a52d2c2773fd02fa348f790a884a50640a5b",
+  "ok": true,
+  "results": [
+    {
+      "blocks": 1723,
+      "clips": 0,
+      "edits": 11,
+      "elapsed": 5.0009977324263035,
+      "frames": 220544,
+      "invalid": 0,
+      "jumps": 0,
+      "max": 128,
+      "min": 128,
+      "peak": 0.1547544300556183,
+      "preroll": 0,
+      "rate": 44100,
+      "renderer": 220544,
+      "type": "trace",
+      "wallSeconds": 5.005099999994039
+    },
+    {
+      "blocks": 1875,
+      "clips": 0,
+      "edits": 11,
+      "elapsed": 5,
+      "frames": 240000,
+      "invalid": 0,
+      "jumps": 0,
+      "max": 128,
+      "min": 128,
+      "peak": 0.15493401885032654,
+      "preroll": 512,
+      "rate": 48000,
+      "renderer": 240000,
+      "type": "trace",
+      "wallSeconds": 5.0082999999970195
+    }
+  ],
+  "seconds": 5,
+  "worklet": "f17c52586552314b958ff9aa3a010b5c57d24e3b781618ad76daf42d810d5c01"
+}

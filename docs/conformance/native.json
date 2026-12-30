@@ -1,0 +1,435 @@
+{
+  "suite": "host-1",
+  "suite_sha256": "e87ff9ed48ce8b727116fb8ba51b428c201b087abd266408ccf7cbf526c738bd",
+  "specification": "0.1 draft",
+  "implementation": "libdse native",
+  "artifact_sha256": "563dfb087500e513d825fd98eb614a9cc183505765e4b58f7c39da45e44fc714",
+  "platform": "Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44",
+  "profile": null,
+  "rates": [
+    44100,
+    48000,
+    88200,
+    96000,
+    176400,
+    192000,
+    352800,
+    384000
+  ],
+  "cases": [
+    {
+      "id": "first-second",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "57549723ba232c87cf02300c28210ad1de29fed004a277249719b3188fe49784",
+      "result": "exact"
+    },
+    {
+      "id": "first-second-128",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "57549723ba232c87cf02300c28210ad1de29fed004a277249719b3188fe49784",
+      "result": "exact"
+    },
+    {
+      "id": "studio-44100",
+      "mode": "studio",
+      "eq": false,
+      "rate": 44100,
+      "tail": 0,
+      "output": "d0c2667063b19a2f636672a12ee96a676bfeef17f8730c9cd850c2eb4405372f",
+      "result": "exact"
+    },
+    {
+      "id": "neutral",
+      "mode": "bypass",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "3ff54d7931f1c2540eced44b4474b378dc432684f004905f2b16593906224f05",
+      "result": "exact"
+    },
+    {
+      "id": "preamp",
+      "mode": "bypass",
+      "eq": true,
+      "rate": 48000,
+      "tail": 0,
+      "output": "5e5b8b3c13f96b135993b641d078f9f8032afcdd24283bfe9ca463b84c07c1c4",
+      "result": "exact"
+    },
+    {
+      "id": "peq",
+      "mode": "bypass",
+      "eq": true,
+      "rate": 48000,
+      "tail": 0,
+      "output": "bb8a8ee3d62ccc0ceff737d7789e87703165c99a9d14b6b8ec9a965d54490fcf",
+      "result": "exact"
+    },
+    {
+      "id": "peq-spatial",
+      "mode": "spatial",
+      "eq": true,
+      "rate": 48000,
+      "tail": 8740,
+      "output": "ed9ebe4db8f5e8223be4aaffdcb46ffc46d197be0fa2aaf882f48cf2b546a856",
+      "result": "exact"
+    },
+    {
+      "id": "peq-studio",
+      "mode": "studio",
+      "eq": true,
+      "rate": 44100,
+      "tail": 8008,
+      "output": "529e33d00872821534691b332e1000f7fbf7bf328e2ac3e2edadac57fea2009b",
+      "result": "exact"
+    },
+    {
+      "id": "feed-low",
+      "mode": "feed-low",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "6a3d72b0b23fdbb45065a7d959e555c34638ee68062adca647252c6cef826e1c",
+      "result": "exact"
+    },
+    {
+      "id": "feed-medium",
+      "mode": "feed-medium",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "e38bf0398881ff5396d416cfb4bb142126366337272c66b895f4c9bb3e772112",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-44100-pulse",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 44100,
+      "tail": 4355,
+      "output": "1d2b8b523511bad2a5db5657ab9355e2a568813c4175bd2b9098f4fb1d9b8c85",
+      "result": "exact"
+    },
+    {
+      "id": "studio-44100-pulse",
+      "mode": "studio",
+      "eq": false,
+      "rate": 44100,
+      "tail": 3865,
+      "output": "2136f7b2d1ecee90033315c46a49f3ae9551831fac10ff4484b936a91670e034",
+      "result": "exact"
+    },
+    {
+      "id": "direct-44100-pulse",
+      "mode": "direct",
+      "eq": false,
+      "rate": 44100,
+      "tail": 1471,
+      "output": "a20338e2197f7187424c683de20da5384b755e82074c2302261d47c163ebb786",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-44100-tail",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 44100,
+      "tail": 8451,
+      "output": "507eca97ccb98d55cd66bfd694c05d55171a54d65b0c1aff4e020af3e62f69a0",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-44100-gain",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 44100,
+      "tail": 0,
+      "output": "5a8858627c9a044f039d8879766ae08798900ef96eff8703a34442569e0a96cd",
+      "result": "exact"
+    },
+    {
+      "id": "studio-44100-tail",
+      "mode": "studio",
+      "eq": false,
+      "rate": 44100,
+      "tail": 8136,
+      "output": "f845b9a4e0020f39f8d5c5bea4b490776030be73b978d614872327f1197620bc",
+      "result": "exact"
+    },
+    {
+      "id": "studio-44100-gain",
+      "mode": "studio",
+      "eq": false,
+      "rate": 44100,
+      "tail": 0,
+      "output": "d44ebfc99885999e34e00eb7ba8aea99b5c2c5f080617857dabf655ba0b1994d",
+      "result": "exact"
+    },
+    {
+      "id": "direct-44100-tail",
+      "mode": "direct",
+      "eq": false,
+      "rate": 44100,
+      "tail": 1471,
+      "output": "4cae4090d8c1e36c7fc210340a743020c157ff01c3173986011bd77e46d07449",
+      "result": "exact"
+    },
+    {
+      "id": "direct-44100-gain",
+      "mode": "direct",
+      "eq": false,
+      "rate": 44100,
+      "tail": 0,
+      "output": "2b29cd0b29c9b9902d6105426642fef714f2c0874e75745487565a745fa8c43a",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-48000-pulse",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 48000,
+      "tail": 4979,
+      "output": "c181bd69a2a0cfd80816b8b36d7fd6b95f1aa5f43c1e901e57b5c61d0ecc4548",
+      "result": "exact"
+    },
+    {
+      "id": "studio-48000-pulse",
+      "mode": "studio",
+      "eq": false,
+      "rate": 48000,
+      "tail": 4446,
+      "output": "db779ff62e835f0c5874cb805d1f6e7e3a6e7baf804d61b5ab7572b3d4a2ba04",
+      "result": "exact"
+    },
+    {
+      "id": "direct-48000-pulse",
+      "mode": "direct",
+      "eq": false,
+      "rate": 48000,
+      "tail": 1476,
+      "output": "c49022020e8ab88f4850d4cc857870035a7daab1abc59a9334f4b0d7bb8e5f06",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-48000-tail",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 48000,
+      "tail": 9126,
+      "output": "bb8dfad84094be46d7da2f73caef3bf80e1ada0dcec15d3d072b79ad8a13d30a",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-48000-gain",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "b72b2a9bd1d76c23a0de339d0c0619c85aceaaf140208a61e1011d02281ce9e3",
+      "result": "exact"
+    },
+    {
+      "id": "studio-48000-tail",
+      "mode": "studio",
+      "eq": false,
+      "rate": 48000,
+      "tail": 8595,
+      "output": "e8ac785ba6992d63aeb23effb3204aff484119419d1cbfd59935802a9bb90fe1",
+      "result": "exact"
+    },
+    {
+      "id": "studio-48000-gain",
+      "mode": "studio",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "f5f850968885462d0121204481ecfc5eadf54e654f88ccfb19fafab17ad248b7",
+      "result": "exact"
+    },
+    {
+      "id": "direct-48000-tail",
+      "mode": "direct",
+      "eq": false,
+      "rate": 48000,
+      "tail": 1476,
+      "output": "9b3e0cee6ddc684d9bf5a3fea65d89b54a34ca1f8e76baf99fcf8a8d88c72ab8",
+      "result": "exact"
+    },
+    {
+      "id": "direct-48000-gain",
+      "mode": "direct",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "7356ca0bc8253a58b472187320f781ab22261cb85dd8133065b223ca4dc10396",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-88200-pulse",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 88200,
+      "tail": 12247,
+      "output": "d5174ffe5defa3d68843b878d2490ba7b79e315b89472df99c9c87c9cf16c00d",
+      "result": "exact"
+    },
+    {
+      "id": "studio-88200-pulse",
+      "mode": "studio",
+      "eq": false,
+      "rate": 88200,
+      "tail": 10451,
+      "output": "5758de7d53212ed81de6be85c5c5b9ff168bece18d1bf3860b451557afae403a",
+      "result": "exact"
+    },
+    {
+      "id": "direct-88200-pulse",
+      "mode": "direct",
+      "eq": false,
+      "rate": 88200,
+      "tail": 3006,
+      "output": "edcb516bd605c8e8bf4390c3b72f19ad555a0e82c636280efe51f3665e09e825",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-96000-pulse",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 96000,
+      "tail": 13359,
+      "output": "7a714cf1d368eab5daf9d2fdd62a67f94c01eef982eb9490685f0695d0a144a0",
+      "result": "exact"
+    },
+    {
+      "id": "studio-96000-pulse",
+      "mode": "studio",
+      "eq": false,
+      "rate": 96000,
+      "tail": 11164,
+      "output": "2ddc4c9630e1fa117cb29c2e69a7dc048776e6c02282df280f247e7a24f5bbac",
+      "result": "exact"
+    },
+    {
+      "id": "direct-96000-pulse",
+      "mode": "direct",
+      "eq": false,
+      "rate": 96000,
+      "tail": 2936,
+      "output": "f72e6fce95366c38db54d8224bb77196761d052ee4ae77dd27e935b6bd950a0d",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-176400-pulse",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 176400,
+      "tail": 23000,
+      "output": "87bbbcf81210385410c792e011157f7d504c01a442960bfa0c97558d6f3b8430",
+      "result": "exact"
+    },
+    {
+      "id": "studio-176400-pulse",
+      "mode": "studio",
+      "eq": false,
+      "rate": 176400,
+      "tail": 18494,
+      "output": "3b0aa984082e4f0096e756dbfafbf686de3bab60d26bdc40c6ea8c35434e3e5a",
+      "result": "exact"
+    },
+    {
+      "id": "direct-176400-pulse",
+      "mode": "direct",
+      "eq": false,
+      "rate": 176400,
+      "tail": 5920,
+      "output": "81b5552135f919e558650bc88630fec1c6f1b1737edbd02eece7c4b9bfd0bfa7",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-192000-pulse",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 192000,
+      "tail": 24371,
+      "output": "033b594f7ad0aeb187f159e30bc233f38e31245f0511d24d1fcd79d647174513",
+      "result": "exact"
+    },
+    {
+      "id": "studio-192000-pulse",
+      "mode": "studio",
+      "eq": false,
+      "rate": 192000,
+      "tail": 19160,
+      "output": "63b5500f9b5b3872877e370393b67add33695733106a0df81347a0c945e02bb0",
+      "result": "exact"
+    },
+    {
+      "id": "direct-192000-pulse",
+      "mode": "direct",
+      "eq": false,
+      "rate": 192000,
+      "tail": 5780,
+      "output": "64c5d155589946e9df57b4f09219eb1f70f3bf5a4c2e8e0e630a90fd4c6591a2",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-352800-pulse",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 352800,
+      "tail": 36910,
+      "output": "1b1e745dbda7f06a75020b5d0214daa888c95c28216c119b2587fab3d2b75c8b",
+      "result": "exact"
+    },
+    {
+      "id": "studio-352800-pulse",
+      "mode": "studio",
+      "eq": false,
+      "rate": 352800,
+      "tail": 29575,
+      "output": "85efba4bad0aa0271a21f2b2c94891f637884e4f589c53f5eed42a5f196fe765",
+      "result": "exact"
+    },
+    {
+      "id": "direct-352800-pulse",
+      "mode": "direct",
+      "eq": false,
+      "rate": 352800,
+      "tail": 11732,
+      "output": "f213ca84c84aaa9723525ba7c70602c0b2419915d76f06f1445320987cbfcbcb",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-384000-pulse",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 384000,
+      "tail": 38855,
+      "output": "95214ce17a36a207f011233ad9d8349393a870688aef6352663c19698ebd7178",
+      "result": "exact"
+    },
+    {
+      "id": "studio-384000-pulse",
+      "mode": "studio",
+      "eq": false,
+      "rate": 384000,
+      "tail": 30872,
+      "output": "c32467384eaae1b74958f85bbadaf118cf24963d8cd28aba96d42f4d497b3dff",
+      "result": "exact"
+    },
+    {
+      "id": "direct-384000-pulse",
+      "mode": "direct",
+      "eq": false,
+      "rate": 384000,
+      "tail": 11452,
+      "output": "ec67eb22decf27fecd2112f997dded54cb30edde1de4d6f8db03d58d2de345d4",
+      "result": "exact"
+    }
+  ]
+}

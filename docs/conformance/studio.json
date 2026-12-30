@@ -1,0 +1,78 @@
+{
+  "suite": "host-1",
+  "suite_sha256": "e87ff9ed48ce8b727116fb8ba51b428c201b087abd266408ccf7cbf526c738bd",
+  "specification": "0.1 draft",
+  "implementation": "libdse native",
+  "artifact_sha256": "563dfb087500e513d825fd98eb614a9cc183505765e4b58f7c39da45e44fc714",
+  "platform": "Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44",
+  "profile": "studio",
+  "rates": [
+    44100,
+    48000
+  ],
+  "cases": [
+    {
+      "id": "studio-44100",
+      "mode": "studio",
+      "eq": false,
+      "rate": 44100,
+      "tail": 0,
+      "output": "d0c2667063b19a2f636672a12ee96a676bfeef17f8730c9cd850c2eb4405372f",
+      "result": "exact"
+    },
+    {
+      "id": "studio-44100-pulse",
+      "mode": "studio",
+      "eq": false,
+      "rate": 44100,
+      "tail": 3865,
+      "output": "2136f7b2d1ecee90033315c46a49f3ae9551831fac10ff4484b936a91670e034",
+      "result": "exact"
+    },
+    {
+      "id": "studio-44100-tail",
+      "mode": "studio",
+      "eq": false,
+      "rate": 44100,
+      "tail": 8136,
+      "output": "f845b9a4e0020f39f8d5c5bea4b490776030be73b978d614872327f1197620bc",
+      "result": "exact"
+    },
+    {
+      "id": "studio-44100-gain",
+      "mode": "studio",
+      "eq": false,
+      "rate": 44100,
+      "tail": 0,
+      "output": "d44ebfc99885999e34e00eb7ba8aea99b5c2c5f080617857dabf655ba0b1994d",
+      "result": "exact"
+    },
+    {
+      "id": "studio-48000-pulse",
+      "mode": "studio",
+      "eq": false,
+      "rate": 48000,
+      "tail": 4446,
+      "output": "db779ff62e835f0c5874cb805d1f6e7e3a6e7baf804d61b5ab7572b3d4a2ba04",
+      "result": "exact"
+    },
+    {
+      "id": "studio-48000-tail",
+      "mode": "studio",
+      "eq": false,
+      "rate": 48000,
+      "tail": 8595,
+      "output": "e8ac785ba6992d63aeb23effb3204aff484119419d1cbfd59935802a9bb90fe1",
+      "result": "exact"
+    },
+    {
+      "id": "studio-48000-gain",
+      "mode": "studio",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "f5f850968885462d0121204481ecfc5eadf54e654f88ccfb19fafab17ad248b7",
+      "result": "exact"
+    }
+  ]
+}

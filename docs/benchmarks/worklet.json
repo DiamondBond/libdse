@@ -1,0 +1,90 @@
+[
+  {
+    "delay": 1428,
+    "firstBlock": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+    "frames": 48000,
+    "id": "first-second-128",
+    "mixed": "57549723ba232c87cf02300c28210ad1de29fed004a277249719b3188fe49784",
+    "off": false,
+    "rate": 48000,
+    "raw": "57549723ba232c87cf02300c28210ad1de29fed004a277249719b3188fe49784",
+    "tap": "7d8f2c60164b6b03a1ed6636d5267928610a97985444b0765c71df91bb9a37e0"
+  },
+  {
+    "delay": 1428,
+    "firstBlock": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+    "frames": 48000,
+    "id": "first-second-128",
+    "mixed": "0c673757144dfd3ba29c269b7b2763d94c028c4d84927bc814ae794f10bd97ed",
+    "off": true,
+    "rate": 48000,
+    "raw": "57549723ba232c87cf02300c28210ad1de29fed004a277249719b3188fe49784",
+    "tap": "7d8f2c60164b6b03a1ed6636d5267928610a97985444b0765c71df91bb9a37e0"
+  },
+  {
+    "delay": 1427,
+    "firstBlock": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+    "frames": 44100,
+    "id": "studio-44100",
+    "mixed": "d0c2667063b19a2f636672a12ee96a676bfeef17f8730c9cd850c2eb4405372f",
+    "off": false,
+    "rate": 44100,
+    "raw": "d0c2667063b19a2f636672a12ee96a676bfeef17f8730c9cd850c2eb4405372f",
+    "tap": "d5f19644d7057af63420cfedb9e09ac2199bd255e362018f7f0bae50529fc50c"
+  },
+  {
+    "delay": 1427,
+    "firstBlock": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+    "frames": 44100,
+    "id": "studio-44100",
+    "mixed": "ae7f89270b82a785ae5f98aeee7b641634ba96bf18524c68e0e8303626e8b8b3",
+    "off": true,
+    "rate": 44100,
+    "raw": "d0c2667063b19a2f636672a12ee96a676bfeef17f8730c9cd850c2eb4405372f",
+    "tap": "d5f19644d7057af63420cfedb9e09ac2199bd255e362018f7f0bae50529fc50c"
+  },
+  {
+    "delay": 1428,
+    "firstBlock": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+    "frames": 16001,
+    "id": "peq-spatial",
+    "mixed": "5d448bf1fd5db495d6324121d02dc7ba27fb7405c9019f4bc57387b7e72812b2",
+    "off": false,
+    "rate": 48000,
+    "raw": "5d448bf1fd5db495d6324121d02dc7ba27fb7405c9019f4bc57387b7e72812b2",
+    "tap": "bb8a8ee3d62ccc0ceff737d7789e87703165c99a9d14b6b8ec9a965d54490fcf"
+  },
+  {
+    "delay": 1428,
+    "firstBlock": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+    "frames": 16001,
+    "id": "peq-spatial",
+    "mixed": "7ec6a7b3160aa520e3ac7472b9c8c23a2562116aaf46dd2108cb7a3edf72f374",
+    "off": true,
+    "rate": 48000,
+    "raw": "5d448bf1fd5db495d6324121d02dc7ba27fb7405c9019f4bc57387b7e72812b2",
+    "tap": "bb8a8ee3d62ccc0ceff737d7789e87703165c99a9d14b6b8ec9a965d54490fcf"
+  },
+  {
+    "delay": 1427,
+    "firstBlock": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+    "frames": 16001,
+    "id": "peq-studio",
+    "mixed": "0ccc7de8f73175982abfec55d9f745fc4bb2057868e9426af16ddfa10fb06d07",
+    "off": false,
+    "rate": 44100,
+    "raw": "0ccc7de8f73175982abfec55d9f745fc4bb2057868e9426af16ddfa10fb06d07",
+    "tap": "bbe2bc8118b2dcca0daca25a64ae8e5f9a82a386c5b16c69e1405ba0973f2b0b"
+  },
+  {
+    "delay": 1427,
+    "firstBlock": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+    "frames": 16001,
+    "id": "peq-studio",
+    "mixed": "f16f8023686ef25cc0137634a5e685524401e7592b3a4d3fd6d35189a5a739ff",
+    "off": true,
+    "rate": 44100,
+    "raw": "0ccc7de8f73175982abfec55d9f745fc4bb2057868e9426af16ddfa10fb06d07",
+    "tap": "bbe2bc8118b2dcca0daca25a64ae8e5f9a82a386c5b16c69e1405ba0973f2b0b"
+  }
+]

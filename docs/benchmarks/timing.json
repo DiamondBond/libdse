@@ -1,0 +1,58 @@
+{
+  "cpu": "AMD Ryzen 9 7900X 12-Core Processor",
+  "system": "linux 7.3.4-1-cachyos",
+  "node": "v22.23.5",
+  "frames": 128,
+  "blocks": 20000,
+  "warmup": 2000,
+  "tests": [
+    {
+      "build": "Wasm scalar",
+      "rate": 44100,
+      "sha256": "e3321e5151ce353928bb493736ff7461c120a6afe22822d828173c8052f5e7e9",
+      "memory": 8388608,
+      "state": 2314416,
+      "p50": 0.0126,
+      "p95": 0.1988,
+      "p999": 0.2975,
+      "max": 0.5526,
+      "late": 0
+    },
+    {
+      "build": "Wasm scalar",
+      "rate": 48000,
+      "sha256": "e3321e5151ce353928bb493736ff7461c120a6afe22822d828173c8052f5e7e9",
+      "memory": 8388608,
+      "state": 2322208,
+      "p50": 0.0127,
+      "p95": 0.2009,
+      "p999": 0.2748,
+      "max": 0.3529,
+      "late": 0
+    },
+    {
+      "build": "Wasm SIMD",
+      "rate": 44100,
+      "sha256": "43a54747dc28a61f270ad31c1ab7a52d2c2773fd02fa348f790a884a50640a5b",
+      "memory": 8388608,
+      "state": 2314416,
+      "p50": 0.0087,
+      "p95": 0.0589,
+      "p999": 0.0953,
+      "max": 0.3478,
+      "late": 0
+    },
+    {
+      "build": "Wasm SIMD",
+      "rate": 48000,
+      "sha256": "43a54747dc28a61f270ad31c1ab7a52d2c2773fd02fa348f790a884a50640a5b",
+      "memory": 8388608,
+      "state": 2322208,
+      "p50": 0.0088,
+      "p95": 0.0591,
+      "p999": 0.0942,
+      "max": 2.2626,
+      "late": 0
+    }
+  ]
+}

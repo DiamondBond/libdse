@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark"><meta name="description" content="Compare an implementation with frozen Q2 Pod host renders. Locate the first changed sample, channel or frame count.">
+<title>Conformance · libdse</title>
+<link rel="canonical" href="https://diamondbond.github.io/libdse/conformance/">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css">
+</head><body><div class="wrapper">
+<header class="mast"><a class="brand" href="../"><img src="../assets/mark.svg" alt="">libdse</a>
+<nav class="links" aria-label="Main"><a href="../spec/">Specification</a><a href="../publications/">Publications</a><a class="primary" href="https://diamondbond.github.io/dse/">Try DSE</a></nav></header>
+<main><div class="banner"><p class="kicker">Suite host-1 · Draft 0.1</p><h1>Conformance</h1>
+<p class="lead">Compare an implementation with frozen Q2 Pod host renders. Locate the first changed sample, channel or frame count.</p><div class="actions"><a class="button primary" href="../downloads/host-1.tar.gz" download>Download test suite</a><a class="button" href="manifest.json">Manifest</a><a class="button" href="../spec/">Specification</a></div></div>
+<div class="layout"><nav class="toc" aria-label="On this page"><strong>On this page</strong><a href="#results">Build reports</a><a href="#run">Reproduce the results</a><a href="#adapter">Adapter protocol</a><a href="#origin">Reference provenance</a></nav><article><h2 id="results">Build reports</h2>
+<p>The four local builds below reproduced every expected float32 word, first block and frame count in the 46 frozen host cases. Results include both ears, the post-EQ tap and the requested offline tails. Each report records the suite digest, artifact digest, rates and per-case results.</p>
+<table>
+<thead>
+<tr>
+<th>Implementation · 0.1.0-dev.1</th>
+<th>Result</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GCC 16.2.1 · native</td>
+<td>46/46</td>
+<td><a href="native.json">JSON</a></td>
+</tr>
+<tr>
+<td>Clang 23.1.5 · automatic vectorization disabled</td>
+<td>46/46</td>
+<td><a href="clang-native.json">JSON</a></td>
+</tr>
+<tr>
+<td>WebAssembly · scalar</td>
+<td>46/46</td>
+<td><a href="scalar.json">JSON</a></td>
+</tr>
+<tr>
+<td>WebAssembly · SIMD</td>
+<td>46/46</td>
+<td><a href="wasm.json">JSON</a></td>
+</tr>
+</tbody>
+</table>
+<p>The base runs isolate default and neutral-control cases at 44.1 and 48 kHz with no EQ. <a href="spatial.json">DSE Spatial</a> passed 8 cases. <a href="studio.json">DSE Studio</a> passed 7. The full suite adds EQ, bypass, Crossfeed, Presets Off and the six higher rates.</p>
+<p>These are self-tests against the Q2 Pod 2.1.6 host renderer, compiled on x86-64 Linux at commit <a href="https://github.com/DiamondBond/q2-pod/tree/aa97968306dfa5ca2a1fab121d37c92fd1f53f57">aa97968</a>. Device captures, listening tests, real-time deadlines and other settings need separate evidence. Each frozen trace currently starts from rest with one event at frame zero. The lifecycle tests cover live changes separately.</p>
+<h2 id="run">Reproduce the results</h2>
+<p>Extract the <a href="../downloads/libdse-0.1.0-dev.1.tar.gz">library source</a> and run the following commands in the extracted directory. The <a href="../downloads/host-1.tar.gz">standalone suite</a> also works with an external implementation. The runner uses the Python 3 standard library.</p>
+<pre><code class="language-sh">make check
+python3 conformance/run.py --profile spatial
+python3 conformance/run.py --profile studio
+make check-wasm check-scalar
+</code></pre>
+<p>The manifest identifies the original input, post-EQ and output bytes by SHA-256. Each file named with a digest and the suffix <code>.z</code> uses zlib compression. Compare identical PCM, rate, reads and history, including signed zeros. The runner checks altered bits, time shifts and lengths. The full run also rejects an exchanged room file.</p>
+<h2 id="adapter">Adapter protocol</h2>
+<p>Run one process per case. Append the following nine arguments to the adapter command. Read exactly eight bytes per input frame from standard input, little-endian float32 L then R. Write the full post-EQ stream first, then the rendered stream plus any requested drain. Send diagnostic text to standard error. Return zero on success.</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Directory containing the original room WAV files</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Processing rate in Hz</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Renderer 0 bypass, 1 or 2 Crossfeed, 3 Spatial, 4 Studio, 5 Presets Off</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Control flags from the manifest. Zero uses 100% width and no optional controls. Rooms use 18424 for Spatial or Direct defaults and 504 for Studio.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Downstream linear gain</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Constant read length, or zero for the repeating sequence 1, 511, 17, 1024, 4037, 4096, 177, 2048, 3</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Total input frames. Shorten the last read to fit.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Drain flag, either 0 or 1</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Complete EQ text or an empty string</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-sh">python3 conformance/run.py --version &quot;My build&quot; --profile spatial \
+  --artifact ./my-adapter --report result.json ./my-adapter
+</code></pre>
+<p>Omit the profile for all cases. Add <code>--rate 96000</code> to a named profile for a separate single-rate diagnostic. When comparing a shared library or a Wasm module supply that binary as the artifact. On failure inspect the first differing frame, ear, expected and observed words and the last accepted settings.</p>
+<h2 id="origin">Reference provenance</h2>
+<p>The frozen output was generated by the original Q2 Pod host code and its finish routine, separately from libdse. The <a href="manifest.json">manifest</a> lists compiler options and file digests. Use <code>tools/freeze.py</code> only to reproduce an independent capture in a new directory. Never overwrite the expected data when troubleshooting a failed build.</p></article></div></main>
+<footer class="foot"><span>Diamond Sound Engine · libdse 0.1.0-dev.1</span>
+<nav aria-label="Project"><a href="../api/">API</a><a href="../conformance/">Conformance</a>
+<a href="../benchmarks/">Benchmarks</a><a href="../#downloads">Downloads</a>
+<a href="../notices/">Notices</a><a href="https://github.com/DiamondBond/dse">Player source</a></nav></footer>
+</div></body></html>
