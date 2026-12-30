@@ -35,7 +35,9 @@ li+li {margin-top:.38em}
 .lead {font-size:clamp(1.07rem,2vw,1.28rem); line-height:1.55; letter-spacing:-.012em; max-width:65ch; margin:18px 0 0; color:var(--muted); text-wrap:pretty}
 .actions {margin-top:24px}
 .entry {padding:38px 0 44px; border-top:1px solid var(--line); display:grid; grid-template-columns:174px minmax(0,1fr); gap:clamp(24px,5vw,58px); align-items:start}
-.entry h2 {margin:5px 0 12px; font-size:1.6rem}
+.entry h2,.entry h3 {margin:5px 0 12px; font-size:1.6rem}
+#archive {border-top:1px solid var(--line); padding-top:32px}
+#archive .entry {border:0; padding:24px 0 0}
 .entry p {max-width:69ch}
 .entry img {display:block; width:100%; height:auto; border-radius:5px; border:1px solid #a9acb7; background:white}
 .entry .kicker,.meta,.foot,figcaption,summary,.fine {font-size:.9rem; color:var(--muted)}
@@ -89,7 +91,7 @@ ol,ul {padding-inline-start:23px}
   .links a {flex:1; padding-inline:4px; font-size:.8rem}
   .entry {display:block; padding-block:28px}
   .entry img {float:right; width:82px; margin:0 0 12px 14px}
-  .entry h2 {font-size:1.35rem; overflow-wrap:break-word}
+  .entry h2,.entry h3 {font-size:1.35rem; overflow-wrap:break-word}
   .entry .kicker {font-size:.8rem}
   .entry .actions {clear:both}
   .button {padding-inline:11px; font-size:.86rem}

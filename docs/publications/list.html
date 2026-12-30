@@ -4,17 +4,8 @@
 <h2>DSE – Studio &amp; Spatial</h2>
 <p class="meta">Q2 Pod project · 31 December 2026</p>
 <p>How much do the two rooms change a recording? Across 40 loudness-matched excerpts at 48 kHz, the median RMS change across 18 frequency bands was 0.22 dB for Studio and 0.36 dB for Spatial. Spatial returned more energy for longer.</p>
-<div class="actions"><a class="button primary" href="studio-and-spatial.html">Read online</a><a class="button" href="studio-and-spatial.pdf" download>Download PDF</a><a href="presets.py">Analysis code</a></div>
-<details><summary>Citation, data and scope</summary><p>Q2 Pod project (2026). <cite>DSE – Studio &amp; Spatial. Diamond Sound Engine for headphones and IEMs.</cite> 31 December. Preview <a href="https://github.com/DiamondBond/q2-pod/tree/51c283e05a338722faed9f1794f5b47cb48979aa">51c283e</a>. Each excerpt lasts 18 seconds. The third-octave bands span 250 Hz to 12.5 kHz. See the interactive figures in the paper and the <a href="https://github.com/DiamondBond/q2-pod/tree/aa97968306dfa5ca2a1fab121d37c92fd1f53f57/docs/dse">original research files</a>.</p></details>
-</div></section>
-<section class="entry" id="paper">
-<a href="diamond-sound-engine.html" tabindex="-1" aria-hidden="true"><img src="paper-cover.png" alt=""></a>
-<div><p class="kicker">Research paper</p>
-<h2>DSE 1.0</h2>
-<p class="meta">Diamond Bond · Q2 Pod project · 27 December 2026</p>
-<p>How can a measured room preserve a centred voice over headphones? In the 48 kHz room tested, the maximum absolute delay between ears from 100 to 500 Hz fell from 294 to 27 µs. The RMS mirror error from 1 to 12.5 kHz fell from 1.30 to 0.52 dB.</p>
-<div class="actions"><a class="button primary" href="diamond-sound-engine.html">Read online</a><a class="button" href="diamond-sound-engine.pdf" download>Download PDF</a><a href="iacc.csv">Data (CSV)</a></div>
-<details><summary>Citation, code and scope</summary><p>Bond, Diamond (2026). <cite>Diamond Sound Engine. Binaural room correction and stereo processing for portable headphone playback.</cite> Q2 Pod project, 27 December. DSE 1.0, <a href="https://github.com/DiamondBond/q2-pod/tree/5507f6838c56b31d8e0e32d067544f3209747066">5507f68</a>. Inspect the <a href="reference.py">reference</a>, <a href="measure.py">measurements</a>, <a href="mirror.py">mirror analysis</a> and <a href="timing.c">timing code</a>.</p></details>
+<div class="actions"><a class="button primary" href="studio-and-spatial.html">Read online</a><a class="button" href="studio-and-spatial.pdf" download>Download PDF</a><a href="../downloads/studio-and-spatial.zip" download>Data and scripts (ZIP)</a></div>
+<details><summary>Citation, data and scope</summary><p>Q2 Pod project (2026). <cite>DSE – Studio &amp; Spatial. Diamond Sound Engine for headphones and IEMs.</cite> 31 December. Preview <a href="https://github.com/DiamondBond/q2-pod/tree/51c283e05a338722faed9f1794f5b47cb48979aa">51c283e</a>. Each excerpt lasts 18 seconds. The third-octave bands span 250 Hz to 12.5 kHz. See the interactive figures in the paper and the <a href="presets.py">analysis code</a>.</p></details>
 </div></section>
 <section class="entry" id="standard">
 <a href="../spec/" tabindex="-1" aria-hidden="true"><img src="spec-cover.png" alt=""></a>
@@ -26,7 +17,19 @@
 <details><summary>Citation and revision</summary><p>libdse project (2026). <cite>DSE Sound Specification.</cite> Draft 0.1, 31 December. Suite host-1. <a href="../spec/0.1.html">Versioned HTML</a>.</p></details>
 </div></section>
 <section class="entry" id="reports"><p class="kicker">Development results</p>
-<div><h2>Validation and performance</h2><p>The papers above describe their original Q2 Pod builds. Check the standalone library separately against the frozen inputs and outputs, then review the timing measurements for the tested system.</p>
+<div><h2>Validation and performance</h2><p>Compare libdse with the reference test signals and review processing times for the tested system.</p>
 <div class="actions"><a class="button" href="../conformance/">Conformance reports</a><a class="button" href="../benchmarks/">Benchmarks</a></div>
 <p class="fine" style="margin-top:1.8em">Room responses adapted from Jon Francombe’s <a href="https://doi.org/10.15126/surreydata.00813511">IoSR Listening Room BRIR measurements</a>, University of Surrey, 2017. <a href="../notices/">Measurement credits and licences</a>.</p>
 </div></section>
+<section id="archive" aria-labelledby="archive-heading">
+<h2 id="archive-heading">Archive</h2>
+<section class="entry" id="paper">
+<a href="diamond-sound-engine.html" tabindex="-1" aria-hidden="true"><img src="paper-cover.png" alt=""></a>
+<div><p class="kicker">Research paper</p>
+<h3>DSE 1.0</h3>
+<p class="meta">Diamond Bond · Q2 Pod project · 27 December 2026</p>
+<p>How can a measured room preserve a centred voice over headphones? In the 48 kHz room tested, the maximum absolute delay between ears from 100 to 500 Hz fell from 294 to 27 µs. The RMS mirror error from 1 to 12.5 kHz fell from 1.30 to 0.52 dB.</p>
+<div class="actions"><a class="button" href="diamond-sound-engine.html">Read online</a><a class="button" href="diamond-sound-engine.pdf" download>Download PDF</a><a href="iacc.csv">Data (CSV)</a></div>
+<details><summary>Citation, code and scope</summary><p>Bond, Diamond (2026). <cite>Diamond Sound Engine. Binaural room correction and stereo processing for portable headphone playback.</cite> Q2 Pod project, 27 December. DSE 1.0, <a href="https://github.com/DiamondBond/q2-pod/tree/5507f6838c56b31d8e0e32d067544f3209747066">5507f68</a>. Inspect the <a href="reference.py">reference</a>, <a href="measure.py">measurements</a>, <a href="mirror.py">mirror analysis</a> and <a href="timing.c">timing code</a>.</p></details>
+</div></section>
+</section>

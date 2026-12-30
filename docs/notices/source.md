@@ -1,8 +1,8 @@
 ## Corresponding source {#sources}
 
-Contains the Diamond Sound Engine (DSE) by Diamond Bond, <https://github.com/DiamondBond/q2-pod>
+Contains the Diamond Sound Engine (DSE) by Diamond Bond, <https://github.com/DiamondBond/libdse>
 
-The [libdse @VERSION@ source archive](../downloads/@ARCHIVE@) includes the public header, implementation, Wasm bindings, example host, build instructions and checks. This standalone adaptation of [Q2 Pod 2.1.6](https://github.com/DiamondBond/q2-pod/tree/aa97968306dfa5ca2a1fab121d37c92fd1f53f57) adds in-memory room preparation, independent stream state and host bindings. It excludes stock firmware.
+The [libdse @VERSION@ source archive](../downloads/@ARCHIVE@) includes the public header, implementation, Wasm bindings, example host, build instructions and checks. This standalone adaptation of the Q2 Pod 2.1.6 renderer adds in-memory room preparation, independent stream state and host bindings. [Browse the library source](https://github.com/DiamondBond/libdse) or [view the player source](https://github.com/DiamondBond/dse).
 
 ## Software {#software}
 

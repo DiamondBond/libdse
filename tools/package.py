@@ -108,4 +108,8 @@ full = pack(
     ],
 )
 suite = pack("host-1", ["conformance", "assets/rooms", "LICENSE"])
-(OUT / "SHA256SUMS").write_text(full + suite)
+study = OUT / "studio-and-spatial.zip"
+checksums = full + suite
+if study.is_file():
+    checksums += f"{digest(study)}  {study.name}\n"
+(OUT / "SHA256SUMS").write_text(checksums)

@@ -54,6 +54,6 @@ Run `python3 conformance/run.py --profile spatial` or `--profile studio` after b
 
 ## Credits
 
-Contains the Diamond Sound Engine (DSE) by Diamond Bond, https://github.com/DiamondBond/q2-pod
+Contains the Diamond Sound Engine (DSE) by Diamond Bond, https://github.com/DiamondBond/libdse
 
 Modified standalone version under [GPL-3.0-only](LICENSE) with the [DSE notice](assets/rooms/dse-notice.txt) and [MIT Crossfeed terms](assets/rooms/crossfeed-notice.txt). Jon Francombe’s 2017 University of Surrey IoSR measurements and the [Studio](assets/rooms/studio-notice.txt) and [Spatial](assets/rooms/spatial-notice.txt) adaptations use CC BY 4.0. See [runtime notices](assets/musl-COPYRIGHT.txt).

@@ -6,6 +6,7 @@
 <meta name="author" content="Q2 Pod project">
 <meta name="description" content="Compare the Studio and Spatial presets in Q2 Pod 2.1.5. Explore the frequency, impulse and phase responses, 40 music excerpts and tests at eight sample rates.">
 <title>DSE - Studio &amp; Spatial · Q2 Pod 2.1.5</title>
+<link rel="icon" href="../assets/mark.svg?v=2" type="image/svg+xml">
 <style>*{box-sizing:border-box}
 :root{--ink:#1d1d1f;--slate:#3d424b;--blue:#1757ac;--grey:#58677c;--light:#d2d6dc;--muted:#505967;--pale:#f3f6fa;--sans:Lato,Arial,sans-serif;--serif:"Noto Serif",Georgia,serif}
 html{scroll-padding-top:4rem}
@@ -225,13 +226,13 @@ code{white-space:nowrap;font-size:.92em}
 </style>
 </head>
 <body>
-<nav aria-label="Report sections"><div><a href="#balance" class="brand">Q2 Pod</a><a href="#balance">Balance</a><a href="#versions">Rooms</a><a href="#stereo">Width</a><a href="#detail">Dynamics</a><a href="#contrast">Contrast</a><a href="#path">Signal path</a><a href="#reference">Reference</a><a href="#sources">Sources</a><a href="https://github.com/DiamondBond/q2-pod/raw/aa97968306dfa5ca2a1fab121d37c92fd1f53f57/docs/dse/studio-and-spatial.zip" download>Data</a><a href="studio-and-spatial.pdf" id="pdf">PDF ↓</a></div></nav>
+<nav aria-label="Report sections"><div><a href="https://diamondbond.github.io/dse/" class="brand">DSE</a><a href="#balance">Balance</a><a href="#versions">Rooms</a><a href="#stereo">Width</a><a href="#detail">Dynamics</a><a href="#contrast">Contrast</a><a href="#path">Signal path</a><a href="#reference">Reference</a><a href="#sources">Sources</a><a href="../downloads/studio-and-spatial.zip" download>Data</a><a href="studio-and-spatial.pdf" id="pdf">PDF ↓</a></div></nav>
 <main>
 <section id="balance">
 <header><span>Q2 Pod　 /　 Engineering</span><span>Part I　 /　 Measurements</span></header>
 <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14" width="24pt" height="24pt" aria-hidden="true"><path d="M1 5.5v3M4 3v8M7 .9v12.2M10 3v8M13 5.5v3" stroke="#3d424b" stroke-width="1.7" stroke-linecap="round"/></svg>DSE - Studio &amp; Spatial</h1>
 <p class="subtitle">Diamond Sound Engine for headphones and IEMs</p>
-<p class="meta">Q2 Pod 2.1.5 preview  ·  31 December 2026<span class="divider">  ·  </span><a href="https://github.com/DiamondBond/q2-pod/tree/51c283e05a338722faed9f1794f5b47cb48979aa">Source 51c283e05</a>  ·  <a href="https://diamondbond.github.io/q2-pod/#dsp">DSE overview</a>  ·  <a href="#reference">Components, p. 10</a></p>
+<p class="meta">Q2 Pod 2.1.5 preview  ·  31 December 2026<span class="divider">  ·  </span><a href="https://github.com/DiamondBond/q2-pod/tree/51c283e05a338722faed9f1794f5b47cb48979aa">Source 51c283e05</a>  ·  <a href="https://diamondbond.github.io/dse/">DSE overview</a>  ·  <a href="#reference">Components, p. 10</a></p>
 <p class="lead">DSE models how sound from two loudspeakers reaches each ear.</p>
 <p>Both presets use measurements from the University of Surrey. Studio produces <a href="#speakers">quieter reflections</a> that fade sooner. Spatial produces stronger reflections that last longer. It can reduce new reflections when sounds in the recording already have a long decay.</p>
 <p>We compared <a href="#recordings">40 excerpts</a> at 48 kHz. Each excerpt lasted 18 seconds. We matched the loudness of each output to the <a href="#path">original, unprocessed input</a> (bypass).</p>
@@ -307,7 +308,7 @@ code{white-space:nowrap;font-size:.92em}
 <tr><td>Studio</td><td>≤ 14.7°</td><td>17.4° at 1,405 Hz</td></tr>
 <tr><td>Spatial</td><td>≤ 11.3°</td><td>16.4° at 2,480 Hz</td></tr>
 </tbody></table></div>
-<p class="small">We measured the full response at 1 Hz intervals. The <a href="#front">early reflection test</a> uses −1 to 80 ms relative to the peak at 100% width. The <a href="https://github.com/DiamondBond/q2-pod/raw/aa97968306dfa5ca2a1fab121d37c92fd1f53f57/docs/dse/studio-and-spatial.zip" download>data</a> cover 20 Hz to 20 kHz for both input positions.</p>
+<p class="small">We measured the full response at 1 Hz intervals. The <a href="#front">early reflection test</a> uses −1 to 80 ms relative to the peak at 100% width. The <a href="../downloads/studio-and-spatial.zip" download>data</a> cover 20 Hz to 20 kHz for both input positions.</p>
 <footer><span>31 December 2026　 /　 Diamond Sound Engine</span><span>3　 /　 17</span></footer>
 </section>
 <section id="stereo">
@@ -439,7 +440,7 @@ code{white-space:nowrap;font-size:.92em}
 <h3 id="method">Measurement method</h3>
 <p class="small">We ran the <a href="https://github.com/DiamondBond/q2-pod/blob/51c283e05a338722faed9f1794f5b47cb48979aa/test/rooms.py">player filters</a> on a computer, aligned the direct sound, matched loudness with BS.1770 <a class="cite" href="#ref12">[12]</a> and averaged spectra with Welch’s method. <a class="cite" href="#ref13">[13]</a></p>
 <p class="small">We used 20,000 bootstrap samples for each 95% confidence interval, keeping each pair together. We resampled the 40 excerpts, the 32 trials or the cuts within each recording. For <a href="#rates">CPU time</a> we resampled runs at each setting. Each interval covers one comparison.</p>
-<p class="small"><a href="https://github.com/DiamondBond/q2-pod/raw/aa97968306dfa5ca2a1fab121d37c92fd1f53f57/docs/dse/studio-and-spatial.zip" download><b>Download the data and scripts</b></a> · <a href="https://github.com/DiamondBond/q2-pod/blob/51c283e05a338722faed9f1794f5b47cb48979aa/docs/internals.md#realistic-surround">Technical notes</a> · The 40 original excerpts are private.</p>
+<p class="small"><a href="../downloads/studio-and-spatial.zip" download><b>Download the data and scripts</b></a> · <a href="https://github.com/DiamondBond/q2-pod/blob/51c283e05a338722faed9f1794f5b47cb48979aa/docs/internals.md#realistic-surround">Technical notes</a> · The 40 original excerpts are private.</p>
 <footer><span>31 December 2026　 /　 Diamond Sound Engine</span><span>8　 /　 17</span></footer>
 </section>
 <section id="recordings">
@@ -450,7 +451,7 @@ code{white-space:nowrap;font-size:.92em}
 <div class="heading"><h3>Tonal change by excerpt <small id="clipLabel">Presets</small></h3><div class="key rooms"></div></div>
 <div class="selector response"><strong>Room settings</strong><div class="toggles" id="clipView" role="group" aria-label="Room settings for the 40 excerpts"><button type="button">Presets</button><button type="button">100% width</button><button type="button">115% width</button></div></div>
 <div class="plot" id="clips" tabindex="0" aria-label="RMS tonal change in decibels for 40 separate excerpts. Use arrow keys to inspect paired values."></div>
-<figcaption><b>Figure 9.</b> Each line joins one excerpt’s Studio result (solid dot) to its Spatial result (open circle). The horizontal axis gives the clip number in <a href="https://github.com/DiamondBond/q2-pod/raw/aa97968306dfa5ca2a1fab121d37c92fd1f53f57/docs/dse/studio-and-spatial.zip" download>music.csv</a>. <span id="clipNote">With the presets, the median of the 40 differences was +0.16 dB. The 95% interval was +0.14 to +0.18 dB.</span></figcaption>
+<figcaption><b>Figure 9.</b> Each line joins one excerpt’s Studio result (solid dot) to its Spatial result (open circle). The horizontal axis gives the clip number in <a href="../downloads/studio-and-spatial.zip" download>music.csv</a>. <span id="clipNote">With the presets, the median of the 40 differences was +0.16 dB. The 95% interval was +0.14 to +0.18 dB.</span></figcaption>
 </figure>
 <p class="small">With preset settings, Spatial minus Studio ranged from +0.0013 to +0.27 dB. Only the smallest difference changed sign when we halved or doubled the 16,384-frame window.</p>
 <h3>Recording type and input processing</h3>
@@ -465,7 +466,7 @@ code{white-space:nowrap;font-size:.92em}
 <tr><td>Compressed</td><td>18</td><td>0.25</td><td>0.38</td><td>+0.13</td><td>+0.12 to +0.15</td></tr></tbody></table></div>
 <p class="small">Mean RMS change in dB with each preset. We subtracted Studio from Spatial for each matched pair. The <a href="#method">intervals</a> describe these cuts from three recordings. The live example is audience applause. The classical recording has almost identical channels.</p>
 <p>With mono input, the correlation between output channels ranged from <b>0.982 to 0.997</b>. With the sound entirely on one side, both ears still received it. Correlation then ranged from <b>0.11 to 0.69</b>. We compared the two channels at zero delay.</p>
-<p class="small">We measured the middle two seconds of each three-second cut. Compression used a 12:1 ratio above −30 dBFS. The <a href="https://github.com/DiamondBond/q2-pod/raw/aa97968306dfa5ca2a1fab121d37c92fd1f53f57/docs/dse/studio-and-spatial.zip" download>data</a> include the 18 passages and band changes for all 72 cases.</p>
+<p class="small">We measured the middle two seconds of each three-second cut. Compression used a 12:1 ratio above −30 dBFS. The <a href="../downloads/studio-and-spatial.zip" download>data</a> include the 18 passages and band changes for all 72 cases.</p>
 <footer><span>31 December 2026　 /　 Diamond Sound Engine</span><span>9　 /　 17</span></footer>
 </section>
 <section class="technical" id="reference">
@@ -661,7 +662,7 @@ code{white-space:nowrap;font-size:.92em}
 <li id="ref18"><b>D. Gunawan &amp; D. Sen (2008).</b> <a href="https://doi.org/10.1121/1.2817339">Spectral envelope sensitivity of musical instrument sounds</a>. <i>J. Acoust. Soc. Am.</i> 123(1), 500–506. <span class="doi">DOI 10.1121/1.2817339</span></li>
 </ol>
 <h3>Data and scripts</h3>
-<p class="small">Extract the <a href="https://github.com/DiamondBond/q2-pod/raw/aa97968306dfa5ca2a1fab121d37c92fd1f53f57/docs/dse/studio-and-spatial.zip" download>data and scripts</a>. Use Python 3.12 or later, NumPy and SciPy. Run <code>python3 presets.py . --summarise</code> for the original graphs. The 40 private excerpts form a nonrandom sample. The data include each result.</p>
+<p class="small">Extract the <a href="../downloads/studio-and-spatial.zip" download>data and scripts</a>. Use Python 3.12 or later, NumPy and SciPy. Run <code>python3 presets.py . --summarise</code> for the original graphs. The 40 private excerpts form a nonrandom sample. The data include each result.</p>
 <p class="small">In <code>measurements</code>, run <code>python3 responses.py rerun</code> and <code>python3 verify.py rerun</code> on Linux with a C compiler. The ZIP includes the filters, 18 passages and both speaker pairs. See README.txt for earlier versions.</p>
 <p class="small"><a href="#reference">Component reference · 10</a>　 /　 <a href="https://github.com/DiamondBond/q2-pod/blob/51c283e05a338722faed9f1794f5b47cb48979aa/assets/surround/studio-notice.txt">Studio credits</a>　 /　 <a href="https://github.com/DiamondBond/q2-pod/blob/51c283e05a338722faed9f1794f5b47cb48979aa/assets/surround/spatial-notice.txt">Spatial credits</a>　 /　 <a href="https://github.com/DiamondBond/q2-pod/blob/51c283e05a338722faed9f1794f5b47cb48979aa/docs/internals.md#realistic-surround">Implementation notes</a></p>
 <footer><span>31 December 2026　 /　 Diamond Sound Engine</span><span>17　 /　 17</span></footer>
