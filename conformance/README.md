@@ -1,6 +1,6 @@
-# DSE host-1
+# DSE host-2
 
-The [sound specification](https://diamondbond.github.io/libdse/spec/1.0.html) defines the two independently testable profiles. The test inputs here are synthetic. The expected streams come from the Q2 Pod 2.1.6 host renderer.
+The [sound specification](https://diamondbond.github.io/libdse/spec/) defines the two independently testable profiles. The test inputs here are synthetic. The expected streams come from the host renderer at [Q2 Pod commit 3337ee95b](https://github.com/DiamondBond/q2-pod/tree/3337ee95bad1cdd0154d9e567ac066df1cc24d82).
 
 ## Run your own build
 
@@ -11,7 +11,7 @@ python3 conformance/run.py --profile spatial --version 'My renderer 1.0' \
   --artifact /path/to/adapter --report spatial.json /path/to/adapter
 ```
 
-Use `--profile studio` for Studio. Each profile checks 44.1 and 48 kHz without EQ. Omit the selection for all 46 cases. A single-rate run, for example `--profile spatial --rate 96000`, is a diagnostic only.
+Use `--profile studio` for Studio. Each profile checks 44.1 and 48 kHz without EQ. Omit the selection for all 52 cases. A single-rate run, for example `--profile spatial --rate 96000`, is a diagnostic only.
 
 ## Adapter
 
@@ -29,6 +29,6 @@ Read left then right as little-endian float32 from standard input. The runner ap
 
 Start from rest and apply the event before frame zero. Write the full post-EQ tap to standard output, followed by the full rendered stream including any requested tail. Use standard error for diagnostics. Any nonzero exit fails the case.
 
-The files in `conformance/host-1` use zlib compression. Their filenames are SHA-256 hashes of the uncompressed bytes. The manifest records provenance, lengths, events and expected outputs. A mismatch identifies the first differing sample or end of data. Preserve the frozen files when investigating a difference.
+The files in `conformance/host-2` use zlib compression. Their filenames are SHA-256 hashes of the uncompressed bytes. The manifest records provenance, lengths, events and expected outputs. A mismatch identifies the first differing sample or end of data. Preserve the frozen files when investigating a difference.
 
 The C and JavaScript adapters illustrate the interface. To build them, use the full [libdse source](https://diamondbond.github.io/libdse/#downloads). The runners require no access to a Q2 or the network.

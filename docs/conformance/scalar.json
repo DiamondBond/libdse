@@ -1,9 +1,9 @@
 {
-  "suite": "host-1",
-  "suite_sha256": "e87ff9ed48ce8b727116fb8ba51b428c201b087abd266408ccf7cbf526c738bd",
-  "specification": "1.0",
-  "implementation": "libdse 1.0.0 Wasm scalar",
-  "artifact_sha256": "7856dca3cac6e5da8702f1e857ad1272f27ab358ad5efab477035b6a8e6d7eae",
+  "suite": "host-2",
+  "suite_sha256": "5504c35adcafa5f67579477d340eb2a8370f1f1b5ddcad4ef18ec91d71129b85",
+  "specification": "1.0.1",
+  "implementation": "libdse 1.0.1 Wasm scalar",
+  "artifact_sha256": "8e8712f85dc2baae3ccbc6f8cd2d869f199420588d59b3d86e60b45443456477",
   "platform": "Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44",
   "profile": null,
   "rates": [
@@ -23,7 +23,7 @@
       "eq": false,
       "rate": 48000,
       "tail": 0,
-      "output": "57549723ba232c87cf02300c28210ad1de29fed004a277249719b3188fe49784",
+      "output": "2844eb2f63e3074bf457d1dc018a73000d0b5b30daaa0aa3e6da07e4f965e1e6",
       "result": "exact"
     },
     {
@@ -32,7 +32,7 @@
       "eq": false,
       "rate": 48000,
       "tail": 0,
-      "output": "57549723ba232c87cf02300c28210ad1de29fed004a277249719b3188fe49784",
+      "output": "2844eb2f63e3074bf457d1dc018a73000d0b5b30daaa0aa3e6da07e4f965e1e6",
       "result": "exact"
     },
     {
@@ -135,12 +135,39 @@
       "result": "exact"
     },
     {
+      "id": "spatial-44100-moving",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 44100,
+      "tail": 0,
+      "output": "2544efc6d3c31adf9b0238f1e4265bf79ca6b1336bdc00468c76bf4a3a88cf41",
+      "result": "exact"
+    },
+    {
+      "id": "studio-44100-clicks",
+      "mode": "studio",
+      "eq": false,
+      "rate": 44100,
+      "tail": 0,
+      "output": "3c2b5c915b2516d1a3dff36187d38199581badae95a5a5eaa8209f121594cb29",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-44100-treble",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 44100,
+      "tail": 0,
+      "output": "49895d79484e754c9c36839258d785d48f358748b0a1981c95f19bf5fbe22271",
+      "result": "exact"
+    },
+    {
       "id": "spatial-44100-tail",
       "mode": "spatial",
       "eq": false,
       "rate": 44100,
       "tail": 8451,
-      "output": "507eca97ccb98d55cd66bfd694c05d55171a54d65b0c1aff4e020af3e62f69a0",
+      "output": "4284167052fd9f9f7688806708a7c100d129986d9ab6504d2992b11f3062a34b",
       "result": "exact"
     },
     {
@@ -149,7 +176,7 @@
       "eq": false,
       "rate": 44100,
       "tail": 0,
-      "output": "5a8858627c9a044f039d8879766ae08798900ef96eff8703a34442569e0a96cd",
+      "output": "2ab872da2dbe01be1a87773132f0e5fb12ed6743c8661dc6fa55e42aefdfd66f",
       "result": "exact"
     },
     {
@@ -216,12 +243,39 @@
       "result": "exact"
     },
     {
+      "id": "spatial-48000-moving",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "ffafe131c7123250df0aad96a867ff153a00811142ac11a57995b009c125840e",
+      "result": "exact"
+    },
+    {
+      "id": "studio-48000-clicks",
+      "mode": "studio",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "80d129ba4ec7d7d3e34d09356c8d12a98bba6b94a981a977d98cb9cb988ab3b9",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-48000-treble",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "641cb4a3684fc9072dcd61a7f8f1c013b4b685dbd007dff4b63ff4fb59766dcc",
+      "result": "exact"
+    },
+    {
       "id": "spatial-48000-tail",
       "mode": "spatial",
       "eq": false,
       "rate": 48000,
       "tail": 9126,
-      "output": "bb8dfad84094be46d7da2f73caef3bf80e1ada0dcec15d3d072b79ad8a13d30a",
+      "output": "09717a1bd6bee311ff5724e2f7028b704d123daf7387c218f00eb8717e744ed2",
       "result": "exact"
     },
     {
@@ -230,7 +284,7 @@
       "eq": false,
       "rate": 48000,
       "tail": 0,
-      "output": "b72b2a9bd1d76c23a0de339d0c0619c85aceaaf140208a61e1011d02281ce9e3",
+      "output": "97f02abb2b78ad59cbece25a2e02a6c9e970be285ee91eb8e3e2fe2cbc0d9725",
       "result": "exact"
     },
     {

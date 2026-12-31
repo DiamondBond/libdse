@@ -1,4 +1,4 @@
-# libdse 1.0.0
+# libdse 1.0.1
 
 Both packages include the Studio and Spatial measurements in `assets/rooms`.
 Keep the four WAV files together. Their order and digests are part of the
@@ -38,9 +38,9 @@ console.log(engine.version)
 
 Contains the Diamond Sound Engine (DSE) by Diamond Bond, https://github.com/DiamondBond/libdse
 
-This standalone adaptation of Q2 Pod 2.1.6 adds independent streams,
+This standalone adaptation of [Q2 Pod commit 3337ee95b](https://github.com/DiamondBond/q2-pod/tree/3337ee95bad1cdd0154d9e567ac066df1cc24d82) adds independent streams,
 in-memory room loading and WebAssembly bindings. The
-[corresponding source](https://github.com/DiamondBond/libdse/releases/download/v1.0.0/libdse-1.0.0.tar.gz)
+[corresponding source](https://github.com/DiamondBond/libdse/releases/download/v1.0.1/libdse-1.0.1.tar.gz)
 includes the build instructions, examples and tests.
 
 See `LICENSE` for GPL-3.0-only and `assets/rooms` for the DSE and MIT

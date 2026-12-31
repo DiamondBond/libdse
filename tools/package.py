@@ -41,9 +41,14 @@ def pack(name, names, out=OUT):
             ):
                 continue
             relative = path.relative_to(ROOT).as_posix()
-            if relative in {"docs/spec/0.1.html", "docs/spec/dse-0.1.pdf"}:
+            if relative in {
+                "docs/spec/0.1.html", "docs/spec/dse-0.1.pdf",
+                "docs/spec/1.0.html", "docs/spec/dse-1.0.pdf",
+            }:
                 continue  # Compatibility URLs are only for the website.
-            if name == "host-1" and relative == "conformance/README.md":
+            if relative.startswith("conformance/host-") and SUITE not in path.parents:
+                continue  # Each distribution carries only its own reference streams.
+            if name == SUITE.name and relative == "conformance/README.md":
                 relative = "README.md"
             info = tar.gettarinfo(str(path), name + "/" + relative)
             info.uid = info.gid = info.mtime = 0
@@ -59,7 +64,9 @@ def digest(path):
 
 
 # A rebuild of source packages never relabels the archived benchmark platform.
-suite_data = json.loads((ROOT / "conformance/host-1/manifest.json").read_bytes())
+SUITE = ROOT / "conformance/host-2"
+suite_data = json.loads((SUITE / "manifest.json").read_bytes())
+spec_pdf = ROOT / "docs/spec/dse.pdf"
 reports = {
     k: json.loads((ROOT / "docs/conformance" / (k + ".json")).read_bytes())
     for k in ["native", "clang-native", "wasm", "scalar"]
@@ -78,7 +85,7 @@ release = dict(
     tag="v" + version,
     upstream=suite_data["origin"],
     suite=suite_data["suite"],
-    specification="1.0",
+    specification=suite_data["specification"],
     platform=reports["native"]["platform"],
     reference_tools={
         "gcc": "16.2.1",
@@ -96,8 +103,8 @@ release = dict(
     binaries={k: r["artifact_sha256"] for k, r in reports.items()},
     rooms={p.name: digest(p) for p in sorted((ROOT / "assets/rooms").glob("*.wav"))},
     sources={p.relative_to(ROOT).as_posix(): digest(p) for p in sorted(source_files)},
-    spec_pdf=digest(ROOT / "docs/spec/dse-1.0.pdf"),
-    suite_sha256=digest(ROOT / "conformance/host-1/manifest.json"),
+    spec_pdf=digest(spec_pdf),
+    suite_sha256=digest(SUITE / "manifest.json"),
 )
 if args.release:
     if (platform.system(), platform.machine()) != ("Linux", "x86_64"):
@@ -142,9 +149,12 @@ full = pack(
         "docs",
     ],
 )
-suite = pack("host-1", ["conformance", "assets/rooms", "LICENSE"])
+suite = pack(SUITE.name, ["conformance", "assets/rooms", "LICENSE"])
 study = OUT / "studio-and-spatial.zip"
 checksums = full + suite
+for archive in sorted(OUT.glob("*.tar.gz")):
+    if archive.name not in {f"libdse-{version}.tar.gz", f"{SUITE.name}.tar.gz"}:
+        checksums += f"{digest(archive)}  {archive.name}\n"
 if study.is_file():
     checksums += f"{digest(study)}  {study.name}\n"
 (OUT / "SHA256SUMS").write_text(checksums)
@@ -172,10 +182,11 @@ if args.release:
     )
     for src in [
         OUT / (name + ".tar.gz"),
-        OUT / "host-1.tar.gz",
+        OUT / (SUITE.name + ".tar.gz"),
         ROOT / "docs/release.json",
-        ROOT / "docs/spec/dse-1.0.pdf",
+        spec_pdf,
     ]:
-        shutil.copyfile(src, stage / src.name)
-        sums += f"{digest(src)}  {src.name}\n"
+        filename = f'dse-{release["specification"]}.pdf' if src == spec_pdf else src.name
+        shutil.copyfile(src, stage / filename)
+        sums += f"{digest(src)}  {filename}\n"
     (stage / "SHA256SUMS").write_text(sums)

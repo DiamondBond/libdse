@@ -1,6 +1,6 @@
 ## 1 · Scope and signal boundary {#scope}
 
-**DSE Spatial** and **DSE Studio** are separately testable stereo rendering profiles for headphones and in-ear monitors. Each profile describes a particular processing history and room response. The [host-1 test suite](../conformance/) checks the output of each profile against the reference renderer.
+**DSE Spatial** and **DSE Studio** are separately testable stereo rendering profiles for headphones and in-ear monitors. Each profile describes a particular processing history and room response. The [host-2 test suite](../conformance/) checks the output of each profile against the reference renderer.
 
 ### 1.1 What crosses the boundary
 
@@ -16,11 +16,11 @@ Suite frame zero is the first pair after a cold start or reset. A host may use a
 
 An implementation must reproduce every applicable case at **44,100 and 48,000 Hz** for a base profile. State any additional rates separately. Report the actual build, suite revision and tested profile. A result covers only the signals, settings and histories exercised.
 
-The suite originates from Q2 Pod 2.1.6 compiled for a host computer. It contains no recordings taken from a physical player. File decoding, system resampling, output devices and listening preference fall outside this comparison.
+The suite originates from Q2 Pod commit 3337ee95b compiled for a host computer. It contains no recordings taken from a physical player. File decoding, system resampling, output devices and listening preference fall outside this comparison.
 
 ### 1.3 Reading the specification
 
-Clauses 2 through 7 specify the behaviour to reproduce. Clause 8 defines the test and reporting rules. Exact output words in the versioned suite resolve implementation details for those cases. Some detector equations and transition details remain specific to the [reference source](../downloads/libdse-1.0.0.tar.gz). An adapter may use any language or internal representation.
+Clauses 2 through 7 specify the behaviour to reproduce. Clause 8 defines the test and reporting rules. Exact output words in the versioned suite resolve implementation details for those cases. Some detector equations and transition details remain specific to the [reference source](../downloads/libdse-1.0.1.tar.gz). An adapter may use any language or internal representation.
 
 ## 2 · Profiles and controls {#profiles}
 
@@ -117,9 +117,13 @@ Use the ratio of summed difference power (L − R)² to summed channel power L²
 
 Taper extra width up from 190 to 455 Hz and down from 12.2 to 17.8 kHz with half-cosine edges. Apply the room-specific treble correction and per-band guards. Auto has a nominal 130% ceiling. Spatial can add up to 20 further points in the midrange. The manual slider value stored during Auto has no effect on those estimates.
 
+Check for delayed copies within ±5 ms every fourth hop. After startup, check zero delay and nearby lags on every eligible frame. If a sparse search finds a candidate, check it and nearby lags the same way. This limits the effect of isolated clicks. A separate check for moving copies requires similar mid and side magnitudes and consistent phase rotation across four adjacent bands.
+
 ### 5.2 Dynamics
 
 Track the mean and peak of the sum of both channel powers on a 200 ms scale. Use a faster, approximately 14 ms estimate to detect sudden drops. Define S(t) = x²(3 − 2x), where x is t clamped to [0, 1]. Auto uses the crest ratio r = mean / (peak + 10⁻²⁰) and sets the lift parameter to 0.05 + 0.15 × S((r − 0.025) / 0.135). Low uses 0.2 and High uses 0.4. These parameters govern attack lift. The applied gain depends on the signal.
+
+In Spatial with Dynamics Auto, let P be the sum of both channels’ one-sided bin powers from §4.1. For H, sum bins from edge 13 minus 3 up to edge 22 plus 3 (exclusive), then subtract the strongest seven-bin peak centred between edges 13 and 22. Count edges from zero. With T = 0.00125 × 1024² + 0.025P, multiply the extra direct lift in bands 13 and above by 1 − S((H − T)/T). This protects bright attacks while retaining the lift on a narrow note.
 
 ### 5.3 Spectral Contrast
 
@@ -156,7 +160,7 @@ Inject 0.5 into both channels at frame zero, followed by zeros. Disable width ch
 
 At the base rates, allow 768 frames of window history, 512 for rendering, 19 or 20 to the response peak and 128 of lookahead. For integer multiples of 2, 4 or 8, process the room change at the matching base rate. Add that change to the delayed full-rate path, scaled by 0.5012 in Presets Off.
 
-<figure id="figure-1"><img src="../assets/impulse.svg" alt="Spatial and Studio peak together at 29.75 ms. Spatial reflections persist longer."><figcaption><strong>Figure 1.</strong> Left-channel absolute peaks in 0.25 ms windows at 48 kHz. Frozen host-1 pulses, including drain. The display ends each trace at its final frame and floors the plot at −100 dBFS.</figcaption></figure>
+<figure id="figure-1"><img src="../assets/impulse.svg" alt="Spatial and Studio peak together at 29.75 ms. Spatial reflections persist longer."><figcaption><strong>Figure 1.</strong> Left-channel absolute peaks in 0.25 ms windows at 48 kHz. Frozen host-2 pulses, including drain. The display ends each trace at its final frame and floors the plot at −100 dBFS.</figcaption></figure>
 
 ### 6.2 Protection
 
@@ -191,14 +195,14 @@ A continuous join preserves every history. A discontinuity resets filters, detec
 
 ### 8.1 Repeat the comparison
 
-Download the [offline suite](../downloads/host-1.tar.gz) and verify the [manifest](../conformance/manifest.json). It records the original source revision, compile flags, rates, input lengths, block schedules, settings, output digests and tail lengths. For each case, start from rest and repeat the given read sequence, shortening only the last read. Host-1 has one initial event at frame zero per case. Live changes need separate integration tests.
+Download the [offline suite](../downloads/host-2.tar.gz) and verify the [manifest](../conformance/manifest.json). It records the original source revision, compile flags, rates, input lengths, block schedules, settings, output digests and tail lengths. For each case, start from rest and repeat the given read sequence, shortening only the last read. Host-2 has one initial event at frame zero per case. Live changes need separate integration tests.
 
 An adapter receives raw interleaved stereo on standard input. Write the full post-EQ tap followed by the rendered stream and any requested drain to standard output. The [protocol](../conformance/#adapter) defines arguments and byte order. The runner reads expected samples from independently frozen data.
 
 **Table 6 · First second of Spatial**  
 48,000 stereo frames, gain 1, flat EQ, default controls, 128- or 1,024-frame reads, no drain. The SHA-256 of the 384,000 output bytes is
 
-`57549723ba232c87cf02300c28210ad1de29fed004a277249719b3188fe49784`
+`2844eb2f63e3074bf457d1dc018a73000d0b5b30daaa0aa3e6da07e4f965e1e6`
 
 ### 8.2 Pass and failure rules
 
@@ -208,4 +212,6 @@ Report the profile, implementation version, artifact hash, platform, processing 
 
 ### 8.3 History and sources
 
-**31 December 2026 · Version 1.0** uses [Q2 Pod 2.1.6](https://github.com/DiamondBond/q2-pod/tree/aa97968306dfa5ca2a1fab121d37c92fd1f53f57), built for a host computer. Earlier [publications](../publications/) document their own revisions. See [build reports](../conformance/), [source and credits](../notices/) and the [versioned HTML](1.0.html). Preserve this edition and suite when changing the reference sound.
+**31 December 2026 · Version 1.0.1** uses [Q2 Pod commit 3337ee95b](https://github.com/DiamondBond/q2-pod/tree/3337ee95bad1cdd0154d9e567ac066df1cc24d82). The host-2 suite adds moving doubles, clicks and treble attacks to the previous 46 cases. See the [build reports](../conformance/) and [source and credits](../notices/).
+
+Use the suite and specification from the same release for an exact comparison. The [publications](../publications/) identify the revisions they measured.

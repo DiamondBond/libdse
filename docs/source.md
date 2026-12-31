@@ -17,13 +17,13 @@ Read the [public API](api/) for control changes, streaming and memory ownership.
 
 ## Downloads {#downloads}
 
-**[libdse @VERSION@](https://github.com/DiamondBond/libdse/releases/tag/v@VERSION@)** is the first stable release. Both binary packages include the Studio and Spatial room responses.
+**[libdse @VERSION@](https://github.com/DiamondBond/libdse/releases/tag/v@VERSION@)** fixes Smart Width on clicks and moving doubles. Spatial with Dynamics Auto adds less lift to strong treble attacks. Both binary packages include the Studio and Spatial room responses.
 
 * [Download C and Wasm source](downloads/@ARCHIVE@)
 * [Linux x86-64 library and renderer](https://github.com/DiamondBond/libdse/releases/download/v@VERSION@/libdse-@VERSION@-linux-x86_64.tar.gz) · [WebAssembly modules and JavaScript binding](https://github.com/DiamondBond/libdse/releases/download/v@VERSION@/libdse-@VERSION@-wasm.tar.gz)
 * [Build manifest](release.json) · [Source checksums](downloads/SHA256SUMS) · [Release checksums](https://github.com/DiamondBond/libdse/releases/download/v@VERSION@/SHA256SUMS)
-* [Download the offline test suite](downloads/host-1.tar.gz)
-* [Read the specification](spec/) or [download the PDF](spec/dse-1.0.pdf)
+* [Download the offline test suite](downloads/host-2.tar.gz)
+* [Read the specification](spec/) or [download the PDF](spec/dse.pdf)
 * [Read the publications](publications/) and [review performance measurements](benchmarks/)
 * [Library repository](https://github.com/DiamondBond/libdse) · [Releases](https://github.com/DiamondBond/libdse/releases) · [Player source](https://github.com/DiamondBond/dse)
 

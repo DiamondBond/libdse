@@ -1,21 +1,25 @@
 ## Build reports {#results}
 
-The four local builds below reproduced every expected float32 word, first block and frame count in the 46 frozen host cases. Results include both ears, the post-EQ tap and the requested offline tails. Each report records the suite digest, artifact digest, rates and per-case results.
+The four local builds below reproduced every expected float32 word, first block and frame count in the 52 frozen host cases. Results include both ears, the post-EQ tap and the requested offline tails. Each report records the suite digest, artifact digest, rates and per-case results.
 
 | Implementation · @VERSION@ | Result | Evidence |
 |---|---|---|
-| GCC 16.2.1 · native | 46/46 | [JSON](native.json) |
-| Clang 23.1.5 · automatic vectorization disabled | 46/46 | [JSON](clang-native.json) |
-| WebAssembly · scalar | 46/46 | [JSON](scalar.json) |
-| WebAssembly · SIMD | 46/46 | [JSON](wasm.json) |
+| GCC 16.2.1 · native | 52/52 | [JSON](native.json) |
+| Clang 23.1.5 · automatic vectorization disabled | 52/52 | [JSON](clang-native.json) |
+| WebAssembly · scalar | 52/52 | [JSON](scalar.json) |
+| WebAssembly · SIMD | 52/52 | [JSON](wasm.json) |
 
-The base runs isolate default and neutral-control cases at 44.1 and 48 kHz with no EQ. [DSE Spatial](spatial.json) passed 8 cases. [DSE Studio](studio.json) passed 7. The full suite adds EQ, bypass, Crossfeed, Presets Off and the six higher rates.
+The base runs isolate default and neutral-control cases at 44.1 and 48 kHz with no EQ. [DSE Spatial](spatial.json) passed 12 cases. [DSE Studio](studio.json) passed 9. The full suite adds EQ, bypass, Crossfeed, Presets Off and the six higher rates.
 
-These are self-tests against the Q2 Pod 2.1.6 host renderer, compiled on x86-64 Linux at commit [aa97968](https://github.com/DiamondBond/q2-pod/tree/aa97968306dfa5ca2a1fab121d37c92fd1f53f57). Device captures, listening tests, real-time deadlines and other settings need separate evidence. Each frozen trace currently starts from rest with one event at frame zero. The lifecycle tests cover live changes separately.
+These are self-tests against the Q2 Pod host renderer, compiled on x86-64 Linux at commit [3337ee95b](https://github.com/DiamondBond/q2-pod/tree/3337ee95bad1cdd0154d9e567ac066df1cc24d82). Device captures, listening tests, real-time deadlines and other settings need separate evidence. Each frozen trace currently starts from rest with one event at frame zero. The lifecycle tests cover live changes separately.
+
+### Changes from host-1
+
+At both base rates, host-2 adds a moving mid/side double, clicks over independent backing and a pair of treble attacks on a sustained note. All six new cases produce different samples with libdse 1.0.0. Of the 46 original cases, six Spatial streams change. All 46 keep identical post-EQ samples, first blocks and frame counts. The pulse responses at all eight rates are unchanged.
 
 ## Reproduce the results {#run}
 
-Extract the [library source](../downloads/@ARCHIVE@) and run the following commands in the extracted directory. The [standalone suite](../downloads/host-1.tar.gz) also works with an external implementation. The runner uses the Python 3 standard library.
+Extract the [library source](../downloads/@ARCHIVE@) and run the following commands in the extracted directory. The [standalone suite](../downloads/host-2.tar.gz) also works with an external implementation. The runner uses the Python 3 standard library.
 
 ```sh
 make check

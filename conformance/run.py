@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline host-1 runner. Only the Python standard library is required."""
+"""Offline host-2 runner. Only the Python standard library is required."""
 
 import argparse
 import hashlib
@@ -12,7 +12,7 @@ import sys
 import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
-SUITE = ROOT / "conformance/host-1"
+SUITE = ROOT / "conformance/host-2"
 
 
 def sha(data):
@@ -105,7 +105,7 @@ def run(args):
     report = {
         "suite": manifest["suite"],
         "suite_sha256": sha(raw),
-        "specification": "1.0",
+        "specification": manifest["specification"],
         "implementation": args.version,
         "artifact_sha256": sha(args.artifact.read_bytes()),
         "platform": platform.platform(),
@@ -174,7 +174,7 @@ if __name__ == "__main__":
         help="Single-rate diagnostic for a named profile",
     )
     parser.add_argument("--artifact", type=Path, default=ROOT / "build/adapter")
-    parser.add_argument("--version", default="libdse 1.0.0 native")
+    parser.add_argument("--version", default="libdse 1.0.1 native")
     parser.add_argument("--report", type=Path)
     parser.add_argument("adapter", nargs="*", default=[str(ROOT / "build/adapter")])
     try:

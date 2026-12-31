@@ -13,7 +13,7 @@ import tempfile
 from urllib.request import Request, urlopen
 
 DOCS = Path(__file__).resolve().parents[1] / "docs"
-OUT = DOCS / "spec/dse-1.0.pdf"
+OUT = DOCS / "spec/dse.pdf"
 
 
 def main():
@@ -146,7 +146,8 @@ def main():
         check=True,
     )
     subprocess.run(["qpdf", "--check", str(OUT)], check=True)
-    shutil.copyfile(OUT, DOCS / "spec/dse-0.1.pdf")
+    for alias in ("dse-0.1.pdf", "dse-1.0.pdf"):
+        shutil.copyfile(OUT, OUT.with_name(alias))
 
 
 if __name__ == "__main__":

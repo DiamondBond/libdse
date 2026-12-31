@@ -18,7 +18,7 @@ import zlib
 
 import numpy as np
 
-REV = "aa97968306dfa5ca2a1fab121d37c92fd1f53f57"
+REV = "3337ee95bad1cdd0154d9e567ac066df1cc24d82"
 RATES = (44100, 48000, 88200, 96000, 176400, 192000, 352800, 384000)
 READS = (1, 511, 17, 1024, 4037, 4096, 177, 2048, 3)
 FLAGS = {0: 0, 1: 1, 2: 2, 3: 18424, 4: 504, 5: 18424}
@@ -157,9 +157,10 @@ def freeze(q2, out):
     sources = [p for p in sources if not p.name.startswith("surround-")]
     cases = []
     manifest = dict(
-        suite="host-1",
+        suite="host-2",
+        specification="1.0.1",
         origin=REV,
-        scope="Q2 Pod 2.1.6 host C, float32 LE stereo",
+        scope="Q2 Pod 3337ee95b host C, float32 LE stereo",
         machine=platform.machine(),
         libc=platform.libc_ver(),
         numpy=np.__version__,
@@ -241,6 +242,39 @@ def freeze(q2, out):
             )
         if rate > 48000:
             continue
+        # Smart Width should recognize a moving double, while isolated
+        # clicks should not make an unrelated backing sound narrower.
+        i = np.arange(24576)
+        t = i / rate
+        signal = noise[: len(i)].astype(np.float64)
+        bins = np.fft.rfftfreq(len(i), 1 / rate)
+
+        def band(lo, hi):
+            spectrum = np.fft.rfft(signal, axis=0)
+            spectrum[(bins < lo) | (bins > hi)] = 0
+            wave = np.fft.irfft(spectrum, axis=0)
+            return wave / wave.std(axis=0)
+
+        mid, other = .025 * band(1300, 3750).T
+        delay = (.002 + .0002 * np.sin(8 * np.pi * t)) * rate
+        side = .35 * np.interp(i - delay, i, mid)
+        x = np.column_stack((mid + side, mid - side))
+        x[:, 0] += .03 * np.sin(2 * np.pi * 4687.5 * t)
+        capture(f"spatial-{rate}-moving", x.astype("<f4"), rate, 3)
+
+        x = np.column_stack((mid + .4 * other, mid - .4 * other))
+        x[775::1024] += .2
+        capture(f"studio-{rate}-clicks", x.astype("<f4"), rate, 4, 0)
+
+        # Spatial Auto sees a soft and a strong treble attack on a steady
+        # note near the edge of the detector's frequency range.
+        envelope = .09 * ((i >= 6144) & (i < 7680)) + .17 * (
+            (i >= 18432) & (i < 19968)
+        )
+        x = .18 * np.sin(2 * np.pi * 3550 * t[:, None])
+        x = x + envelope[:, None] * band(6500, 14500)
+        capture(f"spatial-{rate}-treble", x.astype("<f4"), rate, 3)
+
         x = noise[:8193].copy()
         x[0] = (0.5, 0)
         x[100:200, 1] *= -1

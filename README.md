@@ -13,7 +13,7 @@
 
 **Measured response at 48 kHz.** A centred pulse arrives at frame 1,428 in both rooms. The lines show peak left-channel amplitude in 0.25 ms windows. Data come from the frozen Q2 Pod host renders, with width, contrast and dynamics disabled.
 
-[libdse 1.0.0](https://github.com/DiamondBond/libdse/releases/tag/v1.0.0) includes the C source, a Linux x86-64 static library and renderer, and WebAssembly modules with the JavaScript binding. Both binary packages include the room responses.
+[libdse 1.0.1](https://github.com/DiamondBond/libdse/releases/tag/v1.0.1) includes the C source, a Linux x86-64 static library and renderer, and WebAssembly modules with the JavaScript binding. Both binary packages include the room responses.
 
 ## Render your first stream
 
@@ -42,13 +42,19 @@ The [player](https://github.com/DiamondBond/dse) pins the tested SIMD module. Th
 
 ## Check your build
 
-Run `python3 conformance/run.py --profile spatial` or `--profile studio` after building the adapter. Read the [test protocol](https://diamondbond.github.io/libdse/conformance/) and [benchmark methods](https://diamondbond.github.io/libdse/benchmarks/). The suite checks digital output against frozen Q2 Pod host renders. Hardware testing was completed separately.
+Run `python3 conformance/run.py --profile spatial` or `--profile studio` after building the adapter. Read the [test protocol](https://diamondbond.github.io/libdse/conformance/) and [benchmark methods](https://diamondbond.github.io/libdse/benchmarks/). The suite compares digital output with frozen Q2 Pod host renders.
 
 ## Help
 
 * **Room preparation fails.** Pass the directory containing the four original WAVs. Run `sha256sum -c SHA256SUMS` from that directory.
 * **Wasm will not link.** Check the target archive and the Clang path. Set `WASI_LIBC` to the target library and rebuild.
 * **A comparison fails.** Check the rate, control word, gain and first differing sample. Keep floating-point contraction disabled.
+
+## Versions
+
+libdse follows [Semantic Versioning](https://semver.org/) for its [C API](include/dse.h) and [WebAssembly binding](wasm/dse.mjs). Patches fix existing behaviour, minor releases add compatible features or deprecations, and major releases can break compatibility. Version 1.0.1 retains ABI 1.
+
+A fix can change individual samples. For exact reproduction, match the [sound specification](https://diamondbond.github.io/libdse/spec/) and suite listed in the [build manifest](docs/release.json).
 
 ## Support and contributions
 

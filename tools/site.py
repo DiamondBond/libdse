@@ -14,8 +14,11 @@ import markdown
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
-SUITE = ROOT / "conformance/host-1"
-CASES = json.loads((SUITE / "manifest.json").read_bytes())["cases"]
+SUITE = ROOT / "conformance/host-2"
+MANIFEST = json.loads((SUITE / "manifest.json").read_bytes())
+CASES = MANIFEST["cases"]
+SPEC = MANIFEST["specification"]
+DATE = "31 December 2026"
 VERSION = re.search(
     r'#define DSE_VERSION "([^"]+)"', (ROOT / "include/dse.h").read_text()
 )[1]
@@ -62,12 +65,18 @@ def page(section, title, lead, label, actions, body, toc=False):
 </div></body></html>
 """
     folder.mkdir(exist_ok=True)
+    if section == "spec":
+        # Use the same edition and test suite in print as on screen.
+        labels = f"""<style>@page {{
+  @top-right {{ content:"SOUND SPECIFICATION     ·     {SPEC}" }}
+  @bottom-left {{ content:"{DATE}     /     Suite {SUITE.name}" }}
+}}</style>"""
+        html = html.replace("</head>", labels + "\n</head>")
     (folder / "index.html").write_text(html)
     if section == "spec":
-        edition = html.replace(here + '"', here + '1.0.html"')
-        (folder / "1.0.html").write_text(edition)
-        # Keep existing bookmarks, including section fragments, on the same text.
-        (folder / "0.1.html").write_text(edition)
+        # Preserve existing bookmarks and section fragments at the current edition.
+        for alias in ("0.1.html", "1.0.html"):
+            (folder / alias).write_text(html)
 
 
 def chart():
@@ -178,9 +187,9 @@ def main():
             "spec",
             "DSE Sound Specification",
             "How to reproduce and test DSE Spatial and DSE Studio from the first stereo frame through the last reflection.",
-            "Version 1.0 · 31 December 2026 · Suite host-1",
+            f"Version {SPEC} · {DATE} · Suite {SUITE.name}",
             [
-                ("Download PDF", "dse-1.0.pdf"),
+                ("Download PDF", "dse.pdf"),
                 ("Run the tests", "../conformance/"),
                 ("Source", "source.md"),
             ],
@@ -199,9 +208,9 @@ def main():
             "conformance",
             "Conformance",
             "Compare an implementation with frozen Q2 Pod host renders. Locate the first changed sample, channel or frame count.",
-            "Suite host-1 · Specification 1.0",
+            f"Suite {SUITE.name} · Specification {SPEC}",
             [
-                ("Download test suite", "../downloads/host-1.tar.gz"),
+                ("Download test suite", f"../downloads/{SUITE.name}.tar.gz"),
                 ("Manifest", "manifest.json"),
                 ("Specification", "../spec/"),
             ],

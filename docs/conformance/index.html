@@ -8,14 +8,14 @@
 </head><body><div class="wrapper">
 <header class="mast"><a class="brand" href="../"><img src="../assets/diamond.svg?v=3" alt="">libdse</a>
 <nav class="links" aria-label="Main"><a href="../spec/">Specification</a><a href="../publications/">Publications</a><a class="primary" href="https://diamondbond.github.io/dse/">Try DSE</a></nav></header>
-<main><div class="banner"><p class="kicker">Suite host-1 · Specification 1.0</p><h1>Conformance</h1>
-<p class="lead">Compare an implementation with frozen Q2 Pod host renders. Locate the first changed sample, channel or frame count.</p><div class="actions"><a class="button primary" href="../downloads/host-1.tar.gz" download>Download test suite</a><a class="button" href="manifest.json">Manifest</a><a class="button" href="../spec/">Specification</a></div></div>
+<main><div class="banner"><p class="kicker">Suite host-2 · Specification 1.0.1</p><h1>Conformance</h1>
+<p class="lead">Compare an implementation with frozen Q2 Pod host renders. Locate the first changed sample, channel or frame count.</p><div class="actions"><a class="button primary" href="../downloads/host-2.tar.gz" download>Download test suite</a><a class="button" href="manifest.json">Manifest</a><a class="button" href="../spec/">Specification</a></div></div>
 <div class="layout"><nav class="toc" aria-label="On this page"><strong>On this page</strong><a href="#results">Build reports</a><a href="#run">Reproduce the results</a><a href="#adapter">Adapter protocol</a><a href="#origin">Reference provenance</a></nav><article><h2 id="results">Build reports</h2>
-<p>The four local builds below reproduced every expected float32 word, first block and frame count in the 46 frozen host cases. Results include both ears, the post-EQ tap and the requested offline tails. Each report records the suite digest, artifact digest, rates and per-case results.</p>
+<p>The four local builds below reproduced every expected float32 word, first block and frame count in the 52 frozen host cases. Results include both ears, the post-EQ tap and the requested offline tails. Each report records the suite digest, artifact digest, rates and per-case results.</p>
 <table>
 <thead>
 <tr>
-<th>Implementation · 1.0.0</th>
+<th>Implementation · 1.0.1</th>
 <th>Result</th>
 <th>Evidence</th>
 </tr>
@@ -23,30 +23,32 @@
 <tbody>
 <tr>
 <td>GCC 16.2.1 · native</td>
-<td>46/46</td>
+<td>52/52</td>
 <td><a href="native.json">JSON</a></td>
 </tr>
 <tr>
 <td>Clang 23.1.5 · automatic vectorization disabled</td>
-<td>46/46</td>
+<td>52/52</td>
 <td><a href="clang-native.json">JSON</a></td>
 </tr>
 <tr>
 <td>WebAssembly · scalar</td>
-<td>46/46</td>
+<td>52/52</td>
 <td><a href="scalar.json">JSON</a></td>
 </tr>
 <tr>
 <td>WebAssembly · SIMD</td>
-<td>46/46</td>
+<td>52/52</td>
 <td><a href="wasm.json">JSON</a></td>
 </tr>
 </tbody>
 </table>
-<p>The base runs isolate default and neutral-control cases at 44.1 and 48 kHz with no EQ. <a href="spatial.json">DSE Spatial</a> passed 8 cases. <a href="studio.json">DSE Studio</a> passed 7. The full suite adds EQ, bypass, Crossfeed, Presets Off and the six higher rates.</p>
-<p>These are self-tests against the Q2 Pod 2.1.6 host renderer, compiled on x86-64 Linux at commit <a href="https://github.com/DiamondBond/q2-pod/tree/aa97968306dfa5ca2a1fab121d37c92fd1f53f57">aa97968</a>. Device captures, listening tests, real-time deadlines and other settings need separate evidence. Each frozen trace currently starts from rest with one event at frame zero. The lifecycle tests cover live changes separately.</p>
+<p>The base runs isolate default and neutral-control cases at 44.1 and 48 kHz with no EQ. <a href="spatial.json">DSE Spatial</a> passed 12 cases. <a href="studio.json">DSE Studio</a> passed 9. The full suite adds EQ, bypass, Crossfeed, Presets Off and the six higher rates.</p>
+<p>These are self-tests against the Q2 Pod host renderer, compiled on x86-64 Linux at commit <a href="https://github.com/DiamondBond/q2-pod/tree/3337ee95bad1cdd0154d9e567ac066df1cc24d82">3337ee95b</a>. Device captures, listening tests, real-time deadlines and other settings need separate evidence. Each frozen trace currently starts from rest with one event at frame zero. The lifecycle tests cover live changes separately.</p>
+<h3 id="changes-from-host-1">Changes from host-1</h3>
+<p>At both base rates, host-2 adds a moving mid/side double, clicks over independent backing and a pair of treble attacks on a sustained note. All six new cases produce different samples with libdse 1.0.0. Of the 46 original cases, six Spatial streams change. All 46 keep identical post-EQ samples, first blocks and frame counts. The pulse responses at all eight rates are unchanged.</p>
 <h2 id="run">Reproduce the results</h2>
-<p>Extract the <a href="../downloads/libdse-1.0.0.tar.gz">library source</a> and run the following commands in the extracted directory. The <a href="../downloads/host-1.tar.gz">standalone suite</a> also works with an external implementation. The runner uses the Python 3 standard library.</p>
+<p>Extract the <a href="../downloads/libdse-1.0.1.tar.gz">library source</a> and run the following commands in the extracted directory. The <a href="../downloads/host-2.tar.gz">standalone suite</a> also works with an external implementation. The runner uses the Python 3 standard library.</p>
 <pre><code class="language-sh">make check
 python3 conformance/run.py --profile spatial
 python3 conformance/run.py --profile studio
@@ -107,7 +109,7 @@ make check-wasm check-scalar
 <p>Omit the profile for all cases. Add <code>--rate 96000</code> to a named profile for a separate single-rate diagnostic. When comparing a shared library or a Wasm module supply that binary as the artifact. On failure inspect the first differing frame, ear, expected and observed words and the last accepted settings.</p>
 <h2 id="origin">Reference provenance</h2>
 <p>The frozen output was generated by the original Q2 Pod host code and its finish routine, separately from libdse. The <a href="manifest.json">manifest</a> lists compiler options and file digests. Use <code>tools/freeze.py</code> only to reproduce an independent capture in a new directory. Never overwrite the expected data when troubleshooting a failed build.</p></article></div></main>
-<footer class="foot"><span>DSE · libdse 1.0.0</span>
+<footer class="foot"><span>DSE · libdse 1.0.1</span>
 <nav aria-label="Project"><a href="../api/">API</a><a href="../conformance/">Conformance</a>
 <a href="../benchmarks/">Benchmarks</a><a href="../#downloads">Downloads</a>
 <a href="../notices/">Notices</a><a href="https://github.com/DiamondBond/dse">Player source</a></nav></footer>

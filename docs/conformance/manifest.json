@@ -1,7 +1,8 @@
 {
-  "suite": "host-1",
-  "origin": "aa97968306dfa5ca2a1fab121d37c92fd1f53f57",
-  "scope": "Q2 Pod 2.1.6 host C, float32 LE stereo",
+  "suite": "host-2",
+  "specification": "1.0.1",
+  "origin": "3337ee95bad1cdd0154d9e567ac066df1cc24d82",
+  "scope": "Q2 Pod 3337ee95b host C, float32 LE stereo",
   "machine": "x86_64",
   "libc": [
     "glibc",
@@ -17,18 +18,18 @@
     "-DPEQ_HOST"
   ],
   "files": {
-    "patch/room_loader.c": "156dd73eb731274ef7d9cac6145ceb33af7728808ff568ebe87680bc24ebfc53",
-    "patch/stereo.c": "f16b6d9456a57e89045b380af3af23552aa39bed42d28e9f37440ae34c3abf9d",
-    "patch/surround.c": "02167f1c53b8e51e4980159f6350435f99ae7e6c587d89243d5060f2c313e312",
+    "patch/room_loader.c": "a0bfc4d261cd80e5aaba6a839d4e8a11b827dd18fff0de331ff46d412130d2c3",
+    "patch/stereo.c": "037940f0657a0feccc779b2b50718cbc133021d4da3bceb5c59a113e404af478",
+    "patch/surround.c": "914547991a3ac55cde955bb13117decdd19b3117843131e66f6d9b231c3c111c",
     "patch/crossfeed.c": "89be7cd48766215f1b57942507b844e1ff88e9171e8ba10447ac885756ad4e83",
     "patch/peq.c": "b068156cdc583ad7d23f09c61a86a4cf6d53d0ef9ea77b7016510d1f94348202",
     "patch/peq.h": "fd9e0d865cc7957702dd8595130c883d0d5014129ab95e1a19afc9a50559b056",
-    "patch/peq_player.c": "5e8a260feba7b7baf9bd1af651aa41324e9ae017fcf36ceb8e9e766e6e3a8a5f",
-    "patch/width.h": "a5bdd51dc84251ef5feaf0ef08a650b599a27a2e2eba11e289b94d0e3e2fa632",
-    "patch/studio.inc": "1c40027a785c621168dca2033ba69afec555c5c0d2ed4b3c15ec4919069195f8",
-    "patch/spatial.inc": "462aaf17d8a2ebf819ae818355f4f6a9902ef39bba46db5325d5ec5d4d6a63f1",
-    "patch/contrast.inc": "6aaeb752b073a924eb7525267fe426936767ecfc9383044f4aa555994bc2e069",
-    "test/rooms.py": "1a37e59b25abf19b4fcabced8a7e35a407229cd5daf37ec7d6eba840c19825e4",
+    "patch/peq_player.c": "e6c1a649b20bd09c51f29369cb1ba997eef365ff35edf6961cdc2c430bc685a6",
+    "patch/width.h": "a2869ef67b2e5c002a5fa0c3d8bb2c56a2c1be9ed594664991ee18e1c1982a6c",
+    "patch/studio.inc": "382a1e7330f6c314fd1ebd66be3bb3a5791c5d069a74c67c225e8fd66fbcf3c7",
+    "patch/spatial.inc": "7726542422a5d5b4ad81305298eaf553f28728007010159142f7523419cca25c",
+    "patch/contrast.inc": "1af367ede432ff0e66f36819d9541bfb112b35e1a43d4a3a6c8dd744db1533f6",
+    "test/rooms.py": "52fe77a4b27da88aa44858d770bc9981d98bae689b25782dee67006e48a287a0",
     "assets/surround/spatial-48000.wav": "1fbebe519304652dc45b32410f0745605055ce90b058d4f58e976403474863bc",
     "assets/surround/spatial-room-48000.wav": "ff06ff96151480c2121cf73f2791ae835b6da6ea4917861d319fd83523e76fc1",
     "assets/surround/studio-48000.wav": "7c7d16ac69ed9071b945c5baa8b735b61f35b9db3ad31009c9fe27b9aabad5dc",
@@ -56,7 +57,7 @@
       "tail": 0,
       "input": "7d8f2c60164b6b03a1ed6636d5267928610a97985444b0765c71df91bb9a37e0",
       "tap": "7d8f2c60164b6b03a1ed6636d5267928610a97985444b0765c71df91bb9a37e0",
-      "output": "57549723ba232c87cf02300c28210ad1de29fed004a277249719b3188fe49784",
+      "output": "2844eb2f63e3074bf457d1dc018a73000d0b5b30daaa0aa3e6da07e4f965e1e6",
       "first_block": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
       "peak_frame_left": 14068,
       "peak_bits": [
@@ -85,7 +86,7 @@
       "tail": 0,
       "input": "7d8f2c60164b6b03a1ed6636d5267928610a97985444b0765c71df91bb9a37e0",
       "tap": "7d8f2c60164b6b03a1ed6636d5267928610a97985444b0765c71df91bb9a37e0",
-      "output": "57549723ba232c87cf02300c28210ad1de29fed004a277249719b3188fe49784",
+      "output": "2844eb2f63e3074bf457d1dc018a73000d0b5b30daaa0aa3e6da07e4f965e1e6",
       "first_block": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
       "peak_frame_left": 14068,
       "peak_bits": [
@@ -485,6 +486,101 @@
       ]
     },
     {
+      "id": "spatial-44100-moving",
+      "rate": 44100,
+      "mode": "spatial",
+      "frames": 24576,
+      "reads": [
+        128
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "renderer": 3,
+          "flags": 18424,
+          "eq": "",
+          "gain": 1
+        }
+      ],
+      "drain": false,
+      "tail": 0,
+      "input": "ded1b7136a881c2d72b2165b213e44b1f0dd72ab29e6c7ff7059759d086fbea5",
+      "tap": "ded1b7136a881c2d72b2165b213e44b1f0dd72ab29e6c7ff7059759d086fbea5",
+      "output": "2544efc6d3c31adf9b0238f1e4265bf79ca6b1336bdc00468c76bf4a3a88cf41",
+      "first_block": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "peak_frame_left": 2130,
+      "peak_bits": [
+        "bd3c8b69",
+        "bcf88a6a"
+      ]
+    },
+    {
+      "id": "studio-44100-clicks",
+      "rate": 44100,
+      "mode": "studio",
+      "frames": 24576,
+      "reads": [
+        1,
+        511,
+        17,
+        1024,
+        4037,
+        4096,
+        177,
+        2048,
+        3
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "renderer": 4,
+          "flags": 504,
+          "eq": "",
+          "gain": 1
+        }
+      ],
+      "drain": false,
+      "tail": 0,
+      "input": "6f91599fcfe2de5d36aeb130846c7f4c634abab85ab7418fb7a6af09c903d040",
+      "tap": "6f91599fcfe2de5d36aeb130846c7f4c634abab85ab7418fb7a6af09c903d040",
+      "output": "3c2b5c915b2516d1a3dff36187d38199581badae95a5a5eaa8209f121594cb29",
+      "first_block": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "peak_frame_left": 18586,
+      "peak_bits": [
+        "3dc55db5",
+        "3db74cff"
+      ]
+    },
+    {
+      "id": "spatial-44100-treble",
+      "rate": 44100,
+      "mode": "spatial",
+      "frames": 24576,
+      "reads": [
+        128
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "renderer": 3,
+          "flags": 18424,
+          "eq": "",
+          "gain": 1
+        }
+      ],
+      "drain": false,
+      "tail": 0,
+      "input": "5cbba7602a1e551bd4f542f35cc0777de8f1cd96691812bd204face74119e755",
+      "tap": "5cbba7602a1e551bd4f542f35cc0777de8f1cd96691812bd204face74119e755",
+      "output": "49895d79484e754c9c36839258d785d48f358748b0a1981c95f19bf5fbe22271",
+      "first_block": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "peak_frame_left": 20510,
+      "peak_bits": [
+        "3e8376a4",
+        "3dee2f02"
+      ]
+    },
+    {
       "id": "spatial-44100-tail",
       "rate": 44100,
       "mode": "spatial",
@@ -505,12 +601,12 @@
       "tail": 8451,
       "input": "22bf0c3ebd287c81fa035e8cf9e70b3efb5cee20b677d57dbf26b6bbd36040c5",
       "tap": "22bf0c3ebd287c81fa035e8cf9e70b3efb5cee20b677d57dbf26b6bbd36040c5",
-      "output": "507eca97ccb98d55cd66bfd694c05d55171a54d65b0c1aff4e020af3e62f69a0",
+      "output": "4284167052fd9f9f7688806708a7c100d129986d9ab6504d2992b11f3062a34b",
       "first_block": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
       "peak_frame_left": 4441,
       "peak_bits": [
-        "bf39b189",
-        "be05bb94"
+        "bf3ad465",
+        "be067931"
       ]
     },
     {
@@ -534,12 +630,12 @@
       "tail": 0,
       "input": "22bf0c3ebd287c81fa035e8cf9e70b3efb5cee20b677d57dbf26b6bbd36040c5",
       "tap": "22bf0c3ebd287c81fa035e8cf9e70b3efb5cee20b677d57dbf26b6bbd36040c5",
-      "output": "5a8858627c9a044f039d8879766ae08798900ef96eff8703a34442569e0a96cd",
+      "output": "2ab872da2dbe01be1a87773132f0e5fb12ed6743c8661dc6fa55e42aefdfd66f",
       "first_block": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
       "peak_frame_left": 4441,
       "peak_bits": [
-        "bfb9b189",
-        "be85bb94"
+        "bfbad465",
+        "be867931"
       ]
     },
     {
@@ -770,6 +866,101 @@
       ]
     },
     {
+      "id": "spatial-48000-moving",
+      "rate": 48000,
+      "mode": "spatial",
+      "frames": 24576,
+      "reads": [
+        128
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "renderer": 3,
+          "flags": 18424,
+          "eq": "",
+          "gain": 1
+        }
+      ],
+      "drain": false,
+      "tail": 0,
+      "input": "446b60532a885819e580ec532631dd1a67bb418fbed99a2929d56670165771d5",
+      "tap": "446b60532a885819e580ec532631dd1a67bb418fbed99a2929d56670165771d5",
+      "output": "ffafe131c7123250df0aad96a867ff153a00811142ac11a57995b009c125840e",
+      "first_block": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "peak_frame_left": 23156,
+      "peak_bits": [
+        "bd3ccd29",
+        "bd0fabe2"
+      ]
+    },
+    {
+      "id": "studio-48000-clicks",
+      "rate": 48000,
+      "mode": "studio",
+      "frames": 24576,
+      "reads": [
+        1,
+        511,
+        17,
+        1024,
+        4037,
+        4096,
+        177,
+        2048,
+        3
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "renderer": 4,
+          "flags": 504,
+          "eq": "",
+          "gain": 1
+        }
+      ],
+      "drain": false,
+      "tail": 0,
+      "input": "f4b41e63b21078e5e6a297ece25ed9049cc15cfb8e62e397403691de09377c86",
+      "tap": "f4b41e63b21078e5e6a297ece25ed9049cc15cfb8e62e397403691de09377c86",
+      "output": "80d129ba4ec7d7d3e34d09356c8d12a98bba6b94a981a977d98cb9cb988ab3b9",
+      "first_block": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "peak_frame_left": 18587,
+      "peak_bits": [
+        "3dbdbb27",
+        "3dac7fe9"
+      ]
+    },
+    {
+      "id": "spatial-48000-treble",
+      "rate": 48000,
+      "mode": "spatial",
+      "frames": 24576,
+      "reads": [
+        128
+      ],
+      "events": [
+        {
+          "frame": 0,
+          "renderer": 3,
+          "flags": 18424,
+          "eq": "",
+          "gain": 1
+        }
+      ],
+      "drain": false,
+      "tail": 0,
+      "input": "0ef886ac964a506ed4c2faab3859b082552ff02721abe973894a09db77950787",
+      "tap": "0ef886ac964a506ed4c2faab3859b082552ff02721abe973894a09db77950787",
+      "output": "641cb4a3684fc9072dcd61a7f8f1c013b4b685dbd007dff4b63ff4fb59766dcc",
+      "first_block": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+      "peak_frame_left": 20747,
+      "peak_bits": [
+        "be83e229",
+        "bdf14982"
+      ]
+    },
+    {
       "id": "spatial-48000-tail",
       "rate": 48000,
       "mode": "spatial",
@@ -790,12 +981,12 @@
       "tail": 9126,
       "input": "22bf0c3ebd287c81fa035e8cf9e70b3efb5cee20b677d57dbf26b6bbd36040c5",
       "tap": "22bf0c3ebd287c81fa035e8cf9e70b3efb5cee20b677d57dbf26b6bbd36040c5",
-      "output": "bb8dfad84094be46d7da2f73caef3bf80e1ada0dcec15d3d072b79ad8a13d30a",
+      "output": "09717a1bd6bee311ff5724e2f7028b704d123daf7387c218f00eb8717e744ed2",
       "first_block": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
-      "peak_frame_left": 4931,
+      "peak_frame_left": 4442,
       "peak_bits": [
-        "bf4b505e",
-        "3ef3e193"
+        "bf4c9a5d",
+        "bd029db5"
       ]
     },
     {
@@ -819,12 +1010,12 @@
       "tail": 0,
       "input": "22bf0c3ebd287c81fa035e8cf9e70b3efb5cee20b677d57dbf26b6bbd36040c5",
       "tap": "22bf0c3ebd287c81fa035e8cf9e70b3efb5cee20b677d57dbf26b6bbd36040c5",
-      "output": "b72b2a9bd1d76c23a0de339d0c0619c85aceaaf140208a61e1011d02281ce9e3",
+      "output": "97f02abb2b78ad59cbece25a2e02a6c9e970be285ee91eb8e3e2fe2cbc0d9725",
       "first_block": "5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
-      "peak_frame_left": 4931,
+      "peak_frame_left": 4442,
       "peak_bits": [
-        "bfcb505e",
-        "3f73e193"
+        "bfcc9a5d",
+        "bd829db5"
       ]
     },
     {

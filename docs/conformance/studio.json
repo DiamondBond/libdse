@@ -1,9 +1,9 @@
 {
-  "suite": "host-1",
-  "suite_sha256": "e87ff9ed48ce8b727116fb8ba51b428c201b087abd266408ccf7cbf526c738bd",
-  "specification": "1.0",
-  "implementation": "libdse 1.0.0 native (cc)",
-  "artifact_sha256": "0dfff858fd5b3968cd650984b4d2e420d2431d458a2ac8ae1d5eb9183341e361",
+  "suite": "host-2",
+  "suite_sha256": "5504c35adcafa5f67579477d340eb2a8370f1f1b5ddcad4ef18ec91d71129b85",
+  "specification": "1.0.1",
+  "implementation": "libdse 1.0.1 native (cc)",
+  "artifact_sha256": "9ae78b5940fe4d9b09015de996235f32e99193da55e431324273567188b61497",
   "platform": "Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44",
   "profile": "studio",
   "rates": [
@@ -27,6 +27,15 @@
       "rate": 44100,
       "tail": 3865,
       "output": "2136f7b2d1ecee90033315c46a49f3ae9551831fac10ff4484b936a91670e034",
+      "result": "exact"
+    },
+    {
+      "id": "studio-44100-clicks",
+      "mode": "studio",
+      "eq": false,
+      "rate": 44100,
+      "tail": 0,
+      "output": "3c2b5c915b2516d1a3dff36187d38199581badae95a5a5eaa8209f121594cb29",
       "result": "exact"
     },
     {
@@ -54,6 +63,15 @@
       "rate": 48000,
       "tail": 4446,
       "output": "db779ff62e835f0c5874cb805d1f6e7e3a6e7baf804d61b5ab7572b3d4a2ba04",
+      "result": "exact"
+    },
+    {
+      "id": "studio-48000-clicks",
+      "mode": "studio",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "80d129ba4ec7d7d3e34d09356c8d12a98bba6b94a981a977d98cb9cb988ab3b9",
       "result": "exact"
     },
     {

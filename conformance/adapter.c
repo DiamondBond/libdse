@@ -1,4 +1,4 @@
-/* External host-1 adapter. Include only the installed public API and example loader. */
+/* External host adapter. Include only the installed public API and example loader. */
 #include "rooms.h"
 #include <string.h>
 
