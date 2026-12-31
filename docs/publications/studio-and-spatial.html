@@ -8,19 +8,19 @@
 <title>DSE - Studio &amp; Spatial · Q2 Pod 2.1.7</title>
 <link rel="icon" href="../assets/mark.svg?v=4" type="image/svg+xml">
 <style>*{box-sizing:border-box}
-:root{--ink:#1d1d1f;--slate:#404348;--accent:#101113;--grey:#646568;--light:#d5d6d9;--muted:#57585b;--pale:#f5f6f9;--studio:#006c72;--spatial:#603cb5;--sans:Lato,Arial,sans-serif;--serif:"Noto Serif",Georgia,serif}
+:root{--ink:#1d1d1f;--slate:#3d424b;--blue:#1757ac;--studio:var(--blue);--spatial:#596b82;--light:#d2d6dc;--muted:#505967;--pale:#f3f6fa;--sans:Lato,Arial,sans-serif;--serif:"Noto Serif",Georgia,serif}
 html{scroll-padding-top:4rem}
-body{margin:0;background:#eff0f3;color:var(--ink);font:16.5px/1.43 var(--sans);font-variant-numeric:tabular-nums}
+body{margin:0;background:#edf0f4;color:var(--ink);font:16.5px/1.43 var(--sans);font-variant-numeric:tabular-nums}
 nav{background:white;border-bottom:1px solid var(--light);position:sticky;top:0;z-index:9}
 nav div{display:flex;align-items:center;gap:24px;max-width:922px;margin:auto;padding:13px 20px;font-size:14px}
-nav a{color:#434447;text-decoration:none;font-weight:700}
-nav a:hover,a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:.18em}
-nav .brand{margin-right:auto;font-weight:900;font-size:17px;color:var(--ink)}nav #pdf{color:var(--accent)}
+nav a{color:#384659;text-decoration:none;font-weight:700}
+nav a:hover,a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:.18em}
+nav .brand{margin-right:auto;font-weight:900;font-size:17px;color:var(--ink)}nav #pdf{color:var(--blue)}
 main{max-width:888px;margin:22px auto}
-section{background:#fff;margin:0 0 22px;padding:47px 8.2% 42px;box-shadow:0 2px 7px #10111310}
+section{background:#fff;margin:0 0 22px;padding:47px 8.2% 42px;box-shadow:0 2px 7px #22304310}
 header,footer{display:flex;align-items:center;justify-content:space-between;color:var(--slate)}
 header{border-bottom:1px solid var(--light);padding-bottom:.95em;margin-bottom:1.8em;text-transform:uppercase;letter-spacing:.12em;font-size:.79em;font-weight:800}
-header span+span{font-size:.95em;color:#57585b;font-weight:700}
+header span+span{font-size:.95em;color:#525962;font-weight:700}
 section:first-child header{border-bottom:2.25px solid var(--slate)}
 footer{border-top:1px solid var(--light);padding-top:1em;margin-top:1.6em;font-size:.84em;color:var(--muted)}
 footer span+span{font-weight:800}
@@ -28,52 +28,49 @@ h1,h2,h3,figure,p{margin:0}
 h1{font:500 3.06em/1.18 var(--serif);letter-spacing:-.034em;margin:.14em 0 .13em}
 h1 svg{vertical-align:-.045em;margin-right:.26em;height:.74em;width:.74em}
 .subtitle{font-weight:700;font-size:1.36em;line-height:1.25;color:var(--slate);margin:0 0 .48em}
-.meta{color:#545558;font-size:.94em;border-bottom:1px solid var(--light);padding-bottom:1em;margin-bottom:1.15em}
+.meta{color:#54545b;font-size:.94em;border-bottom:1px solid var(--light);padding-bottom:1em;margin-bottom:1.15em}
 .meta a{white-space:nowrap}
 .lead{font:600 1.18em/1.4 var(--serif);margin-bottom:.65em}
 h2{font:500 2.42em/1.16 var(--serif);letter-spacing:-.032em;margin-bottom:.38em}
 h3{font:800 1.24em/1.25 var(--sans);color:var(--slate);margin:1em 0 .42em}
-h3 small{color:#66676a;font-size:.71em;font-weight:400;margin-left:.5em}
+h3 small{color:#5e6876;font-size:.71em;font-weight:400;margin-left:.5em}
 p{margin-bottom:.6em}
-a{color:var(--slate);text-decoration:underline;text-decoration-color:#97989b;text-underline-offset:3px}
+a{color:var(--slate);text-decoration:underline;text-decoration-color:#8d9aaa;text-underline-offset:3px}
 b,strong{font-weight:800}
-.small,figcaption{font-size:.9em;color:#4f5053;line-height:1.4}
+.small,figcaption{font-size:.9em;color:#48515f;line-height:1.4}
 figure+p.small{margin-top:.45em}
-figcaption b,.small b{color:#3a3b3e}
+figcaption b,.small b{color:#333c48}
 .heading,.selector,.key,.key span,.toggles{display:flex;align-items:center}
 .heading{justify-content:space-between;gap:6px;flex-wrap:wrap;margin:1.12em 0 .31em}
 .heading h3{margin:0}
 .key{font-size:.865em;gap:1.1em;line-height:1.15;font-weight:700}
-.studio,.key span{color:var(--studio)}
-.spatial,.key .alt{color:var(--spatial)}
-.key span{gap:.39em}
-.key i{display:block;width:1.55em;border-top:2.8px solid currentColor}
+.key span{gap:.39em;color:var(--studio)}
+.key .alt{color:var(--spatial)}
+.key i{display:block;width:1.55em;border-top:2.4px solid currentColor}
 .key .alt i{border-top-style:dashed}
-.key.paired i{width:.65em;height:.65em;border:1.8px solid currentColor;border-radius:50%;background:currentColor}
+.key.paired i{width:.6em;height:.6em;border:1.5px solid currentColor;border-radius:50%;background:currentColor}
 .key.paired .alt i{background:white}
 .selector{justify-content:space-between;margin:1.05em 0;color:var(--slate);font-size:.9em;gap:8px;flex-wrap:wrap}
 .selector[hidden]{display:none}
 .selector strong{font-weight:700}
-.toggles{border:1px solid #cdced1;border-radius:5px;overflow:hidden}
-button{font:700 .97em var(--sans);padding:.43em .83em;cursor:pointer;border:0;color:#505154;background:#fff}
-button+button{border-left:1px solid #cdced1}
+.toggles{border:1px solid #c5cfdc;border-radius:5px;overflow:hidden}
+button{font:700 .97em var(--sans);padding:.43em .83em;cursor:pointer;border:0;color:#41536a;background:#fff}
+button+button{border-left:1px solid #c5cfdc}
 button:hover{background:var(--pale)}
-button[aria-pressed=true]{color:white;background:var(--accent)}
-button.studio[aria-pressed=true]{background:var(--studio)}
-button.spatial[aria-pressed=true]{background:var(--spatial)}
+button[aria-pressed=true]{color:white;background:var(--blue)}
 button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
 .plot{position:relative;cursor:crosshair;touch-action:pan-y;outline-offset:2px}
-.plot:focus-visible{outline:2px solid #404348}
+.plot:focus-visible{outline:2px solid var(--blue)}
 .plot svg{width:100%;display:block;overflow:visible}
-.plot text{font-family:var(--sans);fill:#505a68;font-variant-numeric:tabular-nums}
-.tooltip{position:absolute;top:0;min-width:143px;z-index:4;background:#fff;border:1px solid #b4b5b8;box-shadow:0 2px 6px #10111320;padding:7px 10px;pointer-events:none;font-size:13px;line-height:1.5}
+.plot text{font-family:var(--sans);fill:#536071;font-variant-numeric:tabular-nums}
+.tooltip{position:absolute;top:0;min-width:143px;z-index:4;background:#fff;border:1px solid #a7b7cd;box-shadow:0 2px 6px #15294620;padding:7px 10px;pointer-events:none;font-size:13px;line-height:1.5}
 .tooltip div{display:flex;justify-content:space-between;gap:12px}
-.insight{color:#2e2f32;border-left:2.5px solid var(--accent);padding:.08em 0 .13em .82em;margin:.86em 0;font-size:.98em}
-table{width:100%;border-collapse:collapse;font-size:.91em;text-align:right;border-block:1px solid #6f7073;margin:0 0 .75em}
-th{background:#f4f5f7;vertical-align:bottom;font-size:.94em;color:#3b3c3f;line-height:1.24}
+.insight{color:#253044;border-left:2.5px solid var(--blue);padding:.08em 0 .13em .82em;margin:.86em 0;font-size:.98em}
+table{width:100%;border-collapse:collapse;font-size:.91em;text-align:right;border-block:1px solid #66717e;margin:0 0 .75em}
+th{background:#f4f5f7;vertical-align:bottom;font-size:.94em;color:#343d4a;line-height:1.24}
 th,td{padding:.47em .63em}
 td{border-top:1px solid var(--light)}
-tr:first-child td{border-top:1px solid #919295}
+tr:first-child td{border-top:1px solid #8993a2}
 td:first-child,th:first-child{text-align:left;font-weight:700}
 @media screen and (max-width:760px){
 body{font-size:15.7px}nav div{gap:14px;font-size:13px;padding:10px 4%}main{margin:0 auto}section{padding:28px 5%;margin:0 0 9px}
@@ -101,18 +98,18 @@ h3{margin-top:17pt}.heading{margin-top:15pt}.heading h3{margin-top:0}
 .small,figcaption{font-size:10pt}figcaption{margin-top:3pt}
 p.small{font-size:9.45pt}.insight{font-size:11pt}
 }
-.ranges{margin:1em 0 .9em;font-size:.96em;border-top:1px solid #818285}
+.ranges{margin:1em 0 .9em;font-size:.96em;border-top:1px solid #768397}
 .ranges div{display:grid;grid-template-columns:32% 68%;border-bottom:1px solid var(--light);padding:.42em 0}
 dt{font-weight:800;color:var(--slate)}dd{margin:0}
 .flowtitle{border-top:1px solid var(--light);padding-top:.65em;margin-bottom:.54em}
-.flow{padding:0;margin:0 0 1.15em;list-style:none;text-align:center;--link:#7b7c7f;--box:#d7d8db;--gap:1.75em}
+.flow{padding:0;margin:0 0 1.15em;list-style:none;text-align:center;--link:#667f9f;--box:#ced9e6;--gap:1.75em}
 .flow li{display:flex;position:relative;justify-content:center;gap:4%}
 .flow li+li{margin-top:var(--gap)}
 .flow li div{position:relative;width:77%;background:#f6f8fb;border:1px solid var(--box);padding:.5em .75em}
 .flow li b,.flow li span{display:block}
-.flow li b{color:#25272b;font-size:1.03em}
-.flow li span{font-size:.93em;color:#505154;line-height:1.34;margin-top:.09em}
-.flow .fork div{width:48%;background:#fff;border-top:2px solid var(--accent)}
+.flow li b{color:#233d61;font-size:1.03em}
+.flow li span{font-size:.93em;color:#465264;line-height:1.34;margin-top:.09em}
+.flow .fork div{width:48%;background:#fff;border-top:2px solid var(--blue)}
 .flow li+li div::before{content:"";position:absolute;left:50%;top:calc(0px - var(--gap) - 1px);height:calc(var(--gap) - 4px);border-left:1.25px solid var(--link)}
 .flow li+li div::after{content:"";position:absolute;left:calc(50% - 3.5px);top:-9px;border:solid var(--link);border-width:0 1.5px 1.5px 0;width:6px;height:6px;transform:rotate(45deg)}
 .flow .fork::before,.flow .fork::after{content:"";position:absolute;left:24%;right:24%;height:calc(var(--gap)*.5);border:1.25px solid var(--link)}
@@ -141,6 +138,7 @@ dt{font-weight:800;color:var(--slate)}dd{margin:0}
  #path td:first-child,#playback td:first-child{white-space:normal}
  header,footer{letter-spacing:0;word-spacing:-.05em}
 }
+.tones th:nth-child(2),.tones td:nth-child(2){color:var(--blue)}
 .history tr:nth-last-child(-n+2){background:var(--pale)}
 .history a{text-decoration-color:var(--light)}
 @media screen and (max-width:900px){nav div{white-space:nowrap;gap:14px;justify-content:space-between}nav .brand{display:none}}
@@ -167,23 +165,23 @@ dt{font-weight:800;color:var(--slate)}dd{margin:0}
  #contrast .insight{margin:.65em 0}
  .tones th,.tones td{padding:.36em .5em}
 }
-.cite{color:var(--accent);white-space:nowrap;font-weight:700;font-size:.86em;text-decoration:none}
+.cite{color:var(--blue);white-space:nowrap;font-weight:700;font-size:.86em;text-decoration:none}
 .cite:hover{text-decoration:underline}
 .sheet{text-align:left;line-height:1.35;margin-top:1em}
 .sheet thead th:first-child{width:25%}
 .sheet thead th:nth-child(2){width:30%}
 .sheet tbody th{background:transparent;border-top:1px solid var(--light);font-size:1em}
 .sheet tbody th,.sheet td{vertical-align:top;padding:.52em .55em}
-.sheet tbody th a{color:var(--accent);text-decoration:none}
+.sheet tbody th a{color:var(--blue);text-decoration:none}
 .sheet tbody th a:hover{text-decoration:underline}
-.sheet tbody tr:first-child th,.sheet tbody tr:first-child td,.sheet tr.group>*{border-top:1px solid #919295}
-.sheet td:last-child{color:#3f4043}
+.sheet tbody tr:first-child th,.sheet tbody tr:first-child td,.sheet tr.group>*{border-top:1px solid #8993a2}
+.sheet td:last-child{color:#354253}
 .sheet td b,#reference p b{color:var(--ink);white-space:nowrap}
 .indexlinks{display:flex;gap:1em;flex-wrap:wrap;font-weight:700}
 .sources{padding-left:1.9em;margin:.7em 0 1em;font-size:.91em;line-height:1.37}
 .sources li{padding:0 0 .58em .3em}
-.sources li::marker{font-weight:800;color:var(--accent)}
-.sources a{color:#47484b}
+.sources li::marker{font-weight:800;color:var(--blue)}
+.sources a{color:#334b69}
 .sources .doi{white-space:nowrap;color:var(--muted);font-size:.94em}
 .sources li:target{background:var(--pale)}
 .sources b{font-weight:800}
@@ -234,7 +232,7 @@ code{white-space:nowrap;font-size:.92em}
 <main>
 <section id="balance">
 <header><span>Q2 Pod　 /　 Engineering</span><span>Part I　 /　 Measurements</span></header>
-<h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14" width="24pt" height="24pt" aria-hidden="true"><path d="M1 5.5v3M4 3v8M7 .9v12.2M10 3v8M13 5.5v3" stroke="#404348" stroke-width="1.7" stroke-linecap="round"/></svg>DSE - Studio &amp; Spatial</h1>
+<h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 14" width="24pt" height="24pt" aria-hidden="true"><path d="M1 5.5v3M4 3v8M7 .9v12.2M10 3v8M13 5.5v3" stroke="#3d424b" stroke-width="1.7" stroke-linecap="round"/></svg>DSE - Studio &amp; Spatial</h1>
 <p class="subtitle">Diamond Sound Engine for headphones and IEMs</p>
 <p class="meta">Q2 Pod 2.1.7 preview  ·  31 December 2026<span class="divider">  ·  </span><a href="https://github.com/DiamondBond/q2-pod/tree/3337ee95bad1cdd0154d9e567ac066df1cc24d82">Source 3337ee95b</a>  ·  <a href="https://diamondbond.github.io/dse/">DSE overview</a>  ·  <a href="#reference">Components, p. 10</a></p>
 <p class="lead">DSE models how sound from two loudspeakers reaches each ear.</p>
@@ -262,8 +260,8 @@ code{white-space:nowrap;font-size:.92em}
 <table aria-label="Reflection levels relative to the direct sound and late interaural cross-correlation">
 <thead><tr><th>Centered impulse</th><th>2.5–80 ms</th><th>80–250 ms</th><th>Late IACC</th></tr></thead>
 <tbody>
-<tr><td class="studio">Studio</td><td>−18.01 dB</td><td>−42.29 dB</td><td>0.23</td></tr>
-<tr><td class="spatial">Spatial</td><td>−15.75 dB</td><td>−34.84 dB</td><td>0.17</td></tr>
+<tr><td>Studio</td><td>−18.01 dB</td><td>−42.29 dB</td><td>0.23</td></tr>
+<tr><td>Spatial</td><td>−15.75 dB</td><td>−34.84 dB</td><td>0.17</td></tr>
 </tbody></table>
 <p class="small">We compared the energy in each interval with the direct sound from −1 to 2.5 ms relative to the peak. Interaural cross-correlation (IACC) measures the similarity of the two ear signals. We used the largest absolute correlation for delays within ±1 ms. Spatial had stronger late reflections and lower late IACC.</p>
 <p class="small"><a href="https://pubmed.ncbi.nlm.nih.gov/26328729/">Catic, Santurette and Dau</a> studied the effect of direct sound and reflections on speech. <a href="https://pubmed.ncbi.nlm.nih.gov/42559740/">Shen and Wang</a> tested early reflections for sources in front of the listener. Neither study tested DSE.</p>
@@ -275,10 +273,10 @@ code{white-space:nowrap;font-size:.92em}
 <tr><td><a href="https://github.com/DiamondBond/q2-pod/tree/3e91ffef5101a615fbe0fbfd2a975ca8e0f25feb">2.0.8</a>　Realistic Surround</td><td>0.58</td><td>0.40–0.87</td><td>1.26</td><td>8.95</td></tr>
 <tr><td><a href="https://github.com/DiamondBond/q2-pod/tree/29d7e33bd9da7d6e0ee5c35b82322f35a2e98ca6">2.1.2</a>　DSE 1.0</td><td>0.63</td><td>0.48–0.94</td><td>1.58</td><td>9.50</td></tr>
 <tr><td><a href="https://github.com/DiamondBond/q2-pod/tree/17c7890c9edb401a64534976bcc3274f86c17038">2.1.3</a>　DSE X</td><td>0.63</td><td>0.47–0.98</td><td>1.55</td><td>12.27</td></tr>
-<tr><td class="studio"><a href="https://github.com/DiamondBond/q2-pod/tree/bb6b06064ea001cb42f407ed6f9264abda452e88">2.1.4</a>　Studio</td><td>0.18</td><td>0.12–0.26</td><td>0.49</td><td>2.35</td></tr>
-<tr><td class="spatial"><a href="https://github.com/DiamondBond/q2-pod/tree/bb6b06064ea001cb42f407ed6f9264abda452e88">2.1.4</a>　Spatial</td><td>0.25</td><td>0.16–0.39</td><td>0.76</td><td>2.06</td></tr>
-<tr><td class="studio"><a href="https://github.com/DiamondBond/q2-pod/tree/3337ee95bad1cdd0154d9e567ac066df1cc24d82">2.1.7</a>　Studio</td><td>0.22</td><td>0.16–0.31</td><td>0.60</td><td>1.67</td></tr>
-<tr><td class="spatial"><a href="https://github.com/DiamondBond/q2-pod/tree/3337ee95bad1cdd0154d9e567ac066df1cc24d82">2.1.7</a>　Spatial</td><td>0.35</td><td>0.27–0.47</td><td>0.69</td><td>1.62</td></tr>
+<tr><td><a href="https://github.com/DiamondBond/q2-pod/tree/bb6b06064ea001cb42f407ed6f9264abda452e88">2.1.4</a>　Studio</td><td>0.18</td><td>0.12–0.26</td><td>0.49</td><td>2.35</td></tr>
+<tr><td><a href="https://github.com/DiamondBond/q2-pod/tree/bb6b06064ea001cb42f407ed6f9264abda452e88">2.1.4</a>　Spatial</td><td>0.25</td><td>0.16–0.39</td><td>0.76</td><td>2.06</td></tr>
+<tr><td><a href="https://github.com/DiamondBond/q2-pod/tree/3337ee95bad1cdd0154d9e567ac066df1cc24d82">2.1.7</a>　Studio</td><td>0.22</td><td>0.16–0.31</td><td>0.60</td><td>1.67</td></tr>
+<tr><td><a href="https://github.com/DiamondBond/q2-pod/tree/3337ee95bad1cdd0154d9e567ac066df1cc24d82">2.1.7</a>　Spatial</td><td>0.35</td><td>0.27–0.47</td><td>0.69</td><td>1.62</td></tr>
 </tbody></table></div>
 <p class="small">All values are in dB. The first three numeric columns show the RMS change from bypass across 40 excerpts. The last shows the 95th percentile of the absolute level difference between ears. We used the full response to a centered pulse at 1 Hz intervals from 500 Hz to 4 kHz.</p>
 <footer><span>31 December 2026　 /　 Diamond Sound Engine</span><span>2　 /　 17</span></footer>
@@ -290,7 +288,7 @@ code{white-space:nowrap;font-size:.92em}
 <figure>
 <div class="heading"><h3>Impulse response <small id="impulseLabel">Studio · Left input</small></h3><div class="key"><span><i></i>Left ear</span><span class="alt"><i></i>Right ear</span></div></div>
 <div class="selector response">
-<div class="toggles" id="pulsePreset" role="group" aria-label="Preset for the impulse response"><button class="studio" type="button">Studio</button><button class="spatial" type="button">Spatial</button></div>
+<div class="toggles" id="pulsePreset" role="group" aria-label="Preset for the impulse response"><button type="button">Studio</button><button type="button">Spatial</button></div>
 <div class="toggles" id="pulseInput" role="group" aria-label="Pulse position"><button type="button">Left input</button><button type="button">Center</button></div>
 </div>
 <div class="plot" id="impulse" tabindex="0" aria-label="Amplitude at both ears relative to the input pulse. Use arrow keys to inspect individual samples."></div>
@@ -309,8 +307,8 @@ code{white-space:nowrap;font-size:.92em}
 <div class="tablewrap"><table aria-label="Absolute phase difference between channels for a centered pulse, measured at 1 Hz intervals from 500 Hz to 4 kHz">
 <thead><tr><th>Preset</th><th>At 95% of frequencies</th><th>Largest difference</th></tr></thead>
 <tbody>
-<tr><td class="studio">Studio</td><td>≤ 14.7°</td><td>17.4° at 1,405 Hz</td></tr>
-<tr><td class="spatial">Spatial</td><td>≤ 11.3°</td><td>16.4° at 2,480 Hz</td></tr>
+<tr><td>Studio</td><td>≤ 14.7°</td><td>17.4° at 1,405 Hz</td></tr>
+<tr><td>Spatial</td><td>≤ 11.3°</td><td>16.4° at 2,480 Hz</td></tr>
 </tbody></table></div>
 <p class="small">We measured the full response at 1 Hz intervals. The <a href="#front">early reflection test</a> uses −1 to 80 ms relative to the peak at 100% width. The <a href="../downloads/studio-and-spatial.zip" download>data</a> cover 20 Hz to 20 kHz for both input positions.</p>
 <footer><span>31 December 2026　 /　 Diamond Sound Engine</span><span>3　 /　 17</span></footer>
@@ -345,7 +343,7 @@ code{white-space:nowrap;font-size:.92em}
 <h3>Sustained notes</h3>
 <p>We measured energy from 20 Hz to 20 kHz. We divided the energy outside the input frequencies by the energy at those frequencies. The <a href="#tones">result</a> includes numerical error. A lower value means less extra energy.</p>
 <table class="tones" aria-label="Residual energy relative to input frequencies, in decibels">
-<thead><tr><th>Input pair</th><th class="studio">Studio</th><th class="spatial">Spatial</th></tr></thead>
+<thead><tr><th>Input pair</th><th>Studio</th><th>Spatial</th></tr></thead>
 <tbody>
 <tr><td>80 + 83 Hz</td><td>−99.2</td><td>−99.3</td></tr>
 <tr><td>162 + 168 Hz × 4</td><td>−116.6</td><td>−116.9</td></tr>
@@ -382,7 +380,7 @@ code{white-space:nowrap;font-size:.92em}
 <h3>Attack energy and temporal spread</h3>
 <p>The first 5 ms contained an average of 97.99% of the output energy in Studio and 97.22% in Spatial. Spatial increased the temporal spread by 1.34 ms on average.</p>
 <div class="tablewrap"><table aria-label="Average response to 32 paired bursts and 32 tone starts. Differences are Spatial minus Studio with 95% bootstrap intervals.">
-<thead><tr><th>Measurement</th><th class="studio">Studio</th><th class="spatial">Spatial</th><th>Change</th><th>95% interval</th></tr></thead>
+<thead><tr><th>Measurement</th><th>Studio</th><th>Spatial</th><th>Change</th><th>95% interval</th></tr></thead>
 <tbody>
 <tr><td>First 5 ms</td><td>97.99%</td><td>97.22%</td><td>−0.77</td><td>−0.86 to −0.69</td></tr>
 <tr><td>Spread (ms)</td><td>3.02</td><td>4.36</td><td>+1.34</td><td>+1.27 to +1.40</td></tr>
@@ -461,7 +459,7 @@ code{white-space:nowrap;font-size:.92em}
 <h3>Recording type and input processing</h3>
 <p>We also took six passages each from <a href="https://commons.wikimedia.org/wiki/File:Victorbeethoven5finale.ogg">Beethoven’s Fifth Symphony</a> recorded in 1917, <a href="https://freesound.org/people/nervousneal/sounds/457295/">applause after a concert</a> and a <a href="https://freesound.org/people/Ambisonic-Studio/sounds/688784/">binaural forest recording</a>. We repeated all 18 passages in mono, with the mono signal sent to one side, and with heavy compression on the original channels.</p>
 <div class="tablewrap"><table aria-label="Mean tonal change in dB by type of recording, matched difference between presets and 95% interval">
-<thead><tr><th>Input</th><th>Cuts</th><th class="studio">Studio</th><th class="spatial">Spatial</th><th>Change</th><th>95% interval</th></tr></thead>
+<thead><tr><th>Input</th><th>Cuts</th><th>Studio</th><th>Spatial</th><th>Change</th><th>95% interval</th></tr></thead>
 <tbody><tr><td>Classical</td><td>6</td><td>0.41</td><td>0.57</td><td>+0.16</td><td>+0.12 to +0.22</td></tr>
 <tr><td>Live</td><td>6</td><td>0.16</td><td>0.32</td><td>+0.16</td><td>+0.16 to +0.17</td></tr>
 <tr><td>Binaural</td><td>6</td><td>0.20</td><td>0.28</td><td>+0.08</td><td>+0.05 to +0.12</td></tr>
@@ -508,8 +506,8 @@ code{white-space:nowrap;font-size:.92em}
 <div class="tablewrap"><table aria-label="Centered input, 95th percentiles of absolute deviations over 500 Hz to 4 kHz">
 <thead><tr><th>Centered pulse</th><th>Direct only<br>level vs 1 kHz</th><th>Direct + early<br>ear level gap</th><th>Direct + early<br>ear phase gap</th></tr></thead>
 <tbody>
-<tr><td class="studio">Studio</td><td>0.52 dB</td><td>1.67 dB</td><td>14.5°</td></tr>
-<tr><td class="spatial">Spatial</td><td>0.73 dB</td><td>1.56 dB</td><td>11.1°</td></tr>
+<tr><td>Studio</td><td>0.52 dB</td><td>1.67 dB</td><td>14.5°</td></tr>
+<tr><td>Spatial</td><td>0.73 dB</td><td>1.56 dB</td><td>11.1°</td></tr>
 </tbody></table></div>
 <p class="small">We measured absolute differences at 1 Hz intervals from 500 Hz to 4 kHz. The table shows the 95th percentiles. The first measurement uses the direct filter alone. The other two use the output from −1 to 80 ms relative to the peak at 100% width. <a href="#response">Figure 4</a> includes the full tail and preset settings.</p>
 <h3 id="coherence">Interchannel correlation of reflections</h3>
@@ -535,8 +533,8 @@ code{white-space:nowrap;font-size:.92em}
 <p>With only the left speaker playing, both presets gave a larger level difference than either measured room. The delay at the far ear fell between the measured delays. With both speakers playing the same pulse, each preset returned less energy in the reflections.</p>
 <div class="tablewrap"><table aria-label="Level and delay for the left speaker, then early and late reflections relative to the direct sound for a centered input">
 <thead><tr><th>Response</th><th>Left input<br>level difference</th><th>Far ear<br>delay</th><th>Center<br>2.5–80 ms</th><th>Center<br>80–250 ms</th></tr></thead>
-<tbody><tr><td class="studio">Studio</td><td>19.09 dB</td><td>250 µs</td><td>−18.01 dB</td><td>−42.29 dB</td></tr>
-<tr><td class="spatial">Spatial</td><td>19.00 dB</td><td>250 µs</td><td>−16.75 dB</td><td>−35.26 dB</td></tr>
+<tbody><tr><td>Studio</td><td>19.09 dB</td><td>250 µs</td><td>−18.01 dB</td><td>−42.29 dB</td></tr>
+<tr><td>Spatial</td><td>19.00 dB</td><td>250 µs</td><td>−16.75 dB</td><td>−35.26 dB</td></tr>
 <tr><td>Surrey</td><td>6.70 dB</td><td>125 µs</td><td>−4.37 dB</td><td>−27.47 dB</td></tr>
 <tr><td>BBC</td><td>9.80 dB</td><td>396 µs</td><td>−5.89 dB</td><td>−31.24 dB</td></tr></tbody></table></div>
 <p class="small">The level difference compares direct energy at the near and far ears. The two center columns use the <a href="#versions">time windows on page 2</a>. Both presets use the settings in Figure 1. We retained each room’s measured level and timing differences. DSE uses the Surrey measurements in its filter design. The BBC pair provides an independent comparison.</p>
@@ -596,7 +594,7 @@ code{white-space:nowrap;font-size:.92em}
 <h2>Latency and CPU usage</h2>
 <p>We sent a centered pulse through each preset at all eight sample rates. The main peak reached both ears at the same frame in both presets. The delay includes the room filters and limiter. It excludes the player’s audio buffers and converter.</p>
 <div class="tablewrap"><table aria-label="Delay to the main peak and output true peak for ten simultaneous tones, per sample rate">
-<thead><tr><th>Input rate</th><th>Frames</th><th>Delay</th><th class="studio">Studio<br>peak</th><th class="spatial">Spatial<br>peak</th></tr></thead>
+<thead><tr><th>Input rate</th><th>Frames</th><th>Delay</th><th>Studio<br>peak</th><th>Spatial<br>peak</th></tr></thead>
 <tbody><tr><td>44.1 kHz</td><td>1,427</td><td>32.36 ms</td><td>−8.88</td><td>−9.00</td></tr>
 <tr><td>48 kHz</td><td>1,428</td><td>29.75 ms</td><td>−9.17</td><td>−9.29</td></tr>
 <tr><td>88.2 kHz</td><td>2,918</td><td>33.08 ms</td><td>−9.05</td><td>−9.17</td></tr>
@@ -622,7 +620,7 @@ code{white-space:nowrap;font-size:.92em}
 <h2>Distortion and artifacts</h2>
 <p>We sent a 997 Hz tone to both channels for two seconds and measured the last second. The table shows the largest values across all eight rates, in decibels relative to the output tone (dBc).</p>
 <table class="tones" aria-label="Largest harmonic distortion, total residual and folded harmonics across sample rates, relative to the test tone in dBc">
-<thead><tr><th>Measurement</th><th class="studio">Studio</th><th class="spatial">Spatial</th></tr></thead>
+<thead><tr><th>Measurement</th><th>Studio</th><th>Spatial</th></tr></thead>
 <tbody><tr><td>Harmonics 2–10</td><td>−161.8</td><td>−164.2</td></tr>
 <tr><td>Total residual</td><td>−130.3</td><td>−128.9</td></tr>
 <tr><td>Folded second harmonic</td><td>−183.4</td><td>−181.1</td></tr>
@@ -689,11 +687,11 @@ for(const element of all('.selector:not(#comparison):not(.response)')){
 for(const k of all('.rooms'))k.innerHTML='<span><i></i>Studio</span><span class="alt"><i></i>Spatial</span>';
 const svgText=(x,y,txt,align='middle',weight=400)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" font-weight="'+weight+'">'+txt+'</text>';
 function traceLine(points,color,dashed,narrow,fine=false){
- return '<polyline points="'+points+'" fill="none" stroke="'+color+'" stroke-width="'+(fine?1.55:narrow?2.2:2.8)+'" stroke-dasharray="'+(dashed?'7 6':'none')+'" stroke-linecap="round" stroke-linejoin="round"/>';
+ return '<polyline points="'+points+'" fill="none" stroke="'+color+'" stroke-width="'+(fine?1.3:narrow?1.9:2.45)+'" stroke-dasharray="'+(dashed?'7 5':'none')+'" stroke-linecap="round" stroke-linejoin="round"/>';
 }
 function markers(x,traces,i,Y,r){
  // Draw the ring behind the dot so both readings survive an exact overlap.
- return traces.map(([,values,color],j)=>'<circle cx="'+x+'" cy="'+Y(values[i])+'" r="'+(j?r*1.3:r)+'" fill="'+(j?'white':color)+'" stroke="'+(j?color:'white')+'" stroke-width="'+(j?1.8:1)+'"/>').reverse().join('');
+ return traces.map(([,values,color],j)=>'<circle cx="'+x+'" cy="'+Y(values[i])+'" r="'+(j?r*1.25:r)+'" fill="'+(j?'white':color)+'" stroke="'+(j?color:'white')+'" stroke-width="'+(j?1.5:1)+'"/>').reverse().join('');
 }
 function chart(target,v){
  const id=target==='music115'?'music':target;
@@ -710,12 +708,12 @@ function chart(target,v){
  const axis=corr?hz:time?(narrow?[0,100,200,300,400,500]:[0,50,100,150,200,250,300,350,400,450,500]):xt;
  for(const a of axis){
   const x=X(sh||corr||time?a:hz[a]),label=sh||corr?(a>=1000?(a/1000)+'k':a):time?a:labels[a];
-  html+=line(x,top,x,end,'#e6e7ea')+svgText(x,end+(narrow?20:23),label,'middle',[18,26].includes(a)?800:400)
+  html+=line(x,top,x,end,'#e3e7ed')+svgText(x,end+(narrow?20:23),label,'middle',[18,26].includes(a)?800:400)
  }
- for(const t of ticks)html+=line(left,Y(t),right,Y(t),t===0?'#8c8d90':'#d4d5d8','',t===0?1.3:.88)+svgText(left-7,Y(t)+4,corr?t.toFixed(2):t?(t>0?'+':'')+String(t).replace('-','−'):'0 dB','end');
+ for(const t of ticks)html+=line(left,Y(t),right,Y(t),t===0?'#7d8fa9':'#ccd6e3','',t===0?1.3:.88)+svgText(left-7,Y(t)+4,corr?t.toFixed(2):t?(t>0?'+':'')+String(t).replace('-','−'):'0 dB','end');
  const coord=(arr)=>arr.map((a,i)=>X(hz[i]).toFixed(2)+','+Y(a).toFixed(2)).slice(first);
  const traces=sh?[['Measured',v.response,A]]:[['Studio',v.Studio[id],A],['Spatial',v.Spatial[id],B]];
- if(id==='music')for(const [n,,color] of traces)html+='<polygon points="'+coord(v[n].lo).concat(coord(v[n].hi).reverse()).join(' ')+'" fill="'+color+'" opacity=".12"/>';
+ if(id==='music')for(const [n,,color] of traces)html+='<polygon points="'+coord(v[n].lo).concat(coord(v[n].hi).reverse()).join(' ')+'" fill="'+color+'" opacity=".105"/>';
  if(sh&&mode!=='Off'){
   const nodes=DATA.contour.slice(0,mode==='Presence only'?10:21);
   const pt=i=>nodes[i],x=i=>X(pt(i)[0]),y=i=>Y(pt(i)[1]);
@@ -723,11 +721,11 @@ function chart(target,v){
    html+=svgText(x(i),y(i)-(narrow?9:10),db(pt(i)[1],3),'middle',700)
   }
   for(const i of (narrow?[7]:[3,5,7]))html+=svgText(x(i),y(i)+(narrow?14:19),db(pt(i)[1],3),'middle',700);
-  if(mode==='Presence only')html+=line(x(9),top,x(9),end,'#a1a2a5','3 3')+svgText(x(9)+5,top+12,'7.075 kHz','start',700);
+  if(mode==='Presence only')html+=line(x(9),top,x(9),end,'#98a4b1','3 3')+svgText(x(9)+5,top+12,'7.075 kHz','start',700);
  }
  for(const [j,[,vals,c]] of traces.entries())html+=traceLine(coord(vals).join(' '),c,j,narrow);
- if(corr)for(const [i,f] of hz.entries())html+=markers(X(f),traces,i,Y,narrow?2.3:3.3);
- if(sh&&mode!=='Off')for(const [f,g] of DATA.contour)if(mode==='Full range'||f<=7075)html+='<circle cx="'+X(f)+'" cy="'+Y(g)+'" r="3" fill="white" stroke="'+B+'" stroke-width="1.8"/>';
+ if(corr)for(const [i,f] of hz.entries())html+=markers(X(f),traces,i,Y,narrow?2.2:3);
+ if(sh&&mode!=='Off')for(const [f,g] of DATA.contour)if(mode==='Full range'||f<=7075)html+='<circle cx="'+X(f)+'" cy="'+Y(g)+'" r="2.8" fill="white" stroke="'+B+'" stroke-width="1.7"/>';
  interactive(el,html,W,top,end,line,hz,X,Y,traces,sh?DATA.f.indexOf(DATA.contour[6][0]):corr?3:time?0:Math.max(first,18),first,sh,
   i=>time?(hz[i]-5)+'–'+(hz[i]+5)+' ms':sh||corr?Math.round(hz[i]).toLocaleString('en-US')+' Hz':labels[i].endsWith('k')?labels[i].slice(0,-1)+' kHz':labels[i]+' Hz',a=>(corr?a.toFixed(3):db(a,sh||time||id==='side'?3:2)+' dB'));
 }
@@ -737,7 +735,7 @@ function interactive(el,html,W,top,end,line,hz,X,Y,traces,active,first,sh,at,for
  const svg=el.querySelector('svg'),guide=el.querySelector('.cursor'),tip=el.querySelector('.tooltip');
  function hover(i){
   active=i;const xx=X(hz[i]),px=xx/W*el.clientWidth;
-  guide.innerHTML=line(xx,top,xx,end,'#545558','3 3')+markers(xx,traces,i,Y,4.2);
+  guide.innerHTML=line(xx,top,xx,end,'#455774','3 3')+markers(xx,traces,i,Y,4);
   tip.innerHTML='<b>'+at(i)+'</b>'+traces.map(([n,a,c],j)=>'<div style="color:'+c+'">'+n+'<b>'+format(a[i],j,i)+'</b></div>').join('');
   tip.hidden=false;tip.style.left=Math.max(0,Math.min(el.clientWidth-tip.offsetWidth,xx>W*.56?px-tip.offsetWidth-8:px+8))+'px'
  }
@@ -775,10 +773,10 @@ function plotResponse(id,options){
  let html='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+el.getAttribute('aria-label')+'" style="font-size:'+fs+'px">';
  html+=svgText(right,10,unit,'end',700);
  for(const x of narrow&&options.mobile?options.mobile:xt){
-  html+=line(X(x),top,X(x),end,'#e6e7ea')+svgText(X(x),end+(narrow?20:23),tick(x));
+  html+=line(X(x),top,X(x),end,'#e3e7ed')+svgText(X(x),end+(narrow?20:23),tick(x));
  }
- for(const y of yt)html+=line(left,Y(y),right,Y(y),y===0?'#8c8d90':'#d4d5d8','',y===0?1.3:.88)+svgText(left-7,Y(y)+4,level(y),'end');
- if(options.paired)xs.forEach((x,i)=>{html+=line(X(x),Y(values[0][i]),X(x),Y(values[1][i]),'#bcbdc0','',1.4)});
+ for(const y of yt)html+=line(left,Y(y),right,Y(y),y===0?'#7d8fa9':'#ccd6e3','',y===0?1.3:.88)+svgText(left-7,Y(y)+4,level(y),'end');
+ if(options.paired)xs.forEach((x,i)=>{html+=line(X(x),Y(values[0][i]),X(x),Y(values[1][i]),'#b1bfd1','',1.4)});
  for(const [j,[,v,c]] of traces.entries()){
   const points=v.map((y,i)=>X(xs[i]).toFixed(2)+','+Y(y).toFixed(2)).join(' ');
   if(!options.paired)html+=traceLine(points,c,j,narrow,options.fine);
@@ -787,7 +785,7 @@ function plotResponse(id,options){
    html+=line(b,q,b,p,c,'',1.35)+line(b-2.5,q,b+2.5,q,c)+line(b-2.5,p,b+2.5,p,c);
   }
  }
- if(options.dots||options.paired)for(const [i,x] of xs.entries())html+=markers(X(x),traces,i,Y,narrow?2.3:3.3);
+ if(options.dots||options.paired)for(const [i,x] of xs.entries())html+=markers(X(x),traces,i,Y,narrow?2.2:3);
  interactive(el,html,W,top,end,line,xs,X,Y,traces,options.start||0,0,false,at,format);
 }
 function responses(){

@@ -96,8 +96,8 @@ def chart():
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 334" role="img" aria-labelledby="title desc">',
         '<title id="title">Centred impulse at 48 kHz</title><desc id="desc">Spatial and Studio have the same direct arrival at 29.75 ms. Spatial has a stronger, longer reflection.</desc>',
         '<style>',
-        ':root{--paper:#f8fafb;--ink:#505a68;--grid:#d9dfe4;--studio:#006c72;--spatial:#603cb5}',
-        '@media screen and (prefers-color-scheme:dark){:root{--paper:#101113;--ink:#d9dadc;--grid:#383a3e;--studio:#54d5ca;--spatial:#b79aff}}',
+        ':root{--paper:#f6f8fb;--ink:#536071;--grid:#d2dbe6;--studio:#1757ac;--spatial:#596b82}',
+        '@media screen and (prefers-color-scheme:dark){:root{--paper:#101216;--ink:#d3d9e0;--grid:#353941;--studio:#8baee1;--spatial:#d3d9e0}}',
         '</style>',
         '<rect width="880" height="334" rx="12" fill="var(--paper)"/>',
         '<g fill="var(--ink)" font-family="system-ui,sans-serif" font-size="16"><text x="27" y="35" font-weight="600">Left peak · dBFS</text>',
@@ -115,13 +115,13 @@ def chart():
     svg.append('<text x="462" y="318" text-anchor="middle">Time from input · ms</text>')
     for mode, offset in [("studio", 555), ("spatial", 700)]:
         colour = f"var(--{mode})"
-        dash = ' stroke-dasharray="7 6"' if mode == "spatial" else ""
+        dash = ' stroke-dasharray="7 5"' if mode == "spatial" else ""
         path = " ".join(
             f"{82+i*.95:.2f},{64-40*math.log10(max(1e-5,v)):.2f}"
             for i, v in enumerate(data(mode))
         )
         svg.append(
-            f'<path d="M{offset} 30h29" stroke="{colour}" stroke-width="3"{dash}/><text x="{offset+39}" y="35" fill="{colour}" font-weight="600">{mode.title()}</text><polyline points="{path}" fill="none" stroke="{colour}" stroke-width="2" stroke-linejoin="round"{dash}/>'
+            f'<path d="M{offset} 30h29" stroke="{colour}" stroke-width="2.5"{dash}/><text x="{offset+39}" y="35" fill="{colour}" font-weight="600">{mode.title()}</text><polyline points="{path}" fill="none" stroke="{colour}" stroke-width="1.7" stroke-linejoin="round"{dash}/>'
         )
     svg.append("</g></svg>")
     (DOCS / "assets/impulse.svg").write_text("\n".join(svg) + "\n")
