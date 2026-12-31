@@ -1,8 +1,19 @@
 #!/usr/bin/env python3
-"""Reproducible source and standalone conformance archives."""
+"""Reproducible source, conformance and optional binary release archives."""
 
 from pathlib import Path
+import argparse
 import gzip, hashlib, tarfile, re, json
+import platform
+import shutil
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument(
+    "--release",
+    action="store_true",
+    help="Stage tested release assets in build/release",
+)
+args = parser.parse_args()
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "docs/downloads"
@@ -12,12 +23,12 @@ version = re.search(
 )[1]
 
 
-def pack(name, names):
+def pack(name, names, out=OUT):
     paths = []
     for part in names:
         entry = ROOT / part
         paths.extend(entry.rglob("*") if entry.is_dir() else [entry])
-    dest = OUT / (name + ".tar.gz")
+    dest = out / (name + ".tar.gz")
     with dest.open("wb") as fd, gzip.GzipFile(
         fileobj=fd, filename="", mode="wb", mtime=0
     ) as gz, tarfile.open(fileobj=gz, mode="w|") as tar:
@@ -35,7 +46,7 @@ def pack(name, names):
             info = tar.gettarinfo(str(path), name + "/" + relative)
             info.uid = info.gid = info.mtime = 0
             info.uname = info.gname = ""
-            info.mode = 0o644
+            info.mode = 0o755 if relative == "build/render" else 0o644
             with path.open("rb") as data:
                 tar.addfile(info, data)
     return hashlib.sha256(dest.read_bytes()).hexdigest() + "  " + dest.name + "\n"
@@ -62,6 +73,7 @@ source_files = [
 ]
 release = dict(
     version=version,
+    tag="v" + version,
     upstream=suite_data["origin"],
     suite=suite_data["suite"],
     specification="0.1 draft",
@@ -85,6 +97,25 @@ release = dict(
     spec_pdf=digest(ROOT / "docs/spec/dse-0.1.pdf"),
     suite_sha256=digest(ROOT / "conformance/host-1/manifest.json"),
 )
+if args.release:
+    if (platform.system(), platform.machine()) != ("Linux", "x86_64"):
+        raise SystemExit("Build the Linux x86-64 package on Linux x86-64")
+    for kind, artifact in [
+        ("native", "adapter"),
+        ("clang-native", "clang/adapter"),
+        ("wasm", "dse.wasm"),
+        ("scalar", "scalar.wasm"),
+    ]:
+        report = reports[kind]
+        if (
+            not report["implementation"].startswith(f"libdse {version} ")
+            or report["suite_sha256"] != release["suite_sha256"]
+            or report["artifact_sha256"] != digest(ROOT / "build" / artifact)
+            or [c["id"] for c in report["cases"]]
+            != [c["id"] for c in suite_data["cases"]]
+            or any(c["result"] != "exact" for c in report["cases"])
+        ):
+            raise SystemExit(f"Missing or mismatched release results for {kind}")
 (ROOT / "docs/release.json").write_text(json.dumps(release, indent=2) + "\n")
 
 full = pack(
@@ -100,6 +131,7 @@ full = pack(
         "tools",
         "Makefile",
         "README.md",
+        "BINARY.md",
         "LICENSE",
         "CONTRIBUTING.md",
         "SECURITY.md",
@@ -113,3 +145,34 @@ checksums = full + suite
 if study.is_file():
     checksums += f"{digest(study)}  {study.name}\n"
 (OUT / "SHA256SUMS").write_text(checksums)
+
+if args.release:
+    stage = ROOT / "build/release"
+    stage.mkdir(exist_ok=True)
+    name = "libdse-" + version
+    common = ["assets/rooms", "LICENSE", "BINARY.md", "docs/release.json"]
+    sums = pack(
+        name + "-linux-x86_64",
+        common + ["include/dse.h", "build/libdse.a", "build/render", "examples"],
+        stage,
+    )
+    sums += pack(
+        name + "-wasm",
+        common
+        + [
+            "wasm/dse.mjs",
+            "build/dse.wasm",
+            "build/scalar.wasm",
+            "assets/musl-COPYRIGHT.txt",
+        ],
+        stage,
+    )
+    for src in [
+        OUT / (name + ".tar.gz"),
+        OUT / "host-1.tar.gz",
+        ROOT / "docs/release.json",
+        ROOT / "docs/spec/dse-0.1.pdf",
+    ]:
+        shutil.copyfile(src, stage / src.name)
+        sums += f"{digest(src)}  {src.name}\n"
+    (stage / "SHA256SUMS").write_text(sums)

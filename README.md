@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://diamondbond.github.io/dse/"><img src="assets/badges/try-dse.svg" alt="Try DSE" height="26"></a>
-  <a href="https://diamondbond.github.io/libdse/#downloads"><img src="assets/badges/release.svg" alt="Release" height="26"></a>
+  <a href="https://github.com/DiamondBond/libdse/releases/latest"><img src="assets/badges/release.svg" alt="Release" height="26"></a>
   <a href="https://diamondbond.github.io/libdse/api/"><img src="assets/badges/api.svg" alt="API" height="26"></a>
   <a href="https://diamondbond.github.io/libdse/spec/"><img src="assets/badges/specification.svg" alt="Specification" height="26"></a>
   <a href="https://diamondbond.github.io/libdse/publications/"><img src="assets/badges/publications.svg" alt="Publications" height="26"></a>
@@ -12,6 +12,8 @@
 </p>
 
 **Measured response at 48 kHz.** A centred pulse arrives at frame 1,428 in both rooms. The lines show peak left-channel amplitude in 0.25 ms windows. Data come from the frozen Q2 Pod host renders, with width, contrast and dynamics disabled.
+
+[libdse 1.0.0](https://github.com/DiamondBond/libdse/releases/tag/v1.0.0) includes the C source, a Linux x86-64 static library and renderer, and WebAssembly modules with the JavaScript binding. Both binary packages include the room responses.
 
 ## Render your first stream
 
@@ -40,7 +42,7 @@ The [player](https://github.com/DiamondBond/dse) pins the tested SIMD module. Th
 
 ## Check your build
 
-Run `python3 conformance/run.py --profile spatial` or `--profile studio` after building the adapter. Read the [test protocol](https://diamondbond.github.io/libdse/conformance/) and [benchmark methods](https://diamondbond.github.io/libdse/benchmarks/). This development snapshot tests Q2 Pod host output. Device qualification remains open.
+Run `python3 conformance/run.py --profile spatial` or `--profile studio` after building the adapter. Read the [test protocol](https://diamondbond.github.io/libdse/conformance/) and [benchmark methods](https://diamondbond.github.io/libdse/benchmarks/). The suite checks digital output against frozen Q2 Pod host renders. Hardware testing was completed separately.
 
 ## Help
 

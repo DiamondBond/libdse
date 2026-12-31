@@ -13,3 +13,18 @@ The control layer in `src/dse.c` owns state, event order and stream lifetime. Th
 ## Documents and archives
 
 The specification source is `docs/spec/source.md`. Run `make site` with Python Markdown installed. Run `make pdf` with Chromium, ChromeDriver, Poppler, qpdf and the Lato fonts. Inspect the tables and bookmarks. Build the source and conformance archives with `make package`. A sound change needs a new reference version, measurement notes and a separate suite. Keep host-1 intact.
+
+## Prepare release assets
+
+On Linux x86-64, run the following from a clean checkout of the release tag.
+These commands use the published PDF, benchmark measurements and conformance
+reports. Use the toolchain in `docs/release.json` to reproduce the tested bytes.
+
+```sh
+make check profiles check-wasm check-scalar
+make CC=clang BUILD=build/clang CFLAGS="-O2 -fno-vectorize -fno-slp-vectorize" check
+python3 tools/package.py --release
+(cd build/release && sha256sum -c SHA256SUMS)
+```
+
+The binary packages include the room files, licences and [usage notes](BINARY.md).

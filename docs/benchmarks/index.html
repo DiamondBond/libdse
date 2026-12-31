@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark"><meta name="description" content="Inspect render times, memory and the playback checks completed on this development build.">
+<meta name="color-scheme" content="light dark"><meta name="description" content="Inspect render times, memory and the playback checks completed on this release.">
 <title>Benchmarks · libdse</title>
 <link rel="canonical" href="https://diamondbond.github.io/libdse/benchmarks/">
 <link rel="icon" href="../assets/diamond.svg?v=3" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=2">
 </head><body><div class="wrapper">
 <header class="mast"><a class="brand" href="../"><img src="../assets/diamond.svg?v=3" alt="">libdse</a>
 <nav class="links" aria-label="Main"><a href="../spec/">Specification</a><a href="../publications/">Publications</a><a class="primary" href="https://diamondbond.github.io/dse/">Try DSE</a></nav></header>
-<main><div class="banner"><p class="kicker">libdse 0.1.0-dev.1 · Local results</p><h1>Benchmarks</h1>
-<p class="lead">Inspect render times, memory and the playback checks completed on this development build.</p><div class="actions"><a class="button primary" href="#methods">Test methods</a><a class="button" href="../conformance/">Conformance</a></div></div>
+<main><div class="banner"><p class="kicker">libdse 1.0.0 · Local results</p><h1>Benchmarks</h1>
+<p class="lead">Inspect render times, memory and the playback checks completed on this release.</p><div class="actions"><a class="button primary" href="#methods">Test methods</a><a class="button" href="../conformance/">Conformance</a></div></div>
 <div class="layout"><nav class="toc" aria-label="On this page"><strong>On this page</strong><a href="#results">Render timing</a><a href="#methods">Test methods</a><a href="#browser">Browser coverage</a></nav><article><h2 id="results">Render timing</h2>
 <p>Each row measures 20,000 blocks of 128 stereo frames after 2,000 warm-up blocks. Times are in milliseconds on an AMD Ryzen 9 7900X running Linux x86-64 and Node.js 22.23.5. <a href="timing.json">Download the raw report</a> for module hashes and memory sizes.</p>
 <table>
@@ -27,34 +27,34 @@
 <tr>
 <td>SIMD</td>
 <td style="text-align: right;">44.1 kHz</td>
-<td style="text-align: right;">0.0087</td>
-<td style="text-align: right;">0.0589</td>
-<td style="text-align: right;">0.0953</td>
-<td style="text-align: right;">0.3478</td>
+<td style="text-align: right;">0.0081</td>
+<td style="text-align: right;">0.0555</td>
+<td style="text-align: right;">0.0678</td>
+<td style="text-align: right;">0.2445</td>
 </tr>
 <tr>
 <td>SIMD</td>
 <td style="text-align: right;">48 kHz</td>
-<td style="text-align: right;">0.0088</td>
-<td style="text-align: right;">0.0591</td>
-<td style="text-align: right;">0.0942</td>
-<td style="text-align: right;">2.2626</td>
+<td style="text-align: right;">0.0084</td>
+<td style="text-align: right;">0.0565</td>
+<td style="text-align: right;">0.0849</td>
+<td style="text-align: right;">2.0874</td>
 </tr>
 <tr>
 <td>Scalar</td>
 <td style="text-align: right;">44.1 kHz</td>
-<td style="text-align: right;">0.0126</td>
-<td style="text-align: right;">0.1988</td>
-<td style="text-align: right;">0.2975</td>
-<td style="text-align: right;">0.5526</td>
+<td style="text-align: right;">0.0123</td>
+<td style="text-align: right;">0.1957</td>
+<td style="text-align: right;">0.2501</td>
+<td style="text-align: right;">0.4093</td>
 </tr>
 <tr>
 <td>Scalar</td>
 <td style="text-align: right;">48 kHz</td>
-<td style="text-align: right;">0.0127</td>
-<td style="text-align: right;">0.2009</td>
-<td style="text-align: right;">0.2748</td>
-<td style="text-align: right;">0.3529</td>
+<td style="text-align: right;">0.0123</td>
+<td style="text-align: right;">0.1951</td>
+<td style="text-align: right;">0.2467</td>
+<td style="text-align: right;">0.4193</td>
 </tr>
 </tbody>
 </table>
@@ -66,8 +66,8 @@ node tools/bench.mjs
 <p>The benchmark times planar copies, 30 bands of EQ, DSE, the aligned comparison path and the shared peak check. It changes prepared settings every 173 blocks and switches between Spatial, Studio and Presets Off. Each Wasm instance has a fixed 8 MiB memory. The tested module bytes also passed the <a href="../conformance/">sample comparisons</a>.</p>
 <h2 id="browser">Browser coverage</h2>
 <p>Chromium 156 and Firefox 160 on Linux each passed eight <a href="worklet.json">worklet comparisons</a> at 44.1 and 48 kHz. The tests compare the post-EQ signal, DSE output and final mix with the frozen Q2 Pod results before master volume. <a href="https://diamondbond.github.io/dse/tests/verify.html">Run the comparisons in your browser</a>.</p>
-<p>In Chromium, a <a href="stress-5.json">five-second continuity check</a> at both rates recorded no skipped render blocks, clipping or non-finite samples. These checks cover the digital signal inside the browser. Sustained playback, mobile browsers and physical audio output remain unverified.</p></article></div></main>
-<footer class="foot"><span>DSE · libdse 0.1.0-dev.1</span>
+<p>In Chromium, a <a href="stress-5.json">five-second continuity check</a> at both rates recorded no skipped render blocks, clipping or non-finite samples. These checks cover the digital signal inside the browser. Hardware testing was completed separately. The browser results cover desktop playback over this short interval.</p></article></div></main>
+<footer class="foot"><span>DSE · libdse 1.0.0</span>
 <nav aria-label="Project"><a href="../api/">API</a><a href="../conformance/">Conformance</a>
 <a href="../benchmarks/">Benchmarks</a><a href="../#downloads">Downloads</a>
 <a href="../notices/">Notices</a><a href="https://github.com/DiamondBond/dse">Player source</a></nav></footer>

@@ -174,7 +174,7 @@ if __name__ == "__main__":
         help="Single-rate diagnostic for a named profile",
     )
     parser.add_argument("--artifact", type=Path, default=ROOT / "build/adapter")
-    parser.add_argument("--version", default="libdse 0.1.0-dev.1 native")
+    parser.add_argument("--version", default="libdse 1.0.0 native")
     parser.add_argument("--report", type=Path)
     parser.add_argument("adapter", nargs="*", default=[str(ROOT / "build/adapter")])
     try:

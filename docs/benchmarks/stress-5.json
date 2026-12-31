@@ -1,6 +1,6 @@
 {
   "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
-  "engine": "43a54747dc28a61f270ad31c1ab7a52d2c2773fd02fa348f790a884a50640a5b",
+  "engine": "2fa69f3b6d3496d05502fbe1bcefd94cd09ab4d294c5fef6fd48b9a1a0618089",
   "ok": true,
   "results": [
     {
@@ -18,7 +18,7 @@
       "rate": 44100,
       "renderer": 220544,
       "type": "trace",
-      "wallSeconds": 4.9588999999985095
+      "wallSeconds": 5.006799999997019
     },
     {
       "blocks": 1875,
@@ -35,7 +35,7 @@
       "rate": 48000,
       "renderer": 240000,
       "type": "trace",
-      "wallSeconds": 4.9828999999985095
+      "wallSeconds": 5.00970000000298
     }
   ],
   "seconds": 5,

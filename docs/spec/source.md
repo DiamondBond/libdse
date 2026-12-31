@@ -20,7 +20,7 @@ The suite originates from Q2 Pod 2.1.6 compiled for a host computer. It contains
 
 ### 1.3 Reading the draft
 
-Clauses 2 through 7 specify the behaviour to reproduce. Clause 8 defines the test and reporting rules. Exact output words in the versioned suite resolve implementation details for those cases. Some detector equations and transition details remain specific to the [reference source](../downloads/libdse-0.1.0-dev.1.tar.gz). An adapter may use any language or internal representation.
+Clauses 2 through 7 specify the behaviour to reproduce. Clause 8 defines the test and reporting rules. Exact output words in the versioned suite resolve implementation details for those cases. Some detector equations and transition details remain specific to the [reference source](../downloads/libdse-1.0.0.tar.gz). An adapter may use any language or internal representation.
 
 ## 2 · Profiles and controls {#profiles}
 

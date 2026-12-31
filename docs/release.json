@@ -1,5 +1,6 @@
 {
-  "version": "0.1.0-dev.1",
+  "version": "1.0.0",
+  "tag": "v1.0.0",
   "upstream": "aa97968306dfa5ca2a1fab121d37c92fd1f53f57",
   "suite": "host-1",
   "specification": "0.1 draft",
@@ -18,10 +19,10 @@
     "-fno-strict-aliasing"
   ],
   "binaries": {
-    "native": "563dfb087500e513d825fd98eb614a9cc183505765e4b58f7c39da45e44fc714",
-    "clang-native": "01a8dacb0e6ff146976320ad29b14fc4fc65f124245c21bcd702b71c13c3dc90",
-    "wasm": "43a54747dc28a61f270ad31c1ab7a52d2c2773fd02fa348f790a884a50640a5b",
-    "scalar": "e3321e5151ce353928bb493736ff7461c120a6afe22822d828173c8052f5e7e9"
+    "native": "0dfff858fd5b3968cd650984b4d2e420d2431d458a2ac8ae1d5eb9183341e361",
+    "clang-native": "673c40faa9cd41e72d7b88baf3fbe8b55c4558d4fc477e87a229e83bed378c55",
+    "wasm": "2fa69f3b6d3496d05502fbe1bcefd94cd09ab4d294c5fef6fd48b9a1a0618089",
+    "scalar": "7856dca3cac6e5da8702f1e857ad1272f27ab358ad5efab477035b6a8e6d7eae"
   },
   "rooms": {
     "spatial-48000.wav": "1fbebe519304652dc45b32410f0745605055ce90b058d4f58e976403474863bc",
@@ -35,7 +36,7 @@
     "examples/comparison.h": "dccf25dce6ba159975df001eca974944122de543a4491f8663415bad7a064778",
     "examples/render.c": "00aa65e9d7dc64dcbdfd019590a53f02d7250bf5795f419c486653b885f721ed",
     "examples/rooms.h": "343ac2e3614ae57a4d08926752d68a99ad2a29afde6f29c156b1ed9adf15f2d1",
-    "include/dse.h": "108e9270e80b19e2e192e63cd872a04b1d31e23c7f9fe5cf9c1c2bb75cbd056d",
+    "include/dse.h": "f968a583904cf16460bc6cb9a070ef24b3b06b59aa75c96bc315b6aa4dcc577f",
     "src/assets.c": "58debfca465b41a8685c04b3a60828f27f915d376806b17a7cec06c78506f9aa",
     "src/contrast.inc": "1af367ede432ff0e66f36819d9541bfb112b35e1a43d4a3a6c8dd744db1533f6",
     "src/crossfeed.c": "89be7cd48766215f1b57942507b844e1ff88e9171e8ba10447ac885756ad4e83",
@@ -50,6 +51,6 @@
     "wasm/bridge.c": "30387280d7b2a268e0f128cb61633ea082302901a81d60a4034fc31aa690f2f5",
     "wasm/dse.mjs": "32b17a33839d386009a421f47ead4f107aceeb34196a9a2b0a022bbbeea587ef"
   },
-  "spec_pdf": "b0e5604303a8ac2e29f173a39333b8f52c23eeeba338ea1921524b4b6874caea",
+  "spec_pdf": "1983ac667e4f61c0312e72edf26c536b1674c039abab034bead0b2e7304983bb",
   "suite_sha256": "e87ff9ed48ce8b727116fb8ba51b428c201b087abd266408ccf7cbf526c738bd"
 }

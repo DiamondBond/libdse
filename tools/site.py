@@ -206,7 +206,7 @@ def main():
         (
             "benchmarks",
             "Benchmarks",
-            "Inspect render times, memory and the playback checks completed on this development build.",
+            "Inspect render times, memory and the playback checks completed on this release.",
             f"libdse {VERSION} · Local results",
             [("Test methods", "#methods"), ("Conformance", "../conformance/")],
         ),
@@ -224,7 +224,7 @@ def main():
             "",
             "DSE",
             "Headphone processing and parametric EQ in portable C.",
-            f"libdse {VERSION} · Development build",
+            f"libdse {VERSION} · Stable release",
             [
                 ("Try DSE", PLAYER),
                 ("C API", "api/"),
