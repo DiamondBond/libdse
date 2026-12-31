@@ -48,7 +48,7 @@ def page(section, title, lead, label, actions, body, toc=False):
 <meta name="color-scheme" content="light dark"><meta name="description" content="{lead}">
 <title>{title} · libdse</title>
 <link rel="canonical" href="{here}">
-<link rel="icon" href="{root}assets/diamond.svg?v=3" type="image/svg+xml"><link rel="stylesheet" href="{root}assets/site.css?v=2">
+<link rel="icon" href="{root}assets/diamond.svg?v=3" type="image/svg+xml"><link rel="stylesheet" href="{root}assets/site.css?v=3">
 </head><body><div class="wrapper">
 <header class="mast"><a class="brand" href="{root}"><img src="{root}assets/diamond.svg?v=3" alt="">libdse</a>
 <nav class="links" aria-label="Main">{links}<a class="primary" href="{PLAYER}">Try DSE</a></nav></header>
@@ -64,7 +64,10 @@ def page(section, title, lead, label, actions, body, toc=False):
     folder.mkdir(exist_ok=True)
     (folder / "index.html").write_text(html)
     if section == "spec":
-        (folder / "0.1.html").write_text(html.replace(here + '"', here + '0.1.html"'))
+        edition = html.replace(here + '"', here + '1.0.html"')
+        (folder / "1.0.html").write_text(edition)
+        # Keep existing bookmarks, including section fragments, on the same text.
+        (folder / "0.1.html").write_text(edition)
 
 
 def chart():
@@ -175,9 +178,9 @@ def main():
             "spec",
             "DSE Sound Specification",
             "How to reproduce and test DSE Spatial and DSE Studio from the first stereo frame through the last reflection.",
-            "Draft 0.1 · 31 December 2026 · Suite host-1",
+            "Version 1.0 · 31 December 2026 · Suite host-1",
             [
-                ("Download PDF", "dse-0.1.pdf"),
+                ("Download PDF", "dse-1.0.pdf"),
                 ("Run the tests", "../conformance/"),
                 ("Source", "source.md"),
             ],
@@ -196,7 +199,7 @@ def main():
             "conformance",
             "Conformance",
             "Compare an implementation with frozen Q2 Pod host renders. Locate the first changed sample, channel or frame count.",
-            "Suite host-1 · Draft 0.1",
+            "Suite host-1 · Specification 1.0",
             [
                 ("Download test suite", "../downloads/host-1.tar.gz"),
                 ("Manifest", "manifest.json"),

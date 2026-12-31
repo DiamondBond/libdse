@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark"><meta name="description" content="How to reproduce and test DSE Spatial and DSE Studio from the first stereo frame through the last reflection.">
+<title>DSE Sound Specification · libdse</title>
+<link rel="canonical" href="https://diamondbond.github.io/libdse/spec/1.0.html">
+<link rel="icon" href="../assets/diamond.svg?v=3" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=3">
+</head><body><div class="wrapper">
+<header class="mast"><a class="brand" href="../"><img src="../assets/diamond.svg?v=3" alt="">libdse</a>
+<nav class="links" aria-label="Main"><a href="../spec/" aria-current="page">Specification</a><a href="../publications/">Publications</a><a class="primary" href="https://diamondbond.github.io/dse/">Try DSE</a></nav></header>
+<main><div class="banner"><p class="kicker">Version 1.0 · 31 December 2026 · Suite host-1</p><h1>DSE Sound Specification</h1>
+<p class="lead">How to reproduce and test DSE Spatial and DSE Studio from the first stereo frame through the last reflection.</p><div class="actions"><a class="button primary" href="dse-1.0.pdf" download>Download PDF</a><a class="button" href="../conformance/">Run the tests</a><a class="button" href="source.md">Source</a></div></div>
+<div class="layout"><nav class="toc" aria-label="On this page"><strong>On this page</strong><a href="#scope">1 · Scope and signal boundary</a><a href="#profiles">2 · Profiles and controls</a><a href="#rooms">3 · Room responses</a><a href="#render">4 · Analysis and rendering</a><a href="#shape">5 · Width, dynamics and contrast</a><a href="#timing">6 · Timing and peak protection</a><a href="#history">7 · Changes, joins and tails</a><a href="#tests">8 · Tests and reporting</a></nav><article><h2 id="scope">1 · Scope and signal boundary</h2>
+<p><strong>DSE Spatial</strong> and <strong>DSE Studio</strong> are separately testable stereo rendering profiles for headphones and in-ear monitors. Each profile describes a particular processing history and room response. The <a href="../conformance/">host-1 test suite</a> checks the output of each profile against the reference renderer.</p>
+<h3 id="11-what-crosses-the-boundary">1.1 What crosses the boundary</h3>
+<p>Suite frame zero is the first pair after a cold start or reset. A host may use an absolute frame offset. Each frame contains a left sample followed by a right sample. Use IEEE 754 binary32, ±1 for nominal full scale. Keep the original sample rate, interleaving, channel order and frame origin through the comparison. The suite encodes words in little-endian order.</p>
+<table>
+<thead>
+<tr>
+<th>Table 1 · Signal</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input</td>
+<td>After optional preamp and parametric EQ, before width, dynamics and room processing</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>After the linked DSE peak stage, before listening trims, comparison, master gain or sample packing</td>
+</tr>
+<tr>
+<td>Optional tap</td>
+<td>Exactly the signal entering DSE, one pair per input frame</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-what-a-result-covers">1.2 What a result covers</h3>
+<p>An implementation must reproduce every applicable case at <strong>44,100 and 48,000 Hz</strong> for a base profile. State any additional rates separately. Report the actual build, suite revision and tested profile. A result covers only the signals, settings and histories exercised.</p>
+<p>The suite originates from Q2 Pod 2.1.6 compiled for a host computer. It contains no recordings taken from a physical player. File decoding, system resampling, output devices and listening preference fall outside this comparison.</p>
+<h3 id="13-reading-the-specification">1.3 Reading the specification</h3>
+<p>Clauses 2 through 7 specify the behaviour to reproduce. Clause 8 defines the test and reporting rules. Exact output words in the versioned suite resolve implementation details for those cases. Some detector equations and transition details remain specific to the <a href="../downloads/libdse-1.0.0.tar.gz">reference source</a>. An adapter may use any language or internal representation.</p>
+<h2 id="profiles">2 · Profiles and controls</h2>
+<h3 id="21-initial-settings">2.1 Initial settings</h3>
+<p>Start with empty processing histories, downstream gain 1, zero preamp, flat EQ and level matching off. A web session selects Spatial before the first frame. A host must prepare its selected response before making the room audible.</p>
+<table>
+<thead>
+<tr>
+<th>Table 2 · Setting</th>
+<th>Spatial</th>
+<th>Studio</th>
+<th>Presets Off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Renderer ID</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Front and reflections</td>
+<td>Spatial</td>
+<td>Studio</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Smart Width</td>
+<td>Auto</td>
+<td>Auto</td>
+<td>Retain selection</td>
+</tr>
+<tr>
+<td>Untouched manual width</td>
+<td>130%</td>
+<td>115%</td>
+<td>115%</td>
+</tr>
+<tr>
+<td>Dynamics</td>
+<td>Auto</td>
+<td>Off</td>
+<td>Retain selection</td>
+</tr>
+<tr>
+<td>Spectral Contrast</td>
+<td>Full range</td>
+<td>Off</td>
+<td>Retain selection</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Presets Off</strong> keeps analysis, delay, stereo controls, 0.5012 headroom gain and peak protection. Skip room filters, reflections and bass compensation. A fresh room-free program starts with Auto width, Auto dynamics and Full range contrast. A live selection can retain the previous controls.</p>
+<p><strong>DSE Off</strong> in the player selects the aligned post-EQ path. The reference engine continues rendering. In a pure bypass test, select renderer 0, 100% width and no other stereo effects. A bypass with independent Crossfeed is a separate test.</p>
+<h3 id="22-supported-overrides">2.2 Supported overrides</h3>
+<ul>
+<li><strong>Smart Width</strong> accepts Off, On or Auto. Manual width runs from 50% to 150% in 5-point steps. Off uses the plain width matrix. On applies the adaptive widening above 100%. Auto retains the manual value for later recall.</li>
+<li><strong>Dynamics</strong> accepts Off, Low, High or Auto. <strong>Spectral Contrast</strong> accepts Off, Full range or Presence only. Contrast requires an active DSE mode.</li>
+<li>Identify the active room and modified controls. An unavailable response must produce an error or leave a previous valid configuration active. A host must distinguish requested and active modes.</li>
+</ul>
+<h3 id="23-selection-and-reset">2.3 Selection and reset</h3>
+<p>Selecting either room restores its defaults in Table 2. An explicit manual width survives a change of room. Reset DSE restores Spatial, its original manual width and the three default processing choices. Keep the listener’s preamp, EQ, master gain and song position.</p>
+<h2 id="rooms">3 · Room responses</h2>
+<h3 id="31-content-and-order">3.1 Content and order</h3>
+<p>Each profile requires its own two files in Table 3. The combined libdse renderer loads all four. Each is a four-channel 48 kHz IEEE float WAVE with a 56-byte header. Front responses hold 512 frames and reflection responses hold 10,240 frames. The channels are <strong>LL, LR, RL, RR</strong>, with the loudspeaker input first and the ear output second. Thus the left ear sums LL from the left input and RL from the right input.</p>
+<p><strong>Table 3 · File identity</strong><br />
+SHA-256 covers the entire file, including its header. A <a href="../rooms/SHA256SUMS">plain-text manifest</a> is available for automated checks.</p>
+<p><a href="../rooms/spatial-48000.wav">Spatial front</a> · 8,248 bytes<br />
+<code>1fbebe519304652dc45b32410f0745605055ce90b058d4f58e976403474863bc</code></p>
+<p><a href="../rooms/spatial-room-48000.wav">Spatial reflections</a> · 163,896 bytes<br />
+<code>ff06ff96151480c2121cf73f2791ae835b6da6ea4917861d319fd83523e76fc1</code></p>
+<p><a href="../rooms/studio-48000.wav">Studio front</a> · 8,248 bytes<br />
+<code>7c7d16ac69ed9071b945c5baa8b735b61f35b9db3ad31009c9fe27b9aabad5dc</code></p>
+<p><a href="../rooms/studio-room-48000.wav">Studio reflections</a> · 163,896 bytes<br />
+<code>44de768ad23db1fd34a9f89e0b8b7bd85f6cfe5e1d6efa6b89d96e371f37d360</code></p>
+<h3 id="32-preparing-the-coefficients">3.2 Preparing the coefficients</h3>
+<p>For room rate R, multiply each response by the binary32 factor <strong>0.5012 × 44100 / R</strong>, in that order. At 48 kHz keep the stored sample grid. At 44.1 kHz convert all four paths using the same 147:160 kernel. Centre input frame 20 on output frame 19.</p>
+<p>For indices i from 0 through 7680, form a Kaiser window with β = 12. Start the series at one and add terms 1 through 24, multiplying the previous term by 36 × (1 − (i/7680)²) / j² at term j. Multiply by sinc(i/160), with exact zeros at non-zero multiples of 160. Sum symmetrically in binary64, then multiply each binary32 coefficient by the binary32 value of 147 divided by that sum.</p>
+<p>For output n, sum source samples k in ascending order using coefficient index |160(n − 19) + 147(20 − k)|. Outside either range use zero. Retain the original response buffer length.</p>
+<p>The <a href="../rooms/studio-notice.txt">Studio</a> and <a href="../rooms/spatial-notice.txt">Spatial</a> adaptations use Jon Francombe’s 2017 IoSR Listening Room measurements, University of Surrey, under CC BY 4.0.</p>
+<h2 id="render">4 · Analysis and rendering</h2>
+<h3 id="41-time-and-frequency-grid">4.1 Time and frequency grid</h3>
+<p>At the room rate, advance a 1,024-frame window by 256 frames. Use a = sin(π(n + 0.5)/1024) / √2 for analysis at sample n. Synthesis uses (8/3)a³ with a normalized inverse. For doubled real spectra and an unscaled inverse, use 4a³/(3 × 1024). The four shifted fourth powers of a sum to 3/8, giving unity overlap. Start with 768 empty frames and clear the first three synthesized hops. Zero magnitudes below 2⁻³⁶ before room windowing. Level detectors use a separate 10⁻¹⁵ floor.</p>
+<p>Separate the packed stereo transform into two spectra. The 23 analysis bands have the following half-open bin boundaries at 48 kHz.</p>
+<pre><code class="language-text">0   4   6   8   11   14   18   23   29   36   44   54
+65  78  93  111 133  159  190  227  271  324  388  513
+</code></pre>
+<p>At 44.1 kHz map every interior boundary k to ceil((2k − 1) × 24000 / 44100). Keep the endpoints at 0 and 513. Tabulate 1 − (1 − a)^(48000/R) at a = i/128 for i from 0 to 128. Store binary32 values, interpolate adjacent entries linearly and return 1 for a ≥ 1.</p>
+<h3 id="42-front-and-reflections">4.2 Front and reflections</h3>
+<p>Measure left and right power, their complex correlation, stereo movement and attacks before changing either send. Preserve the coherent centre while applying the selected width to the residual. Reduce extra width on strong pans, near mono, wide material and sustained narrow tones. Treat a transient separately from the beating of adjacent notes. Use a shared bass send for the five lowest bands.</p>
+<p>Route the resulting front and reflection signals separately. Studio uses the shorter, more focused room return. Spatial allows additional midrange width and a stronger, longer return. Apply bass compensation only with a room selected. Apply the same real contrast gain to each ear of both sends.</p>
+<h3 id="43-convolution">4.3 Convolution</h3>
+<p>Use the 512-frame front response and four 512-frame early reflection partitions. The remaining 8,192 reflection frames occupy four 2,048-frame partitions. Preserve their offsets, overlaps and partial blocks across calls. Sum older partitions from newest to oldest, then add the current partition. Combine front + (early + late). Spatial leaves the first 512 reflection taps intact. When the decay trim exceeds 10⁻⁶, multiply the new input to later reflection histories by 1 − trim.</p>
+<p>The reference uses radix-4 transforms of twice the partition size and separate binary32 additions and multiplications. Round to nearest, ties to even. A changed grouping, fused operation, approximate transcendental or different subnormal handling can change the result. The acceptance test uses no tolerance.</p>
+<h2 id="shape">5 · Width, dynamics and contrast</h2>
+<h3 id="51-width">5.1 Width</h3>
+<p>Use the ratio of summed difference power (L − R)² to summed channel power L² + R² from the bin above floor(240 × 1024/R) through the last nonzero taper bin. Normalize each hop, floor the ratio at 10⁻⁷ and use rate-adjusted weights 0.10 and 1/128. After a quiet interval start the slow estimate at 0.40. At or below mean power 5 × 10⁻¹⁰ per channel, clear the width estimate. The fast estimate constrains both Smart settings. The slower estimate selects the Auto amount.</p>
+<p>Taper extra width up from 190 to 455 Hz and down from 12.2 to 17.8 kHz with half-cosine edges. Apply the room-specific treble correction and per-band guards. Auto has a nominal 130% ceiling. Spatial can add up to 20 further points in the midrange. The manual slider value stored during Auto has no effect on those estimates.</p>
+<h3 id="52-dynamics">5.2 Dynamics</h3>
+<p>Track the mean and peak of the sum of both channel powers on a 200 ms scale. Use a faster, approximately 14 ms estimate to detect sudden drops. Define S(t) = x²(3 − 2x), where x is t clamped to [0, 1]. Auto uses the crest ratio r = mean / (peak + 10⁻²⁰) and sets the lift parameter to 0.05 + 0.15 × S((r − 0.025) / 0.135). Low uses 0.2 and High uses 0.4. These parameters govern attack lift. The applied gain depends on the signal.</p>
+<h3 id="53-spectral-contrast">5.3 Spectral Contrast</h3>
+<p>Off has unity gain. Presence only ends at 7,075 Hz. Full range includes both groups of extrema in Table 4. Between successive points interpolate dB with S(t), where t is the fractional log-frequency distance. For the reference log ratio of a to b, use 2v(1 + v²(1/3 + v²/5)) with v = (a − b)/(a + b). Convert dB to linear amplitude by raising 10 to dB/20.</p>
+<p><strong>Table 4 · Frequency in Hz and gain in dB</strong></p>
+<pre><code class="language-text">2500        0          2674.985  −0.207628    3062.892  +0.194501
+3547.329   −0.523423   4004.223  +0.201671    4580.878  −0.751750
+5469.824   +0.343      6236.276  −0.806649    6696.937  +0.303810
+7075        0          8060       0           8466.968  +0.106297
+9270.906   −0.149532  10198.997  +0.128603   11916.422  −0.244928
+13028.251  +0.297964  14887.104  −0.251418   15931.087  +0.288258
+17398.621  −0.199682  18172.672  +0.013267   20000       0
+</code></pre>
+<h2 id="timing">6 · Timing and peak protection</h2>
+<h3 id="61-reference-arrival">6.1 Reference arrival</h3>
+<p>Inject 0.5 into both channels at frame zero, followed by zeros. Disable width changes, dynamics and contrast for this measurement. Each of the three DSE modes must put the maximum absolute left sample at the listed frame. This landmark excludes the decoder, audio buffers and device.</p>
+<table>
+<thead>
+<tr>
+<th>Table 5 · Rate</th>
+<th style="text-align: right;">Direct frame</th>
+<th style="text-align: right;">Delay</th>
+<th>Qualification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>44.1 kHz</td>
+<td style="text-align: right;">1,427</td>
+<td style="text-align: right;">32.36 ms</td>
+<td>Base</td>
+</tr>
+<tr>
+<td>48 kHz</td>
+<td style="text-align: right;">1,428</td>
+<td style="text-align: right;">29.75 ms</td>
+<td>Base</td>
+</tr>
+<tr>
+<td>88.2 kHz</td>
+<td style="text-align: right;">2,918</td>
+<td style="text-align: right;">33.08 ms</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td>96 kHz</td>
+<td style="text-align: right;">2,840</td>
+<td style="text-align: right;">29.58 ms</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td>176.4 kHz</td>
+<td style="text-align: right;">5,744</td>
+<td style="text-align: right;">32.56 ms</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td>192 kHz</td>
+<td style="text-align: right;">5,588</td>
+<td style="text-align: right;">29.10 ms</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td>352.8 kHz</td>
+<td style="text-align: right;">11,380</td>
+<td style="text-align: right;">32.26 ms</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td>384 kHz</td>
+<td style="text-align: right;">11,068</td>
+<td style="text-align: right;">28.82 ms</td>
+<td>Optional</td>
+</tr>
+</tbody>
+</table>
+<p>At the base rates, allow 768 frames of window history, 512 for rendering, 19 or 20 to the response peak and 128 of lookahead. For integer multiples of 2, 4 or 8, process the room change at the matching base rate. Add that change to the delayed full-rate path, scaled by 0.5012 in Presets Off.</p>
+<figure id="figure-1"><img src="../assets/impulse.svg" alt="Spatial and Studio peak together at 29.75 ms. Spatial reflections persist longer."><figcaption><strong>Figure 1.</strong> Left-channel absolute peaks in 0.25 ms windows at 48 kHz. Frozen host-1 pulses, including drain. The display ends each trace at its final frame and floors the plot at −100 dBFS.</figcaption></figure>
+
+<h3 id="62-protection">6.2 Protection</h3>
+<p>Use linked gain, 8× peak estimation and a −1 dBTP target (0.89125094) after the specified downstream gain. Raw samples may exceed this value when that gain is below unity. Check the final comparison mix once before master volume.</p>
+<h2 id="history">7 · Changes, joins and tails</h2>
+<h3 id="71-frame-addressed-changes">7.1 Frame-addressed changes</h3>
+<p>Submit complete, validated settings. Frame F takes effect before processing pair F. Split a read at every accepted boundary. Reject past events and events earlier than the latest queued frame. At equal frames the last accepted event wins. A failed request leaves the previous program intact.</p>
+<p>At startup apply the selected mode immediately. A change between DSE modes at F sets a target. At stream rate R, start the dip at the first render boundary with at least floor(R/50) pending frames and a fully wet outgoing room. Reselecting that room before handover cancels the change. Later requests wait during handover.</p>
+<p>Switch renderers floor(R/50) − 1 frames into the dip. The hold includes this 10 ms fade down, the direct latency with lookahead and a floor(R/200) input ramp. Return over 80 ms. Dip gain is x³(4 − 3x) for normalized level x. Report active room and target separately. The player’s DSE switch uses a separate 10 ms aligned blend.</p>
+<h3 id="72-optional-equalizer">7.2 Optional equalizer</h3>
+<p>Cascade up to 30 binary64 peaking, low-shelf or high-shelf biquads in order, using RBJ Q coefficients and transposed direct form II. Apply preamp and balance once before rounding to binary32. Each enabled section acts on both, left or right channels. Frequency is 20 to 20,000 Hz, gain −24 to +24 dB and Q 0.1 to 10. The standalone manual preamp spans −60 to 0 dB.</p>
+<p>A manual −12 dB trim with no filters gives a multiplier of approximately 0.25119. Auto uses the higher channel peak and limits the cut to 60 dB. Hold the selected attenuation when bypassing bands. Preserve matching histories on edits. Crossfade over 20 ms and retain the latest waiting correction during an active ramp.</p>
+<h3 id="73-end-of-stream">7.3 End of stream</h3>
+<p>A continuous join preserves every history. A discontinuity resets filters, detector state, pending events and delays. Empty input has no tail. At an explicit finish discard future events and render zeros for the remaining delay and bounded reflection span.</p>
+<ol>
+<li>For each live room reserve the direct arrival including lookahead plus floor(R/1000) frames, using the stream rate R. Take the larger delay during a switch.</li>
+<li>A room with reflections adds up to floor(0.210R) frames, less quiet input already processed. Presets Off adds none. Take the longer remaining reflection span.</li>
+<li>After the reserved delay, keep through the last frame with either magnitude at least 2⁻¹⁶. If any remain, append at most floor(R/250) frames within the span. Taper the last such 4 ms, shortened to fit the reflection region. From the last sample backwards multiply by i / fadeLength starting at i = 0.</li>
+<li>Return each retained frame exactly once. Subsequent drains are empty. A live player may clock out the full bounded interval in real time. Compare exact trimmed tails at the offline boundary.</li>
+</ol>
+<h2 id="tests">8 · Tests and reporting</h2>
+<h3 id="81-repeat-the-comparison">8.1 Repeat the comparison</h3>
+<p>Download the <a href="../downloads/host-1.tar.gz">offline suite</a> and verify the <a href="../conformance/manifest.json">manifest</a>. It records the original source revision, compile flags, rates, input lengths, block schedules, settings, output digests and tail lengths. For each case, start from rest and repeat the given read sequence, shortening only the last read. Host-1 has one initial event at frame zero per case. Live changes need separate integration tests.</p>
+<p>An adapter receives raw interleaved stereo on standard input. Write the full post-EQ tap followed by the rendered stream and any requested drain to standard output. The <a href="../conformance/#adapter">protocol</a> defines arguments and byte order. The runner reads expected samples from independently frozen data.</p>
+<p><strong>Table 6 · First second of Spatial</strong><br />
+48,000 stereo frames, gain 1, flat EQ, default controls, 128- or 1,024-frame reads, no drain. The SHA-256 of the 384,000 output bytes is</p>
+<p><code>57549723ba232c87cf02300c28210ad1de29fed004a277249719b3188fe49784</code></p>
+<h3 id="82-pass-and-failure-rules">8.2 Pass and failure rules</h3>
+<p>For a base profile compare all cases of the named mode with empty EQ at both base rates. Report EQ and higher-rate tests separately. Check the tap, first 128 frames, full stream, counts and tails bit for bit. Reject any difference, including shifted, gain-adjusted or tolerance-matched output. Verify that a changed bit, a one-frame shift and exchanged rooms fail. A diagnostic must identify the case and first differing frame, ear, expected and actual words, and the last event.</p>
+<p>Report the profile, implementation version, artifact hash, platform, processing rates, specification edition, suite revision and result. Distinguish self-tested builds from results independently verified by the project. State any changes to the sound under a distinct name. A report does not grant rights to the artwork, names or redistribution.</p>
+<h3 id="83-history-and-sources">8.3 History and sources</h3>
+<p><strong>31 December 2026 · Version 1.0</strong> uses <a href="https://github.com/DiamondBond/q2-pod/tree/aa97968306dfa5ca2a1fab121d37c92fd1f53f57">Q2 Pod 2.1.6</a>, built for a host computer. Earlier <a href="../publications/">publications</a> document their own revisions. See <a href="../conformance/">build reports</a>, <a href="../notices/">source and credits</a> and the <a href="1.0.html">versioned HTML</a>. Preserve this edition and suite when changing the reference sound.</p></article></div></main>
+<footer class="foot"><span>DSE · libdse 1.0.0</span>
+<nav aria-label="Project"><a href="../api/">API</a><a href="../conformance/">Conformance</a>
+<a href="../benchmarks/">Benchmarks</a><a href="../#downloads">Downloads</a>
+<a href="../notices/">Notices</a><a href="https://github.com/DiamondBond/dse">Player source</a></nav></footer>
+</div></body></html>

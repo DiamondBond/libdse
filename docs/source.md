@@ -23,7 +23,7 @@ Read the [public API](api/) for control changes, streaming and memory ownership.
 * [Linux x86-64 library and renderer](https://github.com/DiamondBond/libdse/releases/download/v@VERSION@/libdse-@VERSION@-linux-x86_64.tar.gz) · [WebAssembly modules and JavaScript binding](https://github.com/DiamondBond/libdse/releases/download/v@VERSION@/libdse-@VERSION@-wasm.tar.gz)
 * [Build manifest](release.json) · [Source checksums](downloads/SHA256SUMS) · [Release checksums](https://github.com/DiamondBond/libdse/releases/download/v@VERSION@/SHA256SUMS)
 * [Download the offline test suite](downloads/host-1.tar.gz)
-* [Read the specification](spec/) or [download the PDF](spec/dse-0.1.pdf)
+* [Read the specification](spec/) or [download the PDF](spec/dse-1.0.pdf)
 * [Read the publications](publications/) and [review performance measurements](benchmarks/)
 * [Library repository](https://github.com/DiamondBond/libdse) · [Releases](https://github.com/DiamondBond/libdse/releases) · [Player source](https://github.com/DiamondBond/dse)
 

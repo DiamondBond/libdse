@@ -105,7 +105,7 @@ def run(args):
     report = {
         "suite": manifest["suite"],
         "suite_sha256": sha(raw),
-        "specification": "0.1 draft",
+        "specification": "1.0",
         "implementation": args.version,
         "artifact_sha256": sha(args.artifact.read_bytes()),
         "platform": platform.platform(),

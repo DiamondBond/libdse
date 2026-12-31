@@ -1,6 +1,6 @@
 # DSE host-1
 
-The [sound specification](https://diamondbond.github.io/libdse/spec/0.1.html) defines the two independently testable profiles. The test inputs here are synthetic. The expected streams come from the Q2 Pod 2.1.6 host renderer.
+The [sound specification](https://diamondbond.github.io/libdse/spec/1.0.html) defines the two independently testable profiles. The test inputs here are synthetic. The expected streams come from the Q2 Pod 2.1.6 host renderer.
 
 ## Run your own build
 

@@ -1,7 +1,7 @@
 {
   "suite": "host-1",
   "suite_sha256": "e87ff9ed48ce8b727116fb8ba51b428c201b087abd266408ccf7cbf526c738bd",
-  "specification": "0.1 draft",
+  "specification": "1.0",
   "implementation": "libdse 1.0.0 Wasm SIMD",
   "artifact_sha256": "2fa69f3b6d3496d05502fbe1bcefd94cd09ab4d294c5fef6fd48b9a1a0618089",
   "platform": "Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44",

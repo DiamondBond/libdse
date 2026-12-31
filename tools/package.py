@@ -41,6 +41,8 @@ def pack(name, names, out=OUT):
             ):
                 continue
             relative = path.relative_to(ROOT).as_posix()
+            if relative in {"docs/spec/0.1.html", "docs/spec/dse-0.1.pdf"}:
+                continue  # Compatibility URLs are only for the website.
             if name == "host-1" and relative == "conformance/README.md":
                 relative = "README.md"
             info = tar.gettarinfo(str(path), name + "/" + relative)
@@ -76,7 +78,7 @@ release = dict(
     tag="v" + version,
     upstream=suite_data["origin"],
     suite=suite_data["suite"],
-    specification="0.1 draft",
+    specification="1.0",
     platform=reports["native"]["platform"],
     reference_tools={
         "gcc": "16.2.1",
@@ -94,7 +96,7 @@ release = dict(
     binaries={k: r["artifact_sha256"] for k, r in reports.items()},
     rooms={p.name: digest(p) for p in sorted((ROOT / "assets/rooms").glob("*.wav"))},
     sources={p.relative_to(ROOT).as_posix(): digest(p) for p in sorted(source_files)},
-    spec_pdf=digest(ROOT / "docs/spec/dse-0.1.pdf"),
+    spec_pdf=digest(ROOT / "docs/spec/dse-1.0.pdf"),
     suite_sha256=digest(ROOT / "conformance/host-1/manifest.json"),
 )
 if args.release:
@@ -109,6 +111,7 @@ if args.release:
         report = reports[kind]
         if (
             not report["implementation"].startswith(f"libdse {version} ")
+            or report["specification"] != release["specification"]
             or report["suite_sha256"] != release["suite_sha256"]
             or report["artifact_sha256"] != digest(ROOT / "build" / artifact)
             or [c["id"] for c in report["cases"]]
@@ -171,7 +174,7 @@ if args.release:
         OUT / (name + ".tar.gz"),
         OUT / "host-1.tar.gz",
         ROOT / "docs/release.json",
-        ROOT / "docs/spec/dse-0.1.pdf",
+        ROOT / "docs/spec/dse-1.0.pdf",
     ]:
         shutil.copyfile(src, stage / src.name)
         sums += f"{digest(src)}  {src.name}\n"

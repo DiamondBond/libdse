@@ -1,6 +1,6 @@
 ## 1 · Scope and signal boundary {#scope}
 
-**DSE Spatial** and **DSE Studio** are separately testable stereo rendering profiles for headphones and in-ear monitors. Each profile describes a particular processing history and room response. This draft checks their observable behaviour against the [host-1 test suite](../conformance/). It is the first standalone edition.
+**DSE Spatial** and **DSE Studio** are separately testable stereo rendering profiles for headphones and in-ear monitors. Each profile describes a particular processing history and room response. The [host-1 test suite](../conformance/) checks the output of each profile against the reference renderer.
 
 ### 1.1 What crosses the boundary
 
@@ -18,7 +18,7 @@ An implementation must reproduce every applicable case at **44,100 and 48,000 Hz
 
 The suite originates from Q2 Pod 2.1.6 compiled for a host computer. It contains no recordings taken from a physical player. File decoding, system resampling, output devices and listening preference fall outside this comparison.
 
-### 1.3 Reading the draft
+### 1.3 Reading the specification
 
 Clauses 2 through 7 specify the behaviour to reproduce. Clause 8 defines the test and reporting rules. Exact output words in the versioned suite resolve implementation details for those cases. Some detector equations and transition details remain specific to the [reference source](../downloads/libdse-1.0.0.tar.gz). An adapter may use any language or internal representation.
 
@@ -208,4 +208,4 @@ Report the profile, implementation version, artifact hash, platform, processing 
 
 ### 8.3 History and sources
 
-**31 December 2026 · Draft 0.1** is the first standalone draft. Its reference is [Q2 Pod 2.1.6](https://github.com/DiamondBond/q2-pod/tree/aa97968306dfa5ca2a1fab121d37c92fd1f53f57), built for a host computer. Earlier [publications](../publications/) document their own revisions. See [build reports](../conformance/), [source and credits](../notices/) and the [versioned HTML](0.1.html). Preserve this edition and suite when changing the reference sound.
+**31 December 2026 · Version 1.0** uses [Q2 Pod 2.1.6](https://github.com/DiamondBond/q2-pod/tree/aa97968306dfa5ca2a1fab121d37c92fd1f53f57), built for a host computer. Earlier [publications](../publications/) document their own revisions. See [build reports](../conformance/), [source and credits](../notices/) and the [versioned HTML](1.0.html). Preserve this edition and suite when changing the reference sound.

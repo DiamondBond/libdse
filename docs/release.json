@@ -3,7 +3,7 @@
   "tag": "v1.0.0",
   "upstream": "aa97968306dfa5ca2a1fab121d37c92fd1f53f57",
   "suite": "host-1",
-  "specification": "0.1 draft",
+  "specification": "1.0",
   "platform": "Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44",
   "reference_tools": {
     "gcc": "16.2.1",
@@ -51,6 +51,6 @@
     "wasm/bridge.c": "30387280d7b2a268e0f128cb61633ea082302901a81d60a4034fc31aa690f2f5",
     "wasm/dse.mjs": "32b17a33839d386009a421f47ead4f107aceeb34196a9a2b0a022bbbeea587ef"
   },
-  "spec_pdf": "1983ac667e4f61c0312e72edf26c536b1674c039abab034bead0b2e7304983bb",
+  "spec_pdf": "beb72101ead605a8542194ef79dee0d74092a7e99cd9c3552ab38d2ad9eb73fa",
   "suite_sha256": "e87ff9ed48ce8b727116fb8ba51b428c201b087abd266408ccf7cbf526c738bd"
 }
