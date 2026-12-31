@@ -51,7 +51,7 @@ def page(section, title, lead, label, actions, body, toc=False):
 <meta name="color-scheme" content="light dark"><meta name="description" content="{lead}">
 <title>{title} · libdse</title>
 <link rel="canonical" href="{here}">
-<link rel="icon" href="{root}assets/diamond.svg?v=3" type="image/svg+xml"><link rel="stylesheet" href="{root}assets/site.css?v=3">
+<link rel="icon" href="{root}assets/mark.svg?v=4" type="image/svg+xml"><link rel="stylesheet" href="{root}assets/site.css?v=3">
 </head><body><div class="wrapper">
 <header class="mast"><a class="brand" href="{root}"><img src="{root}assets/diamond.svg?v=3" alt="">libdse</a>
 <nav class="links" aria-label="Main">{links}<a class="primary" href="{PLAYER}">Try DSE</a></nav></header>
