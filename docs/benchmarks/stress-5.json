@@ -18,7 +18,7 @@
       "rate": 44100,
       "renderer": 220544,
       "type": "trace",
-      "wallSeconds": 5.005099999994039
+      "wallSeconds": 4.9588999999985095
     },
     {
       "blocks": 1875,
@@ -31,13 +31,13 @@
       "max": 128,
       "min": 128,
       "peak": 0.15493401885032654,
-      "preroll": 512,
+      "preroll": 0,
       "rate": 48000,
       "renderer": 240000,
       "type": "trace",
-      "wallSeconds": 5.0082999999970195
+      "wallSeconds": 4.9828999999985095
     }
   ],
   "seconds": 5,
-  "worklet": "f17c52586552314b958ff9aa3a010b5c57d24e3b781618ad76daf42d810d5c01"
+  "worklet": "835d58b4bcf4178c186b2d51a0859dcea7639d4f0601d02e2317cc1c95955ee5"
 }

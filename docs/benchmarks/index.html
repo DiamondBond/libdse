@@ -65,7 +65,8 @@ node tools/bench.mjs
 </code></pre>
 <p>The benchmark times planar copies, 30 bands of EQ, DSE, the aligned comparison path and the shared peak check. It changes prepared settings every 173 blocks and switches between Spatial, Studio and Presets Off. Each Wasm instance has a fixed 8 MiB memory. The tested module bytes also passed the <a href="../conformance/">sample comparisons</a>.</p>
 <h2 id="browser">Browser coverage</h2>
-<p>Eight <a href="worklet.json">Chromium worklet comparisons</a> checked the engine output, post-EQ tap and final comparison mix at the two base rates. An instrumented <a href="stress-5.json">five-second smoke test</a> at both rates recorded no discontinuities, clipping or non-finite samples. The longer continuity run was stopped early. Physical device tests, sustained playback and mobile browser qualification remain open.</p></article></div></main>
+<p>Chromium 156 and Firefox 160 on Linux each passed eight <a href="worklet.json">worklet comparisons</a> at 44.1 and 48 kHz. The tests compare the post-EQ signal, DSE output and final mix with the frozen Q2 Pod results before master volume. <a href="https://diamondbond.github.io/dse/tests/verify.html">Run the comparisons in your browser</a>.</p>
+<p>In Chromium, a <a href="stress-5.json">five-second continuity check</a> at both rates recorded no skipped render blocks, clipping or non-finite samples. These checks cover the digital signal inside the browser. Sustained playback, mobile browsers and physical audio output remain unverified.</p></article></div></main>
 <footer class="foot"><span>DSE · libdse 0.1.0-dev.1</span>
 <nav aria-label="Project"><a href="../api/">API</a><a href="../conformance/">Conformance</a>
 <a href="../benchmarks/">Benchmarks</a><a href="../#downloads">Downloads</a>

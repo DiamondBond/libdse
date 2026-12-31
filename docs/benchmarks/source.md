@@ -22,4 +22,6 @@ The benchmark times planar copies, 30 bands of EQ, DSE, the aligned comparison p
 
 ## Browser coverage {#browser}
 
-Eight [Chromium worklet comparisons](worklet.json) checked the engine output, post-EQ tap and final comparison mix at the two base rates. An instrumented [five-second smoke test](stress-5.json) at both rates recorded no discontinuities, clipping or non-finite samples. The longer continuity run was stopped early. Physical device tests, sustained playback and mobile browser qualification remain open.
+Chromium 156 and Firefox 160 on Linux each passed eight [worklet comparisons](worklet.json) at 44.1 and 48 kHz. The tests compare the post-EQ signal, DSE output and final mix with the frozen Q2 Pod results before master volume. [Run the comparisons in your browser](https://diamondbond.github.io/dse/tests/verify.html).
+
+In Chromium, a [five-second continuity check](stress-5.json) at both rates recorded no skipped render blocks, clipping or non-finite samples. These checks cover the digital signal inside the browser. Sustained playback, mobile browsers and physical audio output remain unverified.
