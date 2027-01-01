@@ -1,25 +1,27 @@
 ## Build reports {#results}
 
-The four local builds below reproduced every expected float32 word, first block and frame count in the 52 frozen host cases. Results include both ears, the post-EQ tap and the requested offline tails. Each report records the suite digest, artifact digest, rates and per-case results.
+The four local builds below reproduced every expected float32 word, first block and frame count in the 64 frozen host cases. Results include both ears, the post-EQ tap and the requested offline tails. Each report records the suite digest, artifact digest, rates and per-case results.
 
 | Implementation · @VERSION@ | Result | Evidence |
 |---|---|---|
-| GCC 16.2.1 · native | 52/52 | [JSON](native.json) |
-| Clang 23.1.5 · automatic vectorization disabled | 52/52 | [JSON](clang-native.json) |
-| WebAssembly · scalar | 52/52 | [JSON](scalar.json) |
-| WebAssembly · SIMD | 52/52 | [JSON](wasm.json) |
+| GCC 16.2.1 · native | 64/64 | [JSON](native.json) |
+| Clang 23.1.5 · automatic vectorization disabled | 64/64 | [JSON](clang-native.json) |
+| WebAssembly · scalar | 64/64 | [JSON](scalar.json) |
+| WebAssembly · SIMD | 64/64 | [JSON](wasm.json) |
 
-The base runs isolate default and neutral-control cases at 44.1 and 48 kHz with no EQ. [DSE Spatial](spatial.json) passed 12 cases. [DSE Studio](studio.json) passed 9. The full suite adds EQ, bypass, Crossfeed, Presets Off and the six higher rates.
+The base runs isolate default and neutral-control cases at 44.1 and 48 kHz with no EQ. [DSE Spatial](spatial.json) passed 18 cases. [DSE Studio](studio.json) passed 13. The full suite adds EQ, bypass, Crossfeed, Presets Off and the six higher rates.
 
-These are self-tests against the Q2 Pod host renderer, compiled on x86-64 Linux at commit [3337ee95b](https://github.com/DiamondBond/q2-pod/tree/3337ee95bad1cdd0154d9e567ac066df1cc24d82). Device captures, listening tests, real-time deadlines and other settings need separate evidence. Each frozen trace currently starts from rest with one event at frame zero. The lifecycle tests cover live changes separately.
+These are self-tests against the Q2 Pod 2.1.8 host renderer, compiled on x86-64 Linux at commit [6c5e2c73a](https://github.com/DiamondBond/q2-pod/tree/6c5e2c73a7ae782ab1ee6506c2177f6e96729292). Device captures, listening tests, real-time deadlines and other settings need separate evidence. Each frozen trace currently starts from rest with one event at frame zero. The lifecycle tests cover live changes separately.
 
-### Changes from host-1
+In a separate check, we passed the 40 excerpts from the [Studio and Spatial study](../publications/studio-and-spatial.html) through the C library and the Q2 Pod host renderer. The 48 kHz float32 output matched sample for sample in both rooms at all five settings. The downloadable suite uses synthetic inputs.
 
-At both base rates, host-2 adds a moving mid/side double, clicks over independent backing and a pair of treble attacks on a sustained note. All six new cases produce different samples with libdse 1.0.0. Of the 46 original cases, six Spatial streams change. All 46 keep identical post-EQ samples, first blocks and frame counts. The pulse responses at all eight rates are unchanged.
+### Coverage in host-3
+
+Twelve cases exercise sustained notes against a backing signal in Spatial and Studio, and sharp upper-midrange attacks in Spatial and Presets Off. Each test runs at 44.1 and 48 kHz. The other 52 cases reuse the inputs, settings and read schedules from [host-2](../downloads/host-2.tar.gz). The new Studio response changes the trimmed tail lengths of the 352.8 and 384 kHz pulses.
 
 ## Reproduce the results {#run}
 
-Extract the [library source](../downloads/@ARCHIVE@) and run the following commands in the extracted directory. The [standalone suite](../downloads/host-2.tar.gz) also works with an external implementation. The runner uses the Python 3 standard library.
+Extract the [library source](../downloads/@ARCHIVE@) and run the following commands in the extracted directory. The [standalone suite](../downloads/host-3.tar.gz) also works with an external implementation. The runner uses the Python 3 standard library.
 
 ```sh
 make check

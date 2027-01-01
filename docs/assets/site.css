@@ -109,8 +109,8 @@ ol,ul {padding-inline-start:23px}
 @page {
   size:A4; margin:20mm 18mm 19mm;
   @top-left { content:"DSE"; font:600 8pt Lato,sans-serif; color:#404348 }
-  @top-right { content:"SOUND SPECIFICATION     ·     1.0"; font:600 8pt Lato,sans-serif; color:#404348 }
-  @bottom-left { content:"31 December 2026     /     Suite host-1"; font: 9pt Lato,sans-serif; color:#515358 }
+  @top-right { font:600 8pt Lato,sans-serif; color:#404348 }
+  @bottom-left { font: 9pt Lato,sans-serif; color:#515358 }
   @bottom-right { content:counter(page) "    /    " counter(pages); font:9pt Lato,sans-serif; color:#515358 }
 }
 @media print {

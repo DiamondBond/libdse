@@ -1,9 +1,9 @@
 {
-  "suite": "host-2",
-  "suite_sha256": "5504c35adcafa5f67579477d340eb2a8370f1f1b5ddcad4ef18ec91d71129b85",
-  "specification": "1.0.1",
-  "implementation": "libdse 1.0.1 native (cc)",
-  "artifact_sha256": "9ae78b5940fe4d9b09015de996235f32e99193da55e431324273567188b61497",
+  "suite": "host-3",
+  "suite_sha256": "2101f2b87b52e1f95d33219118167fe31b5b93c1a1bef01686b040d9583d20b6",
+  "specification": "1.0.2",
+  "implementation": "libdse 1.0.2 native (cc)",
+  "artifact_sha256": "12c21e515803254029fb02c71f830624e4f2799e3e3c16e32e958a537755554d",
   "platform": "Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44",
   "profile": "spatial",
   "rates": [
@@ -17,7 +17,7 @@
       "eq": false,
       "rate": 48000,
       "tail": 0,
-      "output": "2844eb2f63e3074bf457d1dc018a73000d0b5b30daaa0aa3e6da07e4f965e1e6",
+      "output": "bdfd81a635c0c3b8fdb141dea543e7ff35b32555a37868bb40e9d924feb45983",
       "result": "exact"
     },
     {
@@ -26,7 +26,7 @@
       "eq": false,
       "rate": 48000,
       "tail": 0,
-      "output": "2844eb2f63e3074bf457d1dc018a73000d0b5b30daaa0aa3e6da07e4f965e1e6",
+      "output": "bdfd81a635c0c3b8fdb141dea543e7ff35b32555a37868bb40e9d924feb45983",
       "result": "exact"
     },
     {
@@ -44,7 +44,7 @@
       "eq": false,
       "rate": 44100,
       "tail": 0,
-      "output": "2544efc6d3c31adf9b0238f1e4265bf79ca6b1336bdc00468c76bf4a3a88cf41",
+      "output": "809dc4b35db8228664645910109a037c60afea9be1d984914a16f48dc3d807ea",
       "result": "exact"
     },
     {
@@ -53,7 +53,34 @@
       "eq": false,
       "rate": 44100,
       "tail": 0,
-      "output": "49895d79484e754c9c36839258d785d48f358748b0a1981c95f19bf5fbe22271",
+      "output": "1cf9210e33b4208bceb9266b62da1ac067457725c09e7f3250f9c2cee34372b9",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-44100-notes-80",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 44100,
+      "tail": 0,
+      "output": "9029c3d1dc3bd58ad1a095834e92d625ffa088d1589fa825ef9511af7977f790",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-44100-notes-450",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 44100,
+      "tail": 0,
+      "output": "56fce834a65a2088e8a689b0fbdef5c15db97a124fe9173344a22a7019261cd0",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-44100-upper",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 44100,
+      "tail": 0,
+      "output": "ccaffa7f74bf6c8f357b0f3c66106f8f8de5ea3e7cabee34221cd1251dcae4f8",
       "result": "exact"
     },
     {
@@ -89,7 +116,7 @@
       "eq": false,
       "rate": 48000,
       "tail": 0,
-      "output": "ffafe131c7123250df0aad96a867ff153a00811142ac11a57995b009c125840e",
+      "output": "50883b06a38c0f39d991ab86421120b62660cfc549f6495bac810b12b58108dc",
       "result": "exact"
     },
     {
@@ -98,7 +125,34 @@
       "eq": false,
       "rate": 48000,
       "tail": 0,
-      "output": "641cb4a3684fc9072dcd61a7f8f1c013b4b685dbd007dff4b63ff4fb59766dcc",
+      "output": "5a9e33c96f2e7090fdf4da4becbaa8d8f3ff446adb5afc2af717447300b0db2f",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-48000-notes-80",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "f7583f83f0563bfb7497a34826ed5bad5ddf9ef8024e4c14f116d7010d81110b",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-48000-notes-450",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "621e42214e9f8f1b190ae624e9367a85f7558fcdef07af710d6b8132181ab606",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-48000-upper",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "195e79fd6fe63dc9b359a165b12634545acf06932c62c8af57a42e84f7035a55",
       "result": "exact"
     },
     {

@@ -45,4 +45,6 @@ Use one caller at a time on each context. Separate contexts may run concurrently
 
 libdse @VERSION@ keeps the C API and WebAssembly binding introduced in 1.0.0. Their versions follow [Semantic Versioning](https://semver.org/). A patch can correct the rendered sound. For bit-exact comparisons, use the specification edition and suite in the [build manifest](../release.json).
 
+Use all four room files supplied with this release. The Studio reflection response has changed. Smart Width Auto uses the neutral Q2 Pod Auto Width Bias of zero. The API exposes no separate bias control.
+
 Build the header, binding and engine together. ABI revision 1 uses fixed-width control fields with native C layout. Prepared values and memory snapshots are local to the exact build and rate. Do not serialize them across revisions. The WebAssembly binding transfers an initialized arena only between matching instances at the identical linear-memory address.

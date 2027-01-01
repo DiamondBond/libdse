@@ -9,7 +9,7 @@
 extern "C" {
 #endif
 
-#define DSE_VERSION "1.0.1"
+#define DSE_VERSION "1.0.2"
 #define DSE_ABI 1u
 #define DSE_BANDS 30u
 #define DSE_MAX_BLOCK 16384u

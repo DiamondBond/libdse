@@ -9,8 +9,8 @@ static const uint32_t expected[DSE_ASSETS][8] = {{0x1fbebe51, 0x9304652d, 0xc45b
                                                   0x5b6da6ea, 0x4917861d, 0x319fd835, 0x23e76fc1},
                                                  {0x7c7d16ac, 0x69ed9071, 0xb945c5ba, 0xa8b735b6,
                                                   0x1f35b9db, 0x3ad31009, 0xc9fe27b9, 0xaabad5dc},
-                                                 {0x44de768a, 0xd23db1fd, 0x34a9f89e, 0x0b8b7bd8,
-                                                  0x5f6cfe5e, 0x1d6efa6b, 0x89d96e37, 0x1f37d360}};
+                                                 {0x7ef7d02b, 0xcfe74817, 0x6e6d5701, 0x138f106e,
+                                                  0x226369ed, 0xaa6e17b4, 0x0c64626d, 0x16cd82d5}};
 
 static uint32_t rotate(uint32_t x, unsigned n) {
     return (x >> n) | (x << (32 - n));

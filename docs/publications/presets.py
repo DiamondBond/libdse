@@ -34,7 +34,7 @@ REVISIONS = {
     '2.1.3': '17c7890c9edb401a64534976bcc3274f86c17038',
     '2.1.4': 'bb6b06064ea001cb42f407ed6f9264abda452e88',
     '2.1.7': '3337ee95bad1cdd0154d9e567ac066df1cc24d82',
-    '2.1.8': '7ea9062765eab2267b021608ec28b34ed5119ddb',
+    '2.1.8': '6c5e2c73a7ae782ab1ee6506c2177f6e96729292',
 }
 CURRENT = '2.1.8'
 RECENT = ('2.1.7', CURRENT)

@@ -64,7 +64,8 @@ double peq_auto(const peq_preset *p, int rate);
 void peq_process(peq_dsp *d, float *audio, unsigned frames);
 /* The headphone effect in bits 0..2, width ID plus one in 3..7 (zero at 100%, 31 for Auto),
  * Smart widening in bit 8 and Dynamics in 9..10. Only an active room sets
- * the room ID in 11..13 and the Spectral Contrast range in 14..15. */
+ * the room ID in 11..13 and the Spectral Contrast range in 14..15.
+ * Auto alone uses bits 16..20 for its bias. Zero keeps the original word. */
 enum { SPECTRAL_OFF, SPECTRAL_FULL, SPECTRAL_PRESENCE, SPECTRAL_MODES };
 enum {
     FEED_SURROUND = 4,
@@ -78,6 +79,10 @@ enum {
     ROOM_SHIFT = 11,
     ROOM_MASK = 7,
     CONTRAST_SHIFT = 14,
+    CONTRAST_MASK = 3,
+    BIAS_SHIFT = 16,
+    BIAS_MAX = 10,
+    BIAS_STEPS = 2 * BIAS_MAX + 1,
     /* Keep DSEXROOM, backup slots and the player word in step. IDs 0–2
      * belong to retired rooms and must never be reused. */
     ROOM_SPATIAL = 3,
@@ -85,8 +90,14 @@ enum {
     ROOM_DIRECT,
     ROOM_LIMIT
 };
+/* 1..10 add points at half scale, 11..20 subtract them. */
+static inline int bias_points(int id) { return id > BIAS_MAX ? BIAS_MAX - id : id; }
 static inline unsigned room_id(unsigned word) {
-    unsigned id = (word >> ROOM_SHIFT) & ROOM_MASK, contrast = word >> CONTRAST_SHIFT;
+    unsigned id = (word >> ROOM_SHIFT) & ROOM_MASK;
+    unsigned contrast = (word >> CONTRAST_SHIFT) & CONTRAST_MASK, bias = word >> BIAS_SHIFT;
+    if (bias && (bias >= BIAS_STEPS || !(word & WIDTH_SMART) ||
+                 ((word >> WIDTH_SHIFT) & WIDTH_MASK) != WIDTH_AUTO))
+        return ROOM_LIMIT;
     if (contrast && (id < ROOM_SPATIAL || contrast >= SPECTRAL_MODES)) return ROOM_LIMIT;
     return id;
 }

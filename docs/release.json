@@ -1,9 +1,9 @@
 {
-  "version": "1.0.1",
-  "tag": "v1.0.1",
-  "upstream": "3337ee95bad1cdd0154d9e567ac066df1cc24d82",
-  "suite": "host-2",
-  "specification": "1.0.1",
+  "version": "1.0.2",
+  "tag": "v1.0.2",
+  "upstream": "6c5e2c73a7ae782ab1ee6506c2177f6e96729292",
+  "suite": "host-3",
+  "specification": "1.0.2",
   "platform": "Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44",
   "reference_tools": {
     "gcc": "16.2.1",
@@ -19,16 +19,16 @@
     "-fno-strict-aliasing"
   ],
   "binaries": {
-    "native": "9ae78b5940fe4d9b09015de996235f32e99193da55e431324273567188b61497",
-    "clang-native": "c2f4c5f38aaecb64a133f50f41bfaeacc0c1ed5207f2f6edc794d054f1042d00",
-    "wasm": "eac981c8b7f6b6fc3303e0deac26224712e6f757101a25fb170f547e7e707113",
-    "scalar": "8e8712f85dc2baae3ccbc6f8cd2d869f199420588d59b3d86e60b45443456477"
+    "native": "12c21e515803254029fb02c71f830624e4f2799e3e3c16e32e958a537755554d",
+    "clang-native": "48441b3ee7d2d9d738a4150fddcbf6e79bd596d1440e0248b69e82019fa6e0f9",
+    "wasm": "139ed4b813dbd8d3d77c29c46432e041be64cd9c3d25f41963aa48eb16551046",
+    "scalar": "fc6b58f8b798223a5833c6c2a578e23fa258b0a984b72b5d2fa6bcaad391cae6"
   },
   "rooms": {
     "spatial-48000.wav": "1fbebe519304652dc45b32410f0745605055ce90b058d4f58e976403474863bc",
     "spatial-room-48000.wav": "ff06ff96151480c2121cf73f2791ae835b6da6ea4917861d319fd83523e76fc1",
     "studio-48000.wav": "7c7d16ac69ed9071b945c5baa8b735b61f35b9db3ad31009c9fe27b9aabad5dc",
-    "studio-room-48000.wav": "44de768ad23db1fd34a9f89e0b8b7bd85f6cfe5e1d6efa6b89d96e371f37d360"
+    "studio-room-48000.wav": "7ef7d02bcfe748176e6d5701138f106e226369edaa6e17b40c64626d16cd82d5"
   },
   "sources": {
     "Makefile": "e3dd14b814d203e09bbfe4d766f1b5f1c221d17d37709e5fe848a330fdec662c",
@@ -36,21 +36,21 @@
     "examples/comparison.h": "dccf25dce6ba159975df001eca974944122de543a4491f8663415bad7a064778",
     "examples/render.c": "00aa65e9d7dc64dcbdfd019590a53f02d7250bf5795f419c486653b885f721ed",
     "examples/rooms.h": "343ac2e3614ae57a4d08926752d68a99ad2a29afde6f29c156b1ed9adf15f2d1",
-    "include/dse.h": "0b9f12ffaba3bfcb43ae8130852d517c305fcc9c129c910fa452b6ba6ddb31a9",
-    "src/assets.c": "58debfca465b41a8685c04b3a60828f27f915d376806b17a7cec06c78506f9aa",
+    "include/dse.h": "4dba4d7969c9823b1a9a7d0012b6051039dfd5d07e6c577aaf2d6bdb818ec873",
+    "src/assets.c": "738e8336d9f9e4b9f444d3f5cb5728b88bfa7dbe208f770be80b73461bc10afd",
     "src/contrast.inc": "1af367ede432ff0e66f36819d9541bfb112b35e1a43d4a3a6c8dd744db1533f6",
     "src/crossfeed.c": "89be7cd48766215f1b57942507b844e1ff88e9171e8ba10447ac885756ad4e83",
     "src/dse.c": "cab6e6e30f41604c2eecb23feb1488aca2cf872b5a85b2e2046982a50a05e0d0",
     "src/peq.c": "7ddd713b1496afdf74260e3c3358b46140f050be8f3d93b820c0ca2a0e91031e",
-    "src/peq.h": "aabe7de6a1d7362bdb7d1cd3f23ce0ba98b18c9536959507679d0a48485ace0c",
-    "src/spatial.inc": "7726542422a5d5b4ad81305298eaf553f28728007010159142f7523419cca25c",
-    "src/stereo.c": "037940f0657a0feccc779b2b50718cbc133021d4da3bceb5c59a113e404af478",
-    "src/studio.inc": "382a1e7330f6c314fd1ebd66be3bb3a5791c5d069a74c67c225e8fd66fbcf3c7",
-    "src/surround.c": "1203a5c26b1d198395a715b23cfad981332ebb65150e1c187068570075795b65",
+    "src/peq.h": "43e06d4231c3976276a9ba9d9d7a2e2997783849d80db2132ec860a0966da030",
+    "src/spatial.inc": "13e6abd9b129f160132a1ec166b9c62dd28c1c7fb0133b1cd5b26da989e195b4",
+    "src/stereo.c": "e746c64e1c361ce562833bf4dca822ac8941e9daae58cf2c37b8c6e7f1eb3466",
+    "src/studio.inc": "0d74f82757b115bda2d5aee67e4087eff575f4b59d2880e40ab7ef9dd99518b7",
+    "src/surround.c": "fdc6f18ed25d89b56772d6484ca34de97dc36457916f7a91da7657c4627602c9",
     "src/width.h": "a2869ef67b2e5c002a5fa0c3d8bb2c56a2c1be9ed594664991ee18e1c1982a6c",
     "wasm/bridge.c": "30387280d7b2a268e0f128cb61633ea082302901a81d60a4034fc31aa690f2f5",
     "wasm/dse.mjs": "32b17a33839d386009a421f47ead4f107aceeb34196a9a2b0a022bbbeea587ef"
   },
-  "spec_pdf": "b66cfad1c40721ebbbcc3c1f8be738d9b3b43d7ff079c5cde715d337a256e360",
-  "suite_sha256": "5504c35adcafa5f67579477d340eb2a8370f1f1b5ddcad4ef18ec91d71129b85"
+  "spec_pdf": "f4bff2fdac128e916db1549023d9a80cca185356d99d6e75a13f788d1b942799",
+  "suite_sha256": "2101f2b87b52e1f95d33219118167fe31b5b93c1a1bef01686b040d9583d20b6"
 }

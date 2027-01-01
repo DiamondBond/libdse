@@ -5,7 +5,7 @@ Start with an [issue](https://github.com/DiamondBond/libdse/issues) describing t
 ## Verify a change
 
 1. Run `make check profiles`. Use `make check-wasm check-scalar` for the Wasm releases and `make asan` and `make tsan` with Clang where available.
-2. Keep the measured input, gain, channel order and frame positions fixed. Save a regression test for a corrected defect. Compare `build/native.json`, `build/wasm.json` and `build/scalar.json` against the same host-2 manifest.
+2. Keep the measured input, gain, channel order and frame positions fixed. Save a regression test for a corrected defect. Compare `build/native.json`, `build/wasm.json` and `build/scalar.json` against the same host-3 manifest.
 3. Run `make bench` on the same machine before and after a performance change. Include the toolchain, flags and reports in the pull request.
 
 The control layer in `src/dse.c` owns state, event order and stream lifetime. The renderer and PEQ operate on already prepared data. Keep file access, allocation, waits and user interface code outside audio processing. Preserve attribution and mark changes to imported code.

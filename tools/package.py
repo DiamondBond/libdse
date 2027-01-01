@@ -64,7 +64,7 @@ def digest(path):
 
 
 # A rebuild of source packages never relabels the archived benchmark platform.
-SUITE = ROOT / "conformance/host-2"
+SUITE = ROOT / "conformance/host-3"
 suite_data = json.loads((SUITE / "manifest.json").read_bytes())
 spec_pdf = ROOT / "docs/spec/dse.pdf"
 reports = {

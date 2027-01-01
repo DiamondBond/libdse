@@ -1,9 +1,9 @@
 {
-  "suite": "host-2",
-  "suite_sha256": "5504c35adcafa5f67579477d340eb2a8370f1f1b5ddcad4ef18ec91d71129b85",
-  "specification": "1.0.1",
-  "implementation": "libdse 1.0.1 Wasm scalar",
-  "artifact_sha256": "8e8712f85dc2baae3ccbc6f8cd2d869f199420588d59b3d86e60b45443456477",
+  "suite": "host-3",
+  "suite_sha256": "2101f2b87b52e1f95d33219118167fe31b5b93c1a1bef01686b040d9583d20b6",
+  "specification": "1.0.2",
+  "implementation": "libdse 1.0.2 Wasm scalar",
+  "artifact_sha256": "fc6b58f8b798223a5833c6c2a578e23fa258b0a984b72b5d2fa6bcaad391cae6",
   "platform": "Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44",
   "profile": null,
   "rates": [
@@ -23,7 +23,7 @@
       "eq": false,
       "rate": 48000,
       "tail": 0,
-      "output": "2844eb2f63e3074bf457d1dc018a73000d0b5b30daaa0aa3e6da07e4f965e1e6",
+      "output": "bdfd81a635c0c3b8fdb141dea543e7ff35b32555a37868bb40e9d924feb45983",
       "result": "exact"
     },
     {
@@ -32,7 +32,7 @@
       "eq": false,
       "rate": 48000,
       "tail": 0,
-      "output": "2844eb2f63e3074bf457d1dc018a73000d0b5b30daaa0aa3e6da07e4f965e1e6",
+      "output": "bdfd81a635c0c3b8fdb141dea543e7ff35b32555a37868bb40e9d924feb45983",
       "result": "exact"
     },
     {
@@ -41,7 +41,7 @@
       "eq": false,
       "rate": 44100,
       "tail": 0,
-      "output": "d0c2667063b19a2f636672a12ee96a676bfeef17f8730c9cd850c2eb4405372f",
+      "output": "171afab3704e03bde8f65acb7e57227c0e447353c6e71201952b27ffac567b2b",
       "result": "exact"
     },
     {
@@ -86,7 +86,7 @@
       "eq": true,
       "rate": 44100,
       "tail": 8008,
-      "output": "529e33d00872821534691b332e1000f7fbf7bf328e2ac3e2edadac57fea2009b",
+      "output": "346a8e3039e8e0724e2f5c89f16e5eb1abe21a94f00638894f5230025f913084",
       "result": "exact"
     },
     {
@@ -122,7 +122,7 @@
       "eq": false,
       "rate": 44100,
       "tail": 3865,
-      "output": "2136f7b2d1ecee90033315c46a49f3ae9551831fac10ff4484b936a91670e034",
+      "output": "562e3db29ebce4719cc56a03387aa7f285cb8ffe40e5f41d3450b2a160eac442",
       "result": "exact"
     },
     {
@@ -140,7 +140,7 @@
       "eq": false,
       "rate": 44100,
       "tail": 0,
-      "output": "2544efc6d3c31adf9b0238f1e4265bf79ca6b1336bdc00468c76bf4a3a88cf41",
+      "output": "809dc4b35db8228664645910109a037c60afea9be1d984914a16f48dc3d807ea",
       "result": "exact"
     },
     {
@@ -149,7 +149,7 @@
       "eq": false,
       "rate": 44100,
       "tail": 0,
-      "output": "3c2b5c915b2516d1a3dff36187d38199581badae95a5a5eaa8209f121594cb29",
+      "output": "dd766c13bb68873ccdc1c50217b7d632149202e4231f6f89be9a70573886d1e2",
       "result": "exact"
     },
     {
@@ -158,7 +158,61 @@
       "eq": false,
       "rate": 44100,
       "tail": 0,
-      "output": "49895d79484e754c9c36839258d785d48f358748b0a1981c95f19bf5fbe22271",
+      "output": "1cf9210e33b4208bceb9266b62da1ac067457725c09e7f3250f9c2cee34372b9",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-44100-notes-80",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 44100,
+      "tail": 0,
+      "output": "9029c3d1dc3bd58ad1a095834e92d625ffa088d1589fa825ef9511af7977f790",
+      "result": "exact"
+    },
+    {
+      "id": "studio-44100-notes-80",
+      "mode": "studio",
+      "eq": false,
+      "rate": 44100,
+      "tail": 0,
+      "output": "d3193cbf2b993ec5180eac96c3db1656de474fd1131e9fa931452f2bd05862be",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-44100-notes-450",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 44100,
+      "tail": 0,
+      "output": "56fce834a65a2088e8a689b0fbdef5c15db97a124fe9173344a22a7019261cd0",
+      "result": "exact"
+    },
+    {
+      "id": "studio-44100-notes-450",
+      "mode": "studio",
+      "eq": false,
+      "rate": 44100,
+      "tail": 0,
+      "output": "1e7c760428ec8722db7e3358ffca8a6f22049ef1df5045b73f60b2b494b37131",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-44100-upper",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 44100,
+      "tail": 0,
+      "output": "ccaffa7f74bf6c8f357b0f3c66106f8f8de5ea3e7cabee34221cd1251dcae4f8",
+      "result": "exact"
+    },
+    {
+      "id": "direct-44100-upper",
+      "mode": "direct",
+      "eq": false,
+      "rate": 44100,
+      "tail": 0,
+      "output": "29e70abe642c9be67079aa3cacca1f6d660545baad276964966cc4a1f6c4f04f",
       "result": "exact"
     },
     {
@@ -185,7 +239,7 @@
       "eq": false,
       "rate": 44100,
       "tail": 8136,
-      "output": "f845b9a4e0020f39f8d5c5bea4b490776030be73b978d614872327f1197620bc",
+      "output": "73ac666bf5f58f77a62de09497807cbb37d7e25e628fee9b7473692fc58b6be1",
       "result": "exact"
     },
     {
@@ -194,7 +248,7 @@
       "eq": false,
       "rate": 44100,
       "tail": 0,
-      "output": "d44ebfc99885999e34e00eb7ba8aea99b5c2c5f080617857dabf655ba0b1994d",
+      "output": "53f0543b52d93a3f0a56073dfb5eeecdf2136bbf955ee987161e2526f78fc3f9",
       "result": "exact"
     },
     {
@@ -230,7 +284,7 @@
       "eq": false,
       "rate": 48000,
       "tail": 4446,
-      "output": "db779ff62e835f0c5874cb805d1f6e7e3a6e7baf804d61b5ab7572b3d4a2ba04",
+      "output": "2c0e743a27238b64edc650e33d275bee7ac43bd6a05cd0409d8794f8326b089b",
       "result": "exact"
     },
     {
@@ -248,7 +302,7 @@
       "eq": false,
       "rate": 48000,
       "tail": 0,
-      "output": "ffafe131c7123250df0aad96a867ff153a00811142ac11a57995b009c125840e",
+      "output": "50883b06a38c0f39d991ab86421120b62660cfc549f6495bac810b12b58108dc",
       "result": "exact"
     },
     {
@@ -257,7 +311,7 @@
       "eq": false,
       "rate": 48000,
       "tail": 0,
-      "output": "80d129ba4ec7d7d3e34d09356c8d12a98bba6b94a981a977d98cb9cb988ab3b9",
+      "output": "63e88124aac1e67bedfab8c5ed26eacb1451c972628cb1d8fa83d4251c115978",
       "result": "exact"
     },
     {
@@ -266,7 +320,61 @@
       "eq": false,
       "rate": 48000,
       "tail": 0,
-      "output": "641cb4a3684fc9072dcd61a7f8f1c013b4b685dbd007dff4b63ff4fb59766dcc",
+      "output": "5a9e33c96f2e7090fdf4da4becbaa8d8f3ff446adb5afc2af717447300b0db2f",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-48000-notes-80",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "f7583f83f0563bfb7497a34826ed5bad5ddf9ef8024e4c14f116d7010d81110b",
+      "result": "exact"
+    },
+    {
+      "id": "studio-48000-notes-80",
+      "mode": "studio",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "822c9ee9c25db6c22a6dfa4d410694a8399618e388a70ed9d4c411752220b84b",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-48000-notes-450",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "621e42214e9f8f1b190ae624e9367a85f7558fcdef07af710d6b8132181ab606",
+      "result": "exact"
+    },
+    {
+      "id": "studio-48000-notes-450",
+      "mode": "studio",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "5ed71cefb214a7e9195f839d669eed853aa4f8a7c5daf6e15a71ee262669c427",
+      "result": "exact"
+    },
+    {
+      "id": "spatial-48000-upper",
+      "mode": "spatial",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "195e79fd6fe63dc9b359a165b12634545acf06932c62c8af57a42e84f7035a55",
+      "result": "exact"
+    },
+    {
+      "id": "direct-48000-upper",
+      "mode": "direct",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "f7d796fa7a68cc7340d98f425324dce412fa39593ce30c25e3d32bd9eaf5c1ec",
       "result": "exact"
     },
     {
@@ -293,7 +401,7 @@
       "eq": false,
       "rate": 48000,
       "tail": 8595,
-      "output": "e8ac785ba6992d63aeb23effb3204aff484119419d1cbfd59935802a9bb90fe1",
+      "output": "6ace60d8c0707f2edd56f8e85f33cf831bbf84094810490a90aefca0ff388ff8",
       "result": "exact"
     },
     {
@@ -302,7 +410,7 @@
       "eq": false,
       "rate": 48000,
       "tail": 0,
-      "output": "f5f850968885462d0121204481ecfc5eadf54e654f88ccfb19fafab17ad248b7",
+      "output": "583b8da93c42646bbca54e3e1be378f688629b85af862206a8d9bf10ddaed78f",
       "result": "exact"
     },
     {
@@ -338,7 +446,7 @@
       "eq": false,
       "rate": 88200,
       "tail": 10451,
-      "output": "5758de7d53212ed81de6be85c5c5b9ff168bece18d1bf3860b451557afae403a",
+      "output": "c3e92f49382019281c61035366a363a4445cbe7efe604a9ece33a2acc2ef098d",
       "result": "exact"
     },
     {
@@ -365,7 +473,7 @@
       "eq": false,
       "rate": 96000,
       "tail": 11164,
-      "output": "2ddc4c9630e1fa117cb29c2e69a7dc048776e6c02282df280f247e7a24f5bbac",
+      "output": "a29085b6d15ce9d18440662071d1b48d1f38852d870d97db74e094e8b651ab7b",
       "result": "exact"
     },
     {
@@ -392,7 +500,7 @@
       "eq": false,
       "rate": 176400,
       "tail": 18494,
-      "output": "3b0aa984082e4f0096e756dbfafbf686de3bab60d26bdc40c6ea8c35434e3e5a",
+      "output": "ba2e0dc11d6cd605997e20abda0f7fa534c5720c71920c9c165ddc6dbe6b1333",
       "result": "exact"
     },
     {
@@ -419,7 +527,7 @@
       "eq": false,
       "rate": 192000,
       "tail": 19160,
-      "output": "63b5500f9b5b3872877e370393b67add33695733106a0df81347a0c945e02bb0",
+      "output": "5cd9937539d224bf6068176cfe7257adb010e827fc0058c89d22aff5822ce241",
       "result": "exact"
     },
     {
@@ -445,8 +553,8 @@
       "mode": "studio",
       "eq": false,
       "rate": 352800,
-      "tail": 29575,
-      "output": "85efba4bad0aa0271a21f2b2c94891f637884e4f589c53f5eed42a5f196fe765",
+      "tail": 28854,
+      "output": "ace71d30378cb50c491935c9c71134d7ed4c6921945933dec0aa16f098edde8a",
       "result": "exact"
     },
     {
@@ -472,8 +580,8 @@
       "mode": "studio",
       "eq": false,
       "rate": 384000,
-      "tail": 30872,
-      "output": "c32467384eaae1b74958f85bbadaf118cf24963d8cd28aba96d42f4d497b3dff",
+      "tail": 30087,
+      "output": "dbdc00ce79b0d1c4eacd6fbab65937a5d90ba489f4c01fa897892e6a09d3cac9",
       "result": "exact"
     },
     {

@@ -18,7 +18,7 @@ import zlib
 
 import numpy as np
 
-REV = "3337ee95bad1cdd0154d9e567ac066df1cc24d82"
+REV = "6c5e2c73a7ae782ab1ee6506c2177f6e96729292"
 RATES = (44100, 48000, 88200, 96000, 176400, 192000, 352800, 384000)
 READS = (1, 511, 17, 1024, 4037, 4096, 177, 2048, 3)
 FLAGS = {0: 0, 1: 1, 2: 2, 3: 18424, 4: 504, 5: 18424}
@@ -157,10 +157,10 @@ def freeze(q2, out):
     sources = [p for p in sources if not p.name.startswith("surround-")]
     cases = []
     manifest = dict(
-        suite="host-2",
-        specification="1.0.1",
+        suite="host-3",
+        specification="1.0.2",
         origin=REV,
-        scope="Q2 Pod 3337ee95b host C, float32 LE stereo",
+        scope=f"Q2 Pod 2.1.8 ({REV[:9]}) host C, float32 LE stereo",
         machine=platform.machine(),
         libc=platform.libc_ver(),
         numpy=np.__version__,
@@ -182,6 +182,7 @@ def freeze(q2, out):
         name, x, rate, mode, block=128, eq="", finish=False, flags=None, gain=1
     ):
         flags = FLAGS[mode] if flags is None else flags
+        x = np.ascontiguousarray(x, dtype="<f4")
         y = np.pad(x, ((0, rate // 3), (0, 0)))
         tap = np.empty_like(x)
         tail = trace(
@@ -274,6 +275,27 @@ def freeze(q2, out):
         x = .18 * np.sin(2 * np.pi * 3550 * t[:, None])
         x = x + envelope[:, None] * band(6500, 14500)
         capture(f"spatial-{rate}-treble", x.astype("<f4"), rate, 3)
+
+        # Use the firmware's own signals. The first second includes settling
+        # and several beats, with a separate high-frequency backing.
+        for hz, chord, _ in rooms.layered_notes(rate):
+            if hz in (80, 450):
+                for mode in (3, 4):
+                    capture(
+                        f"{NAMES[mode]}-{rate}-notes-{hz}",
+                        chord[:rate],
+                        rate,
+                        mode,
+                        0,
+                    )
+
+        # The burst starts at 200 ms. Presets Off isolates the direct path.
+        times, _, hit = rooms.splash(rate, (2500, 4500))
+        attack = .18 * np.sin(2 * np.pi * 1100 * times[:, None]) + .09 * hit
+        for mode in (3, 5):
+            capture(
+                f"{NAMES[mode]}-{rate}-upper", attack[: rate // 2], rate, mode
+            )
 
         x = noise[:8193].copy()
         x[0] = (0.5, 0)

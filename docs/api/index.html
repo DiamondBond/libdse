@@ -4,14 +4,14 @@
 <meta name="color-scheme" content="light dark"><meta name="description" content="Prepare a stereo stream, schedule settings at an exact frame, inspect the active processing and drain the last reflection.">
 <title>C API · libdse</title>
 <link rel="canonical" href="https://diamondbond.github.io/libdse/api/">
-<link rel="icon" href="../assets/mark.svg?v=4" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=3">
+<link rel="icon" href="../assets/mark.svg?v=4" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css?v=4">
 </head><body><div class="wrapper">
 <header class="mast"><a class="brand" href="../"><img src="../assets/diamond.svg?v=3" alt="">libdse</a>
 <nav class="links" aria-label="Main"><a href="../spec/">Specification</a><a href="../publications/">Publications</a><a class="primary" href="https://diamondbond.github.io/dse/">Try DSE</a></nav></header>
-<main><div class="banner"><p class="kicker">libdse 1.0.1 · ABI 1</p><h1>C API</h1>
-<p class="lead">Prepare a stereo stream, schedule settings at an exact frame, inspect the active processing and drain the last reflection.</p><div class="actions"><a class="button primary" href="dse.h">Public header</a><a class="button" href="../downloads/libdse-1.0.1.tar.gz" download>Download source</a></div></div>
+<main><div class="banner"><p class="kicker">libdse 1.0.2 · ABI 1</p><h1>C API</h1>
+<p class="lead">Prepare a stereo stream, schedule settings at an exact frame, inspect the active processing and drain the last reflection.</p><div class="actions"><a class="button primary" href="dse.h">Public header</a><a class="button" href="../downloads/libdse-1.0.2.tar.gz" download>Download source</a></div></div>
 <div class="layout"><nav class="toc" aria-label="On this page"><strong>On this page</strong><a href="#build">Build and link</a><a href="#prepare">Prepare a stream</a><a href="#eq">Parse and preview EQ</a><a href="#render">Render and change settings</a><a href="#finish">Finish or reset</a><a href="#compatibility">Compatibility</a></nav><article><h2 id="build">Build and link</h2>
-<p>Run <code>make check</code> in the <a href="../downloads/libdse-1.0.1.tar.gz">source archive</a>. Link the static library and math library after your object files. Use a C11 compiler with GCC or Clang vector extensions and an IEEE 754 little-endian target. The included example performs the complete lifecycle.</p>
+<p>Run <code>make check</code> in the <a href="../downloads/libdse-1.0.2.tar.gz">source archive</a>. Link the static library and math library after your object files. Use a C11 compiler with GCC or Clang vector extensions and an IEEE 754 little-endian target. The included example performs the complete lifecycle.</p>
 <pre><code class="language-sh">cc -std=c11 -Iinclude examples/render.c build/libdse.a -lm -o build/example
 build/example assets/rooms &lt; stereo-48k.f32 &gt; processed.f32
 </code></pre>
@@ -41,9 +41,10 @@ Filter 1: ON PK Fc 125 Hz Gain 3 dB Q 1
 <li><strong>Dispose</strong> calls <code>dse_dispose</code>, then releases the caller-owned storage. Never reuse a pointer after releasing its arena.</li>
 </ul>
 <h2 id="compatibility">Compatibility</h2>
-<p>libdse 1.0.1 keeps the C API and WebAssembly binding introduced in 1.0.0. Their versions follow <a href="https://semver.org/">Semantic Versioning</a>. A patch can correct the rendered sound. For bit-exact comparisons, use the specification edition and suite in the <a href="../release.json">build manifest</a>.</p>
+<p>libdse 1.0.2 keeps the C API and WebAssembly binding introduced in 1.0.0. Their versions follow <a href="https://semver.org/">Semantic Versioning</a>. A patch can correct the rendered sound. For bit-exact comparisons, use the specification edition and suite in the <a href="../release.json">build manifest</a>.</p>
+<p>Use all four room files supplied with this release. The Studio reflection response has changed. Smart Width Auto uses the neutral Q2 Pod Auto Width Bias of zero. The API exposes no separate bias control.</p>
 <p>Build the header, binding and engine together. ABI revision 1 uses fixed-width control fields with native C layout. Prepared values and memory snapshots are local to the exact build and rate. Do not serialize them across revisions. The WebAssembly binding transfers an initialized arena only between matching instances at the identical linear-memory address.</p></article></div></main>
-<footer class="foot"><span>DSE · libdse 1.0.1</span>
+<footer class="foot"><span>DSE 1.0.2 · libdse 1.0.2</span>
 <nav aria-label="Project"><a href="../api/">API</a><a href="../conformance/">Conformance</a>
 <a href="../benchmarks/">Benchmarks</a><a href="../#downloads">Downloads</a>
 <a href="../notices/">Notices</a><a href="https://github.com/DiamondBond/dse">Player source</a></nav></footer>

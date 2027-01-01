@@ -1,9 +1,9 @@
 {
-  "suite": "host-2",
-  "suite_sha256": "5504c35adcafa5f67579477d340eb2a8370f1f1b5ddcad4ef18ec91d71129b85",
-  "specification": "1.0.1",
-  "implementation": "libdse 1.0.1 native (cc)",
-  "artifact_sha256": "9ae78b5940fe4d9b09015de996235f32e99193da55e431324273567188b61497",
+  "suite": "host-3",
+  "suite_sha256": "2101f2b87b52e1f95d33219118167fe31b5b93c1a1bef01686b040d9583d20b6",
+  "specification": "1.0.2",
+  "implementation": "libdse 1.0.2 native (cc)",
+  "artifact_sha256": "12c21e515803254029fb02c71f830624e4f2799e3e3c16e32e958a537755554d",
   "platform": "Linux-7.3.4-1-cachyos-x86_64-with-glibc2.44",
   "profile": "studio",
   "rates": [
@@ -17,7 +17,7 @@
       "eq": false,
       "rate": 44100,
       "tail": 0,
-      "output": "d0c2667063b19a2f636672a12ee96a676bfeef17f8730c9cd850c2eb4405372f",
+      "output": "171afab3704e03bde8f65acb7e57227c0e447353c6e71201952b27ffac567b2b",
       "result": "exact"
     },
     {
@@ -26,7 +26,7 @@
       "eq": false,
       "rate": 44100,
       "tail": 3865,
-      "output": "2136f7b2d1ecee90033315c46a49f3ae9551831fac10ff4484b936a91670e034",
+      "output": "562e3db29ebce4719cc56a03387aa7f285cb8ffe40e5f41d3450b2a160eac442",
       "result": "exact"
     },
     {
@@ -35,7 +35,25 @@
       "eq": false,
       "rate": 44100,
       "tail": 0,
-      "output": "3c2b5c915b2516d1a3dff36187d38199581badae95a5a5eaa8209f121594cb29",
+      "output": "dd766c13bb68873ccdc1c50217b7d632149202e4231f6f89be9a70573886d1e2",
+      "result": "exact"
+    },
+    {
+      "id": "studio-44100-notes-80",
+      "mode": "studio",
+      "eq": false,
+      "rate": 44100,
+      "tail": 0,
+      "output": "d3193cbf2b993ec5180eac96c3db1656de474fd1131e9fa931452f2bd05862be",
+      "result": "exact"
+    },
+    {
+      "id": "studio-44100-notes-450",
+      "mode": "studio",
+      "eq": false,
+      "rate": 44100,
+      "tail": 0,
+      "output": "1e7c760428ec8722db7e3358ffca8a6f22049ef1df5045b73f60b2b494b37131",
       "result": "exact"
     },
     {
@@ -44,7 +62,7 @@
       "eq": false,
       "rate": 44100,
       "tail": 8136,
-      "output": "f845b9a4e0020f39f8d5c5bea4b490776030be73b978d614872327f1197620bc",
+      "output": "73ac666bf5f58f77a62de09497807cbb37d7e25e628fee9b7473692fc58b6be1",
       "result": "exact"
     },
     {
@@ -53,7 +71,7 @@
       "eq": false,
       "rate": 44100,
       "tail": 0,
-      "output": "d44ebfc99885999e34e00eb7ba8aea99b5c2c5f080617857dabf655ba0b1994d",
+      "output": "53f0543b52d93a3f0a56073dfb5eeecdf2136bbf955ee987161e2526f78fc3f9",
       "result": "exact"
     },
     {
@@ -62,7 +80,7 @@
       "eq": false,
       "rate": 48000,
       "tail": 4446,
-      "output": "db779ff62e835f0c5874cb805d1f6e7e3a6e7baf804d61b5ab7572b3d4a2ba04",
+      "output": "2c0e743a27238b64edc650e33d275bee7ac43bd6a05cd0409d8794f8326b089b",
       "result": "exact"
     },
     {
@@ -71,7 +89,25 @@
       "eq": false,
       "rate": 48000,
       "tail": 0,
-      "output": "80d129ba4ec7d7d3e34d09356c8d12a98bba6b94a981a977d98cb9cb988ab3b9",
+      "output": "63e88124aac1e67bedfab8c5ed26eacb1451c972628cb1d8fa83d4251c115978",
+      "result": "exact"
+    },
+    {
+      "id": "studio-48000-notes-80",
+      "mode": "studio",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "822c9ee9c25db6c22a6dfa4d410694a8399618e388a70ed9d4c411752220b84b",
+      "result": "exact"
+    },
+    {
+      "id": "studio-48000-notes-450",
+      "mode": "studio",
+      "eq": false,
+      "rate": 48000,
+      "tail": 0,
+      "output": "5ed71cefb214a7e9195f839d669eed853aa4f8a7c5daf6e15a71ee262669c427",
       "result": "exact"
     },
     {
@@ -80,7 +116,7 @@
       "eq": false,
       "rate": 48000,
       "tail": 8595,
-      "output": "e8ac785ba6992d63aeb23effb3204aff484119419d1cbfd59935802a9bb90fe1",
+      "output": "6ace60d8c0707f2edd56f8e85f33cf831bbf84094810490a90aefca0ff388ff8",
       "result": "exact"
     },
     {
@@ -89,7 +125,7 @@
       "eq": false,
       "rate": 48000,
       "tail": 0,
-      "output": "f5f850968885462d0121204481ecfc5eadf54e654f88ccfb19fafab17ad248b7",
+      "output": "583b8da93c42646bbca54e3e1be378f688629b85af862206a8d9bf10ddaed78f",
       "result": "exact"
     }
   ]

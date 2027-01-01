@@ -124,7 +124,7 @@ static const float dse_gain = .5012f; /* 6 dB headroom, including Room Off */
 /* Standalone change: validate bounded in-memory files in manifest order.
  * Each context prepares all three renderers before processing any PCM. */
 static const unsigned checksums[2][2] = {
-    { 0x9d428656, 0x697a9015 }, { 0xab176a08, 0x480a794d }
+    { 0x9d428656, 0x697a9015 }, { 0xab176a08, 0x2b9a3645 }
 };
 
 typedef struct {

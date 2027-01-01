@@ -13,7 +13,7 @@
 
 **Measured response at 48 kHz.** A centred pulse arrives at frame 1,428 in both rooms. The lines show peak left-channel amplitude in 0.25 ms windows. Data come from the frozen Q2 Pod host renders, with width, contrast and dynamics disabled.
 
-[libdse 1.0.1](https://github.com/DiamondBond/libdse/releases/tag/v1.0.1) includes the C source, a Linux x86-64 static library and renderer, and WebAssembly modules with the JavaScript binding. Both binary packages include the room responses.
+[libdse 1.0.2](https://github.com/DiamondBond/libdse/releases/tag/v1.0.2) provides DSE 1.0.2 as C source, a Linux x86-64 static library and renderer, and WebAssembly modules with the JavaScript binding. Both binary packages include the room responses.
 
 ## Render your first stream
 
@@ -38,11 +38,11 @@ make check-wasm check-scalar
 node tools/bench.mjs
 ```
 
-The [player](https://github.com/DiamondBond/dse) pins the tested SIMD module. The binding prepares a fixed-size arena outside the audio callback. No firmware, file system or browser is needed by the native renderer.
+[DSE player 1.0.3](https://github.com/DiamondBond/dse/releases/tag/v1.0.3) pins the tested SIMD module. The binding prepares a fixed-size arena outside the audio callback. No firmware, file system or browser is needed by the native renderer.
 
 ## Check your build
 
-Run `python3 conformance/run.py --profile spatial` or `--profile studio` after building the adapter. Read the [test protocol](https://diamondbond.github.io/libdse/conformance/) and [benchmark methods](https://diamondbond.github.io/libdse/benchmarks/). The suite compares digital output with frozen Q2 Pod host renders.
+Run `python3 conformance/run.py --profile spatial` or `--profile studio` after building the adapter. Read the [test protocol](https://diamondbond.github.io/libdse/conformance/) and [benchmark methods](https://diamondbond.github.io/libdse/benchmarks/). The host-3 suite compares 64 synthetic signals and settings with frozen [Q2 Pod 2.1.8](https://github.com/DiamondBond/q2-pod/releases/tag/2.1.8) host renders. Read the [Studio and Spatial study](https://diamondbond.github.io/libdse/publications/studio-and-spatial.html) for measurements on music.
 
 ## Help
 
@@ -52,7 +52,7 @@ Run `python3 conformance/run.py --profile spatial` or `--profile studio` after b
 
 ## Versions
 
-libdse follows [Semantic Versioning](https://semver.org/) for its [C API](include/dse.h) and [WebAssembly binding](wasm/dse.mjs). Patches fix existing behaviour, minor releases add compatible features or deprecations, and major releases can break compatibility. Version 1.0.1 retains ABI 1.
+libdse follows [Semantic Versioning](https://semver.org/) for its [C API](include/dse.h) and [WebAssembly binding](wasm/dse.mjs). Patches fix existing behaviour, minor releases add compatible features or deprecations, and major releases can break compatibility. Version 1.0.2 retains ABI 1.
 
 A fix can change individual samples. For exact reproduction, match the [sound specification](https://diamondbond.github.io/libdse/spec/) and suite listed in the [build manifest](docs/release.json).
 

@@ -14,11 +14,11 @@ import markdown
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
-SUITE = ROOT / "conformance/host-2"
+SUITE = ROOT / "conformance/host-3"
 MANIFEST = json.loads((SUITE / "manifest.json").read_bytes())
 CASES = MANIFEST["cases"]
 SPEC = MANIFEST["specification"]
-DATE = "31 December 2026"
+DATE = "1 January 2027"
 VERSION = re.search(
     r'#define DSE_VERSION "([^"]+)"', (ROOT / "include/dse.h").read_text()
 )[1]
@@ -51,14 +51,14 @@ def page(section, title, lead, label, actions, body, toc=False):
 <meta name="color-scheme" content="light dark"><meta name="description" content="{lead}">
 <title>{title} · libdse</title>
 <link rel="canonical" href="{here}">
-<link rel="icon" href="{root}assets/mark.svg?v=4" type="image/svg+xml"><link rel="stylesheet" href="{root}assets/site.css?v=3">
+<link rel="icon" href="{root}assets/mark.svg?v=4" type="image/svg+xml"><link rel="stylesheet" href="{root}assets/site.css?v=4">
 </head><body><div class="wrapper">
 <header class="mast"><a class="brand" href="{root}"><img src="{root}assets/diamond.svg?v=3" alt="">libdse</a>
 <nav class="links" aria-label="Main">{links}<a class="primary" href="{PLAYER}">Try DSE</a></nav></header>
 <main><div class="banner"><p class="kicker">{label}</p><h1>{title}</h1>
 <p class="lead">{lead}</p><div class="actions">{actions}</div></div>
 {body}</main>
-<footer class="foot"><span>DSE · libdse {VERSION}</span>
+<footer class="foot"><span>DSE {SPEC} · libdse {VERSION}</span>
 <nav aria-label="Project"><a href="{root}api/">API</a><a href="{root}conformance/">Conformance</a>
 <a href="{root}benchmarks/">Benchmarks</a><a href="{root}#downloads">Downloads</a>
 <a href="{root}notices/">Notices</a><a href="https://github.com/DiamondBond/dse">Player source</a></nav></footer>
@@ -113,6 +113,7 @@ def chart():
             f'<path d="M{x} 64V264" stroke="var(--grid)"/><text x="{x}" y="288" text-anchor="middle">{ms}</text>'
         )
     svg.append('<text x="462" y="318" text-anchor="middle">Time from input · ms</text>')
+    paths = {}
     for mode, offset in [("studio", 555), ("spatial", 700)]:
         colour = f"var(--{mode})"
         dash = ' stroke-dasharray="7 5"' if mode == "spatial" else ""
@@ -120,11 +121,21 @@ def chart():
             f"{82+i*.95:.2f},{64-40*math.log10(max(1e-5,v)):.2f}"
             for i, v in enumerate(data(mode))
         )
+        paths[mode] = path
         svg.append(
             f'<path d="M{offset} 30h29" stroke="{colour}" stroke-width="2.5"{dash}/><text x="{offset+39}" y="35" fill="{colour}" font-weight="600">{mode.title()}</text><polyline points="{path}" fill="none" stroke="{colour}" stroke-width="1.7" stroke-linejoin="round"{dash}/>'
         )
     svg.append("</g></svg>")
     (DOCS / "assets/impulse.svg").write_text("\n".join(svg) + "\n")
+
+    # The README has its own colour scheme and legend order.
+    banner = ROOT / "assets/readme-banner.svg"
+    text = banner.read_text()
+    for mode, points in paths.items():
+        label = f'>{mode.title()}</text><polyline points="'
+        text, count = re.subn(re.escape(label) + '[^"]+', label + points, text)
+        assert count == 1, f"Missing {mode} trace in README banner"
+    banner.write_text(text)
 
 
 def article(src):
@@ -236,7 +247,7 @@ def main():
         ),
         (
             "",
-            "DSE",
+            f"DSE {SPEC}",
             "Headphone processing and parametric EQ in portable C.",
             f"libdse {VERSION} · Stable release",
             [
