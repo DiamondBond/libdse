@@ -34,8 +34,10 @@ REVISIONS = {
     '2.1.3': '17c7890c9edb401a64534976bcc3274f86c17038',
     '2.1.4': 'bb6b06064ea001cb42f407ed6f9264abda452e88',
     '2.1.7': '3337ee95bad1cdd0154d9e567ac066df1cc24d82',
+    '2.1.8': '7ea9062765eab2267b021608ec28b34ed5119ddb',
 }
-CURRENT = '2.1.7'
+CURRENT = '2.1.8'
+RECENT = ('2.1.7', CURRENT)
 FS = 48000
 HZ = 1000 * 2**(np.arange(-16, 13)/3)
 WINDOW = 16384
@@ -55,11 +57,11 @@ def settings():
     yield '2.0.8', 'Realistic Surround', '100%', 0, 0
     yield '2.1.2', 'DSE 1.0', '100%', 0, 0
     yield '2.1.3', 'DSE X', '100%', 1, 0
-    for version in ('2.1.4', CURRENT):
+    for version in ('2.1.4', *RECENT):
         for name, room in ROOMS.items():
             yield version, name, '100%', room, 0
             yield version, name, '115% Full range', room, FIXED | FULL
-            if version == CURRENT:
+            if version in RECENT:
                 yield version, name, 'Preset', room, PRESETS[name]
                 yield version, name, '115% Off', room, FIXED
                 yield version, name, '115% Presence only', room, FIXED | CONTRAST['Presence only']
@@ -127,7 +129,7 @@ def processor(root, version):
     else:
         run = lib.run
         run.argtypes = [vector, C.c_uint, C.c_int, C.c_int, C.c_int, C.c_uint, C.c_float]
-        if version == CURRENT:
+        if version in RECENT:
             run.argtypes += [C.c_int]
 
     def render(x, rate, room, flags=0, cut=0):
@@ -137,7 +139,7 @@ def processor(root, version):
         args = []
         if version >= '2.1.4':
             args = [room, flags, 1024, cut]
-            if version == CURRENT:
+            if version in RECENT:
                 args.append(0)
         elif flags or room != int(version == '2.1.3'):
             raise ValueError('Only the reference room configuration is supported here')
@@ -208,7 +210,8 @@ def score(job):
         if not version:
             reference_plr = tp-lufs
         # Test the preset comparison at other resolutions on the same aligned audio.
-        lengths = (WINDOW, *CHECK_WINDOWS) if not version or mode == 'Preset' else (WINDOW,)
+        current_preset = version == CURRENT and mode == 'Preset'
+        lengths = (WINDOW, *CHECK_WINDOWS) if not version or current_preset else (WINDOW,)
         for length in lengths:
             bands = db(spectrum(section, length).sum(axis=1))-lufs
             if not version:
@@ -218,7 +221,7 @@ def score(job):
             if length == WINDOW:
                 rows.append([path.stem, version, name, mode, flags, lufs, tp, tp-lufs-reference_plr,
                              rms, *change])
-            if mode == 'Preset':
+            if current_preset:
                 checks.append([path.stem, name, length, rms])
     return hashlib.sha256(raw).hexdigest(), rows, checks
 
@@ -474,6 +477,30 @@ def sustained(render, rate, room, flags):
         yield f'residual_{lo}_{lo+gap}_{count}partials_dB', db(power[20:20001].sum()/reference)
 
 
+def layered(render, rate, room, flags, driver):
+    """Use the same 2.1.8 stimuli for both renderer revisions."""
+    for hz, x, lines in driver['layered_notes'](rate):
+        y = render(x, rate, room, flags)
+        power = abs(np.fft.rfft(y[-rate:], axis=0))**2
+        reference = power[lines].sum()
+        power[lines] = 0
+        # The unrelated backing starts above 11 kHz. Exclude it from both sums.
+        yield f'layers_{hz}_Hz_residual_dB', db(power[20:10000].sum()/reference)
+
+
+def upper_attack(render, rate, room, driver):
+    """Compare the first 10 ms of the same upper-midrange hit with Auto and Off."""
+    t, filt, hit = driver['splash'](rate, (2500, 4500))
+    x = .18*np.sin(2*np.pi*1100*t[:, None]) + .09*hit
+    start = rate//5 + arrival(render, rate, room)
+
+    def band(dynamics):
+        y = render(x, rate, room, AUTO | FULL | dynamics)
+        return signal.sosfiltfilt(filt, y, axis=0)[start:start+rate//100]
+
+    yield 'attack_2500_4500_Hz_first_10ms_dB', difference(band(DYNAMICS), band(0))
+
+
 def room_tests(render, rate, room):
     # 100% width, Dynamics and Spectral Contrast off.
     y = render(pulse(rate), rate, room)
@@ -506,6 +533,7 @@ def room_tests(render, rate, room):
 
 def probes(root, out, delays):
     rows = []
+    driver = runpy.run_path(str(root/CURRENT/'test/rooms.py'))
     for version, room in delays:
         name = next(n for v, n, _, r, _ in settings() if (v, r) == (version, room))
         render = processor(root, version)
@@ -513,8 +541,11 @@ def probes(root, out, delays):
             def record(mode, results):
                 rows.extend([version, name, rate, mode, key, val] for key, val in results)
             record('100%', room_tests(render, rate, room))
-            if version in ('2.1.4', CURRENT):
+            if version in ('2.1.4', *RECENT):
                 record('115% Full range', sustained(render, rate, room, FIXED | FULL))
+            if version in RECENT:
+                record('Preset', layered(render, rate, room, PRESETS[name], driver))
+                record('Auto vs Off', upper_attack(render, rate, room, driver))
             if version == CURRENT:
                 record('Preset', sustained(render, rate, room, PRESETS[name]))
                 record('Stage tests', spatial_tests(render, rate, room))
@@ -548,8 +579,11 @@ def summary(out):
 
     music_rows = read('music.csv')
     pink = read('pink.csv')
-    probes = {(name, key): float(value) for v, name, rate, mode, key, value in read('probes.csv')
+    measurements = read('probes.csv')
+    probes = {(name, key): float(value) for v, name, rate, mode, key, value in measurements
               if v == CURRENT and int(rate) == FS and mode in ('Room filters', 'Treble decay')}
+    gaps = {(v, name): float(value) for v, name, rate, mode, key, value in measurements
+            if int(rate) == FS and mode == '100%' and key == 'centre_p95_ear_gap_500_4000_Hz_dB'}
     contrast = np.array(read('contrast.csv'), float)
     manifest = json.loads((out/'manifest.json').read_text())
     clips = list(manifest['clips'])
@@ -588,10 +622,11 @@ def summary(out):
     for i, mode in enumerate(CONTRAST, 1):
         sets[mode] = {name: series(name, mode) for name in ROOMS}
         sets[mode].update(Bypass=bypass, response=contrast[:, i])
-    history = [dict(version=v, room=n, **stats(data(v, n, m)))
+    history = [dict(version=v, room=n, ear_gap=gaps[v, n], **stats(data(v, n, m)))
                for v, n, m, _, _ in settings() if m == '100%']
     studio, spatial = (data(CURRENT, name, 'Preset')[:, 3] for name in ROOMS)
-    values = dict(hz=HZ, contour=manifest['contour'], f=contrast[:, 0], sets=sets,
+    values = dict(version=CURRENT, source=manifest['revisions'][CURRENT],
+                  hz=HZ, contour=manifest['contour'], f=contrast[:, 0], sets=sets,
                   presets=presets, history=history, components=components, octaves=OCTAVES,
                   decay_ms=[t+5 for t in DECAY_MS], count=len(clips),
                   closer=int(np.sum(studio < spatial)))
