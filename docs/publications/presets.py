@@ -1,6 +1,7 @@
 """Reproduce the DSE Studio and Spatial report from a full Q2 Pod Git checkout.
 
-Run python3 docs/dse/presets.py OUT [--clips DIR] [--jobs 4] at the repository root.
+From the Q2 Pod repository root, run python3 /path/to/presets.py OUT [--clips DIR] [--jobs 4].
+To rebuild the graphs from the extracted study ZIP, run python3 presets.py . --summarise there.
 Requires a Linux C compiler, Git, Python 3.12+, NumPy and SciPy. No network access.
 Without --clips this runs the synthetic tests alone. Supply your own stereo 48 kHz
 float32 little-endian clipNN.raw files (NN = 00, 01, ...) for the music comparison.
